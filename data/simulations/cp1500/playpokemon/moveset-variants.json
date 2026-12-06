@@ -10,17 +10,17 @@
       {
         "key": "formats/play-pokemon.json",
         "algorithm": "sha256",
-        "digest": "9d024ab136bee3ef558cbad5ccedc08a5a1b0c1eb1f165be257c2b7ed5855fe2"
+        "digest": "3122e5ea4d1e8540a652debc99c21ac55ebe0575e74f6864eac65a01fdc13c3b"
       },
       {
         "key": "moves.json",
         "algorithm": "sha256",
-        "digest": "b1c39489b8b7c8bea577ee7327e7335dbbf0936db139455cc1bf46cb3c611c66"
+        "digest": "26a5fa18de729ed50f1dee194f41c90cd5547f38880e8ed5f5f29b53a83c2282"
       },
       {
         "key": "pokemon.json",
         "algorithm": "sha256",
-        "digest": "58e45ba87b2a10f3a6e3028a85f29d2ff396ca173bb6fc82d83f9a882a86da27"
+        "digest": "98ae9dfe439b00c2e06c584cad61a3d675a7975d4dd49832c1c2d45bd378c3dd"
       }
     ],
     "derivationSettings": {
@@ -49,7 +49,7 @@
       "speciesId": "aegislash_shield",
       "defaultVariantId": "aegislash_charge_psycho_cut--shadow_ball--gyro_ball",
       "evidence": {
-        "pvpokeScorePrior": 92.3,
+        "pvpokeScorePrior": 92.4,
         "retainedFastMoves": [
           "AEGISLASH_CHARGE_PSYCHO_CUT",
           "AEGISLASH_CHARGE_AIR_SLASH"
@@ -236,7 +236,7 @@
       "speciesId": "annihilape",
       "defaultVariantId": "low_kick--rage_fist--close_combat",
       "evidence": {
-        "pvpokeScorePrior": 89.5,
+        "pvpokeScorePrior": 89.4,
         "retainedFastMoves": [
           "LOW_KICK",
           "COUNTER"
@@ -362,7 +362,7 @@
       "speciesId": "araquanid",
       "defaultVariantId": "infestation--water_pulse--mirror_coat",
       "evidence": {
-        "pvpokeScorePrior": 91.4,
+        "pvpokeScorePrior": 91.7,
         "retainedFastMoves": [
           "INFESTATION",
           "BUG_BITE"
@@ -425,7 +425,7 @@
       "speciesId": "araquanid_shadow",
       "defaultVariantId": "infestation--water_pulse--mirror_coat",
       "evidence": {
-        "pvpokeScorePrior": 89.6,
+        "pvpokeScorePrior": 90,
         "retainedFastMoves": [
           "INFESTATION",
           "BUG_BITE"
@@ -488,7 +488,7 @@
       "speciesId": "aromatisse",
       "defaultVariantId": "fairy_wind--psyshock--moonblast",
       "evidence": {
-        "pvpokeScorePrior": 88.1,
+        "pvpokeScorePrior": 88.3,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "CHARM"
@@ -551,10 +551,10 @@
       "speciesId": "aurorus",
       "defaultVariantId": "powder_snow--weather_ball_ice--meteor_beam",
       "evidence": {
-        "pvpokeScorePrior": 86.2,
+        "pvpokeScorePrior": 86,
         "retainedFastMoves": [
           "POWDER_SNOW",
-          "ROCK_THROW"
+          "FROST_BREATH"
         ],
         "retainedChargedMoves": [
           "WEATHER_BALL_ICE",
@@ -614,7 +614,7 @@
       "speciesId": "azumarill",
       "defaultVariantId": "bubble--play_rough--ice_beam",
       "evidence": {
-        "pvpokeScorePrior": 88.9,
+        "pvpokeScorePrior": 89.1,
         "retainedFastMoves": [
           "BUBBLE",
           "ROCK_SMASH"
@@ -676,7 +676,7 @@
       "speciesId": "bastiodon",
       "defaultVariantId": "smack_down--stone_edge--flamethrower",
       "evidence": {
-        "pvpokeScorePrior": 86.5,
+        "pvpokeScorePrior": 85.9,
         "retainedFastMoves": [
           "SMACK_DOWN",
           "IRON_TAIL"
@@ -802,7 +802,7 @@
       "speciesId": "bronzong",
       "defaultVariantId": "confusion--weather_ball_water--psyshock",
       "evidence": {
-        "pvpokeScorePrior": 87.7,
+        "pvpokeScorePrior": 87.8,
         "retainedFastMoves": [
           "CONFUSION",
           "METAL_SOUND"
@@ -863,12 +863,12 @@
     },
     {
       "speciesId": "carbink",
-      "defaultVariantId": "rock_throw--rock_slide--moonblast",
+      "defaultVariantId": "tackle--rock_slide--moonblast",
       "evidence": {
-        "pvpokeScorePrior": 92.4,
+        "pvpokeScorePrior": 92.2,
         "retainedFastMoves": [
-          "ROCK_THROW",
-          "TACKLE"
+          "TACKLE",
+          "ROCK_THROW"
         ],
         "retainedChargedMoves": [
           "ROCK_SLIDE",
@@ -879,8 +879,8 @@
       },
       "candidates": [
         {
-          "id": "rock_throw--rock_slide--moonblast",
-          "fastMove": "ROCK_THROW",
+          "id": "tackle--rock_slide--moonblast",
+          "fastMove": "TACKLE",
           "chargedMove1": "ROCK_SLIDE",
           "chargedMove2": "MOONBLAST",
           "isDefault": true,
@@ -890,7 +890,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "rock_throw--rock_slide--moonblast"
+              "tackle--rock_slide--moonblast"
             ]
           },
           "acquisitionRequirements": {
@@ -927,7 +927,7 @@
       "speciesId": "castform_sunny",
       "defaultVariantId": "ember--weather_ball_fire--solar_beam",
       "evidence": {
-        "pvpokeScorePrior": 86,
+        "pvpokeScorePrior": 85.6,
         "retainedFastMoves": [
           "EMBER",
           "TACKLE"
@@ -989,7 +989,7 @@
       "speciesId": "clefable",
       "defaultVariantId": "fairy_wind--moonblast--meteor_mash",
       "evidence": {
-        "pvpokeScorePrior": 86.9,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "CHARM"
@@ -998,7 +998,7 @@
           "METEOR_MASH",
           "MOONBLAST",
           "SWIFT",
-          "DRAINING_KISS"
+          "MYSTICAL_FIRE"
         ],
         "rejections": []
       },
@@ -1112,10 +1112,73 @@
       ]
     },
     {
+      "speciesId": "cofagrigus",
+      "defaultVariantId": "shadow_claw--shadow_ball--energy_ball",
+      "evidence": {
+        "pvpokeScorePrior": 86.2,
+        "retainedFastMoves": [
+          "SHADOW_CLAW",
+          "ASTONISH"
+        ],
+        "retainedChargedMoves": [
+          "SHADOW_BALL",
+          "ENERGY_BALL",
+          "DARK_PULSE",
+          "PSYCHIC"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "shadow_claw--shadow_ball--energy_ball",
+          "fastMove": "SHADOW_CLAW",
+          "chargedMove1": "SHADOW_BALL",
+          "chargedMove2": "ENERGY_BALL",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "shadow_claw--shadow_ball--energy_ball"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "cofagrigus_0-0.csv",
+            "1-1": "cofagrigus_1-1.csv",
+            "2-2": "cofagrigus_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "corsola_galarian",
       "defaultVariantId": "astonish--power_gem--night_shade",
       "evidence": {
-        "pvpokeScorePrior": 91.3,
+        "pvpokeScorePrior": 91.7,
         "retainedFastMoves": [
           "ASTONISH",
           "TACKLE"
@@ -1177,7 +1240,7 @@
       "speciesId": "corviknight",
       "defaultVariantId": "sand_attack--iron_head--air_cutter",
       "evidence": {
-        "pvpokeScorePrior": 95.4,
+        "pvpokeScorePrior": 95.2,
         "retainedFastMoves": [
           "SAND_ATTACK",
           "AIR_SLASH"
@@ -1240,7 +1303,7 @@
       "speciesId": "corviknight_shadow",
       "defaultVariantId": "sand_attack--iron_head--air_cutter",
       "evidence": {
-        "pvpokeScorePrior": 92,
+        "pvpokeScorePrior": 91.7,
         "retainedFastMoves": [
           "SAND_ATTACK",
           "AIR_SLASH"
@@ -1300,28 +1363,28 @@
       ]
     },
     {
-      "speciesId": "crustle",
-      "defaultVariantId": "fury_cutter--x_scissor--rock_wrecker",
+      "speciesId": "cradily",
+      "defaultVariantId": "infestation--rock_slide--grass_knot",
       "evidence": {
-        "pvpokeScorePrior": 86.3,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
-          "FURY_CUTTER",
-          "SMACK_DOWN"
+          "INFESTATION",
+          "ACID"
         ],
         "retainedChargedMoves": [
-          "ROCK_WRECKER",
-          "X_SCISSOR",
           "ROCK_SLIDE",
-          "ROCK_BLAST"
+          "GRASS_KNOT",
+          "BULLDOZE",
+          "ROCK_TOMB"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "fury_cutter--x_scissor--rock_wrecker",
-          "fastMove": "FURY_CUTTER",
-          "chargedMove1": "ROCK_WRECKER",
-          "chargedMove2": "X_SCISSOR",
+          "id": "infestation--rock_slide--grass_knot",
+          "fastMove": "INFESTATION",
+          "chargedMove1": "ROCK_SLIDE",
+          "chargedMove2": "GRASS_KNOT",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -1329,7 +1392,69 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "fury_cutter--x_scissor--rock_wrecker"
+              "infestation--rock_slide--grass_knot"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "cradily_0-0.csv",
+            "1-1": "cradily_1-1.csv",
+            "2-2": "cradily_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "crustle",
+      "defaultVariantId": "fury_cutter--rock_wrecker--rock_slide",
+      "evidence": {
+        "pvpokeScorePrior": 87.4,
+        "retainedFastMoves": [
+          "FURY_CUTTER",
+          "SMACK_DOWN"
+        ],
+        "retainedChargedMoves": [
+          "ROCK_SLIDE",
+          "ROCK_WRECKER",
+          "X_SCISSOR"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "fury_cutter--rock_wrecker--rock_slide",
+          "fastMove": "FURY_CUTTER",
+          "chargedMove1": "ROCK_SLIDE",
+          "chargedMove2": "ROCK_WRECKER",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "fury_cutter--rock_wrecker--rock_slide"
             ]
           },
           "acquisitionRequirements": {
@@ -1366,7 +1491,7 @@
       "speciesId": "deoxys_defense",
       "defaultVariantId": "low_kick--rock_slide--psycho_boost",
       "evidence": {
-        "pvpokeScorePrior": 86.3,
+        "pvpokeScorePrior": 87.5,
         "retainedFastMoves": [
           "LOW_KICK",
           "COUNTER"
@@ -1428,7 +1553,7 @@
       "speciesId": "dewott",
       "defaultVariantId": "fury_cutter--x_scissor--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 85.6,
+        "pvpokeScorePrior": 85.8,
         "retainedFastMoves": [
           "FURY_CUTTER",
           "WATER_GUN"
@@ -1488,89 +1613,27 @@
       ]
     },
     {
-      "speciesId": "dewott_shadow",
-      "defaultVariantId": "fury_cutter--x_scissor--aqua_tail",
-      "evidence": {
-        "pvpokeScorePrior": 85.2,
-        "retainedFastMoves": [
-          "FURY_CUTTER",
-          "WATER_GUN"
-        ],
-        "retainedChargedMoves": [
-          "AQUA_TAIL",
-          "X_SCISSOR",
-          "WATER_PULSE"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "fury_cutter--x_scissor--aqua_tail",
-          "fastMove": "FURY_CUTTER",
-          "chargedMove1": "AQUA_TAIL",
-          "chargedMove2": "X_SCISSOR",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "fury_cutter--x_scissor--aqua_tail"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "dewott_shadow_0-0.csv",
-            "1-1": "dewott_shadow_1-1.csv",
-            "2-2": "dewott_shadow_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "diggersby",
-      "defaultVariantId": "mud_shot--scorching_sands--fire_punch",
+      "defaultVariantId": "mud_shot--fire_punch--dig",
       "evidence": {
-        "pvpokeScorePrior": 85.8,
+        "pvpokeScorePrior": 85.4,
         "retainedFastMoves": [
           "MUD_SHOT",
           "QUICK_ATTACK"
         ],
         "retainedChargedMoves": [
-          "SCORCHING_SANDS",
+          "DIG",
           "FIRE_PUNCH",
           "RETURN",
-          "EARTHQUAKE"
+          "SCORCHING_SANDS"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "mud_shot--scorching_sands--fire_punch",
+          "id": "mud_shot--fire_punch--dig",
           "fastMove": "MUD_SHOT",
-          "chargedMove1": "SCORCHING_SANDS",
+          "chargedMove1": "DIG",
           "chargedMove2": "FIRE_PUNCH",
           "isDefault": true,
           "evidence": {
@@ -1579,7 +1642,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "mud_shot--scorching_sands--fire_punch"
+              "mud_shot--fire_punch--dig"
             ]
           },
           "acquisitionRequirements": {
@@ -1616,7 +1679,7 @@
       "speciesId": "doublade",
       "defaultVariantId": "shadow_claw--sacred_sword--iron_head",
       "evidence": {
-        "pvpokeScorePrior": 91.6,
+        "pvpokeScorePrior": 91.4,
         "retainedFastMoves": [
           "SHADOW_CLAW",
           "PSYCHO_CUT"
@@ -1675,27 +1738,27 @@
     },
     {
       "speciesId": "dragalge",
-      "defaultVariantId": "dragon_tail--outrage--aqua_tail",
+      "defaultVariantId": "dragon_tail--sludge_bomb--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 88.8,
+        "pvpokeScorePrior": 86.3,
         "retainedFastMoves": [
           "DRAGON_TAIL",
           "ACID"
         ],
         "retainedChargedMoves": [
           "AQUA_TAIL",
-          "OUTRAGE",
           "SLUDGE_BOMB",
+          "OUTRAGE",
           "FOCUS_BLAST"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "dragon_tail--outrage--aqua_tail",
+          "id": "dragon_tail--sludge_bomb--aqua_tail",
           "fastMove": "DRAGON_TAIL",
           "chargedMove1": "AQUA_TAIL",
-          "chargedMove2": "OUTRAGE",
+          "chargedMove2": "SLUDGE_BOMB",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -1703,7 +1766,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "dragon_tail--outrage--aqua_tail"
+              "dragon_tail--sludge_bomb--aqua_tail"
             ]
           },
           "acquisitionRequirements": {
@@ -1740,7 +1803,7 @@
       "speciesId": "dragonair",
       "defaultVariantId": "dragon_breath--wrap--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 89.5,
+        "pvpokeScorePrior": 89.8,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "IRON_TAIL"
@@ -1803,7 +1866,7 @@
       "speciesId": "dragonair_shadow",
       "defaultVariantId": "dragon_breath--wrap--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 89.8,
+        "pvpokeScorePrior": 89.9,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "IRON_TAIL"
@@ -1864,27 +1927,27 @@
     },
     {
       "speciesId": "drampa",
-      "defaultVariantId": "dragon_breath--swift--fly",
+      "defaultVariantId": "dragon_breath--swift--heat_wave",
       "evidence": {
-        "pvpokeScorePrior": 85.4,
+        "pvpokeScorePrior": 87.5,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "EXTRASENSORY"
         ],
         "retainedChargedMoves": [
           "SWIFT",
+          "HEAT_WAVE",
           "FLY",
-          "OUTRAGE",
-          "DRAGON_PULSE"
+          "OUTRAGE"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "dragon_breath--swift--fly",
+          "id": "dragon_breath--swift--heat_wave",
           "fastMove": "DRAGON_BREATH",
           "chargedMove1": "SWIFT",
-          "chargedMove2": "FLY",
+          "chargedMove2": "HEAT_WAVE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -1892,7 +1955,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "dragon_breath--swift--fly"
+              "dragon_breath--swift--heat_wave"
             ]
           },
           "acquisitionRequirements": {
@@ -1929,7 +1992,7 @@
       "speciesId": "drapion",
       "defaultVariantId": "poison_sting--crunch--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 87,
+        "pvpokeScorePrior": 86.7,
         "retainedFastMoves": [
           "POISON_STING",
           "INFESTATION"
@@ -1992,7 +2055,7 @@
       "speciesId": "drapion_shadow",
       "defaultVariantId": "poison_sting--crunch--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 86.8,
+        "pvpokeScorePrior": 86.6,
         "retainedFastMoves": [
           "POISON_STING",
           "INFESTATION"
@@ -2052,71 +2115,10 @@
       ]
     },
     {
-      "speciesId": "dunsparce",
-      "defaultVariantId": "rollout--rock_slide--drill_run",
-      "evidence": {
-        "pvpokeScorePrior": 85.4,
-        "retainedFastMoves": [
-          "ROLLOUT",
-          "BITE"
-        ],
-        "retainedChargedMoves": [
-          "DRILL_RUN",
-          "ROCK_SLIDE"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "rollout--rock_slide--drill_run",
-          "fastMove": "ROLLOUT",
-          "chargedMove1": "DRILL_RUN",
-          "chargedMove2": "ROCK_SLIDE",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "rollout--rock_slide--drill_run"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "dunsparce_0-0.csv",
-            "1-1": "dunsparce_1-1.csv",
-            "2-2": "dunsparce_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "dusclops",
       "defaultVariantId": "hex--shadow_punch--ice_punch",
       "evidence": {
-        "pvpokeScorePrior": 90.7,
+        "pvpokeScorePrior": 91.2,
         "retainedFastMoves": [
           "HEX",
           "FEINT_ATTACK"
@@ -2179,7 +2181,7 @@
       "speciesId": "dusclops_shadow",
       "defaultVariantId": "hex--shadow_punch--ice_punch",
       "evidence": {
-        "pvpokeScorePrior": 89.5,
+        "pvpokeScorePrior": 89.6,
         "retainedFastMoves": [
           "HEX",
           "FEINT_ATTACK"
@@ -2242,7 +2244,7 @@
       "speciesId": "dusknoir",
       "defaultVariantId": "hex--shadow_punch--dynamic_punch",
       "evidence": {
-        "pvpokeScorePrior": 86.9,
+        "pvpokeScorePrior": 86.6,
         "retainedFastMoves": [
           "HEX",
           "ASTONISH"
@@ -2368,7 +2370,7 @@
       "speciesId": "empoleon",
       "defaultVariantId": "metal_sound--hydro_cannon--drill_peck",
       "evidence": {
-        "pvpokeScorePrior": 90.2,
+        "pvpokeScorePrior": 89.9,
         "retainedFastMoves": [
           "METAL_SOUND",
           "WATERFALL"
@@ -2431,7 +2433,7 @@
       "speciesId": "empoleon_shadow",
       "defaultVariantId": "metal_sound--hydro_cannon--drill_peck",
       "evidence": {
-        "pvpokeScorePrior": 90,
+        "pvpokeScorePrior": 89.6,
         "retainedFastMoves": [
           "METAL_SOUND",
           "WATERFALL"
@@ -2494,7 +2496,7 @@
       "speciesId": "fearow",
       "defaultVariantId": "peck--drill_run--drill_peck",
       "evidence": {
-        "pvpokeScorePrior": 87.1,
+        "pvpokeScorePrior": 87.2,
         "retainedFastMoves": [
           "PECK",
           "STEEL_WING"
@@ -2557,7 +2559,7 @@
       "speciesId": "flamigo",
       "defaultVariantId": "peck--upper_hand--brave_bird",
       "evidence": {
-        "pvpokeScorePrior": 86.4,
+        "pvpokeScorePrior": 86.3,
         "retainedFastMoves": [
           "PECK",
           "DOUBLE_KICK"
@@ -2565,6 +2567,7 @@
         "retainedChargedMoves": [
           "UPPER_HAND",
           "BRAVE_BIRD",
+          "TRIPLE_AXEL",
           "AERIAL_ACE"
         ],
         "rejections": []
@@ -2619,7 +2622,7 @@
       "speciesId": "forretress",
       "defaultVariantId": "volt_switch--sand_tomb--rock_tomb",
       "evidence": {
-        "pvpokeScorePrior": 85.9,
+        "pvpokeScorePrior": 86.1,
         "retainedFastMoves": [
           "VOLT_SWITCH",
           "BUG_BITE"
@@ -2682,7 +2685,7 @@
       "speciesId": "furret",
       "defaultVariantId": "sucker_punch--trailblaze--swift",
       "evidence": {
-        "pvpokeScorePrior": 86.7,
+        "pvpokeScorePrior": 86.4,
         "retainedFastMoves": [
           "SUCKER_PUNCH",
           "QUICK_ATTACK"
@@ -2742,10 +2745,73 @@
       ]
     },
     {
+      "speciesId": "gallade_shadow",
+      "defaultVariantId": "low_kick--synchronoise--sacred_sword",
+      "evidence": {
+        "pvpokeScorePrior": 85.6,
+        "retainedFastMoves": [
+          "LOW_KICK",
+          "PSYCHO_CUT"
+        ],
+        "retainedChargedMoves": [
+          "SYNCHRONOISE",
+          "SACRED_SWORD",
+          "CLOSE_COMBAT",
+          "LEAF_BLADE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "low_kick--synchronoise--sacred_sword",
+          "fastMove": "LOW_KICK",
+          "chargedMove1": "SYNCHRONOISE",
+          "chargedMove2": "SACRED_SWORD",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "low_kick--synchronoise--sacred_sword"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "elite"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "gallade_shadow_0-0.csv",
+            "1-1": "gallade_shadow_1-1.csv",
+            "2-2": "gallade_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "giratina_altered_shadow",
       "defaultVariantId": "dragon_breath--shadow_sneak--dragon_claw",
       "evidence": {
-        "pvpokeScorePrior": 88.1,
+        "pvpokeScorePrior": 88.5,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "SHADOW_CLAW"
@@ -2805,10 +2871,135 @@
       ]
     },
     {
+      "speciesId": "gligar",
+      "defaultVariantId": "wing_attack--night_slash--dig",
+      "evidence": {
+        "pvpokeScorePrior": 89.5,
+        "retainedFastMoves": [
+          "WING_ATTACK",
+          "FURY_CUTTER"
+        ],
+        "retainedChargedMoves": [
+          "DIG",
+          "NIGHT_SLASH",
+          "AERIAL_ACE",
+          "RETURN"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "wing_attack--night_slash--dig",
+          "fastMove": "WING_ATTACK",
+          "chargedMove1": "DIG",
+          "chargedMove2": "NIGHT_SLASH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "wing_attack--night_slash--dig"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "gligar_0-0.csv",
+            "1-1": "gligar_1-1.csv",
+            "2-2": "gligar_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "gligar_shadow",
+      "defaultVariantId": "wing_attack--night_slash--dig",
+      "evidence": {
+        "pvpokeScorePrior": 88.5,
+        "retainedFastMoves": [
+          "WING_ATTACK",
+          "FURY_CUTTER"
+        ],
+        "retainedChargedMoves": [
+          "DIG",
+          "NIGHT_SLASH",
+          "AERIAL_ACE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "wing_attack--night_slash--dig",
+          "fastMove": "WING_ATTACK",
+          "chargedMove1": "DIG",
+          "chargedMove2": "NIGHT_SLASH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "wing_attack--night_slash--dig"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "gligar_shadow_0-0.csv",
+            "1-1": "gligar_shadow_1-1.csv",
+            "2-2": "gligar_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "golisopod",
       "defaultVariantId": "fury_cutter--x_scissor--aqua_jet",
       "evidence": {
-        "pvpokeScorePrior": 87.8,
+        "pvpokeScorePrior": 87.9,
         "retainedFastMoves": [
           "FURY_CUTTER",
           "SHADOW_CLAW"
@@ -2871,7 +3062,7 @@
       "speciesId": "golisopod_shadow",
       "defaultVariantId": "fury_cutter--x_scissor--aqua_jet",
       "evidence": {
-        "pvpokeScorePrior": 87.6,
+        "pvpokeScorePrior": 87.8,
         "retainedFastMoves": [
           "FURY_CUTTER",
           "SHADOW_CLAW"
@@ -2934,7 +3125,7 @@
       "speciesId": "goodra",
       "defaultVariantId": "dragon_breath--thunder_punch--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 89,
+        "pvpokeScorePrior": 89.3,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "WATER_GUN"
@@ -2997,7 +3188,7 @@
       "speciesId": "greninja",
       "defaultVariantId": "water_shuriken--hydro_cannon--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 85.6,
+        "pvpokeScorePrior": 87.1,
         "retainedFastMoves": [
           "WATER_SHURIKEN",
           "BUBBLE"
@@ -3060,7 +3251,7 @@
       "speciesId": "greninja_shadow",
       "defaultVariantId": "water_shuriken--hydro_cannon--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 86.8,
+        "pvpokeScorePrior": 88,
         "retainedFastMoves": [
           "WATER_SHURIKEN",
           "BUBBLE"
@@ -3123,7 +3314,7 @@
       "speciesId": "grumpig",
       "defaultVariantId": "psywave--mirror_coat--dynamic_punch",
       "evidence": {
-        "pvpokeScorePrior": 86.4,
+        "pvpokeScorePrior": 86.5,
         "retainedFastMoves": [
           "PSYWAVE",
           "CHARGE_BEAM"
@@ -3186,7 +3377,7 @@
       "speciesId": "guzzlord",
       "defaultVariantId": "dragon_tail--dragon_claw--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 88.2,
+        "pvpokeScorePrior": 90.2,
         "retainedFastMoves": [
           "DRAGON_TAIL",
           "SNARL"
@@ -3249,7 +3440,7 @@
       "speciesId": "gyarados",
       "defaultVariantId": "dragon_breath--twister--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 86.1,
+        "pvpokeScorePrior": 86,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "WATERFALL"
@@ -3312,7 +3503,7 @@
       "speciesId": "gyarados_shadow",
       "defaultVariantId": "dragon_breath--twister--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 86.5,
+        "pvpokeScorePrior": 86.3,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "WATERFALL"
@@ -3375,7 +3566,7 @@
       "speciesId": "hakamo_o",
       "defaultVariantId": "dragon_tail--rock_tomb--brick_break",
       "evidence": {
-        "pvpokeScorePrior": 86.7,
+        "pvpokeScorePrior": 86.6,
         "retainedFastMoves": [
           "DRAGON_TAIL",
           "TACKLE"
@@ -3435,73 +3626,10 @@
       ]
     },
     {
-      "speciesId": "hawlucha",
-      "defaultVariantId": "low_kick--flying_press--aerial_ace",
-      "evidence": {
-        "pvpokeScorePrior": 85.4,
-        "retainedFastMoves": [
-          "LOW_KICK",
-          "POISON_JAB"
-        ],
-        "retainedChargedMoves": [
-          "FLYING_PRESS",
-          "AERIAL_ACE",
-          "X_SCISSOR",
-          "POWER_UP_PUNCH"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "low_kick--flying_press--aerial_ace",
-          "fastMove": "LOW_KICK",
-          "chargedMove1": "FLYING_PRESS",
-          "chargedMove2": "AERIAL_ACE",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "low_kick--flying_press--aerial_ace"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "hawlucha_0-0.csv",
-            "1-1": "hawlucha_1-1.csv",
-            "2-2": "hawlucha_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "hydreigon",
       "defaultVariantId": "dragon_breath--fly--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 88.4,
+        "pvpokeScorePrior": 89.7,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "BITE"
@@ -3564,7 +3692,7 @@
       "speciesId": "hydreigon_shadow",
       "defaultVariantId": "dragon_breath--fly--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 89.7,
+        "pvpokeScorePrior": 90.6,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "BITE"
@@ -3627,7 +3755,7 @@
       "speciesId": "jellicent",
       "defaultVariantId": "hex--surf--shadow_ball",
       "evidence": {
-        "pvpokeScorePrior": 87.2,
+        "pvpokeScorePrior": 87.5,
         "retainedFastMoves": [
           "HEX",
           "BUBBLE"
@@ -3753,7 +3881,7 @@
       "speciesId": "jumpluff_shadow",
       "defaultVariantId": "fairy_wind--energy_ball--acrobatics",
       "evidence": {
-        "pvpokeScorePrior": 87,
+        "pvpokeScorePrior": 86.6,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "INFESTATION"
@@ -3813,10 +3941,73 @@
       ]
     },
     {
+      "speciesId": "kingambit",
+      "defaultVariantId": "low_kick--kowtow_cleave--iron_head",
+      "evidence": {
+        "pvpokeScorePrior": 86.4,
+        "retainedFastMoves": [
+          "LOW_KICK",
+          "METAL_SOUND"
+        ],
+        "retainedChargedMoves": [
+          "KOWTOW_CLEAVE",
+          "IRON_HEAD",
+          "X_SCISSOR",
+          "DARK_PULSE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "low_kick--kowtow_cleave--iron_head",
+          "fastMove": "LOW_KICK",
+          "chargedMove1": "KOWTOW_CLEAVE",
+          "chargedMove2": "IRON_HEAD",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "low_kick--kowtow_cleave--iron_head"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "elite"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "kingambit_0-0.csv",
+            "1-1": "kingambit_1-1.csv",
+            "2-2": "kingambit_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "kingdra",
       "defaultVariantId": "dragon_breath--swift--surf",
       "evidence": {
-        "pvpokeScorePrior": 90.4,
+        "pvpokeScorePrior": 90.5,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "WATERFALL"
@@ -3879,7 +4070,7 @@
       "speciesId": "kingdra_shadow",
       "defaultVariantId": "dragon_breath--swift--surf",
       "evidence": {
-        "pvpokeScorePrior": 90.1,
+        "pvpokeScorePrior": 89.9,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "WATERFALL"
@@ -3942,7 +4133,7 @@
       "speciesId": "klefki",
       "defaultVariantId": "astonish--foul_play--draining_kiss",
       "evidence": {
-        "pvpokeScorePrior": 86.2,
+        "pvpokeScorePrior": 85.6,
         "retainedFastMoves": [
           "ASTONISH",
           "TACKLE"
@@ -4131,7 +4322,7 @@
       "speciesId": "latias",
       "defaultVariantId": "dragon_breath--mist_ball--aura_sphere",
       "evidence": {
-        "pvpokeScorePrior": 86,
+        "pvpokeScorePrior": 86.1,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "CHARM"
@@ -4194,7 +4385,7 @@
       "speciesId": "ledian",
       "defaultVariantId": "rollout--dynamic_punch--acrobatics",
       "evidence": {
-        "pvpokeScorePrior": 85.6,
+        "pvpokeScorePrior": 85.4,
         "retainedFastMoves": [
           "ROLLOUT",
           "BUG_BITE"
@@ -4254,10 +4445,73 @@
       ]
     },
     {
+      "speciesId": "lopunny",
+      "defaultVariantId": "low_kick--triple_axel--thunder_punch",
+      "evidence": {
+        "pvpokeScorePrior": 87,
+        "retainedFastMoves": [
+          "LOW_KICK",
+          "POUND"
+        ],
+        "retainedChargedMoves": [
+          "TRIPLE_AXEL",
+          "THUNDER_PUNCH",
+          "FIRE_PUNCH",
+          "SHADOW_BALL"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "low_kick--triple_axel--thunder_punch",
+          "fastMove": "LOW_KICK",
+          "chargedMove1": "TRIPLE_AXEL",
+          "chargedMove2": "THUNDER_PUNCH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "low_kick--triple_axel--thunder_punch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "lopunny_0-0.csv",
+            "1-1": "lopunny_1-1.csv",
+            "2-2": "lopunny_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "lumineon",
       "defaultVariantId": "gust--silver_wind--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 87.4,
+        "pvpokeScorePrior": 87.1,
         "retainedFastMoves": [
           "GUST",
           "WATERFALL"
@@ -4320,14 +4574,14 @@
       "speciesId": "lunatone",
       "defaultVariantId": "psywave--weather_ball_ice--rock_slide",
       "evidence": {
-        "pvpokeScorePrior": 85.3,
+        "pvpokeScorePrior": 86.7,
         "retainedFastMoves": [
           "PSYWAVE",
           "CONFUSION"
         ],
         "retainedChargedMoves": [
-          "WEATHER_BALL_ICE",
           "ROCK_SLIDE",
+          "WEATHER_BALL_ICE",
           "MOONBLAST",
           "PSYCHIC"
         ],
@@ -4337,8 +4591,8 @@
         {
           "id": "psywave--weather_ball_ice--rock_slide",
           "fastMove": "PSYWAVE",
-          "chargedMove1": "WEATHER_BALL_ICE",
-          "chargedMove2": "ROCK_SLIDE",
+          "chargedMove1": "ROCK_SLIDE",
+          "chargedMove2": "WEATHER_BALL_ICE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -4383,7 +4637,7 @@
       "speciesId": "malamar",
       "defaultVariantId": "psywave--super_power--foul_play",
       "evidence": {
-        "pvpokeScorePrior": 89.9,
+        "pvpokeScorePrior": 89.8,
         "retainedFastMoves": [
           "PSYWAVE",
           "PSYCHO_CUT"
@@ -4446,7 +4700,7 @@
       "speciesId": "malamar_shadow",
       "defaultVariantId": "psywave--super_power--foul_play",
       "evidence": {
-        "pvpokeScorePrior": 88.7,
+        "pvpokeScorePrior": 88.8,
         "retainedFastMoves": [
           "PSYWAVE",
           "PSYCHO_CUT"
@@ -4509,7 +4763,7 @@
       "speciesId": "mandibuzz",
       "defaultVariantId": "snarl--foul_play--aerial_ace",
       "evidence": {
-        "pvpokeScorePrior": 90.4,
+        "pvpokeScorePrior": 90.5,
         "retainedFastMoves": [
           "SNARL",
           "AIR_SLASH"
@@ -4632,10 +4886,73 @@
       ]
     },
     {
+      "speciesId": "marowak",
+      "defaultVariantId": "mud_slap--rock_slide--bone_club",
+      "evidence": {
+        "pvpokeScorePrior": 85.5,
+        "retainedFastMoves": [
+          "MUD_SLAP",
+          "ROCK_SMASH"
+        ],
+        "retainedChargedMoves": [
+          "BONE_CLUB",
+          "ROCK_SLIDE",
+          "DIG",
+          "RETURN"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "mud_slap--rock_slide--bone_club",
+          "fastMove": "MUD_SLAP",
+          "chargedMove1": "BONE_CLUB",
+          "chargedMove2": "ROCK_SLIDE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "mud_slap--rock_slide--bone_club"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "marowak_0-0.csv",
+            "1-1": "marowak_1-1.csv",
+            "2-2": "marowak_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "mawile",
       "defaultVariantId": "fairy_wind--vice_grip--iron_head",
       "evidence": {
-        "pvpokeScorePrior": 87,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "ASTONISH"
@@ -4698,7 +5015,7 @@
       "speciesId": "mawile_shadow",
       "defaultVariantId": "fairy_wind--vice_grip--iron_head",
       "evidence": {
-        "pvpokeScorePrior": 87.1,
+        "pvpokeScorePrior": 87,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "ASTONISH"
@@ -4761,7 +5078,7 @@
       "speciesId": "medicham",
       "defaultVariantId": "psycho_cut--ice_punch--dynamic_punch",
       "evidence": {
-        "pvpokeScorePrior": 89.3,
+        "pvpokeScorePrior": 89.5,
         "retainedFastMoves": [
           "PSYCHO_CUT",
           "COUNTER"
@@ -4822,26 +5139,26 @@
     },
     {
       "speciesId": "melmetal",
-      "defaultVariantId": "thunder_shock--dynamic_punch--double_iron_bash",
+      "defaultVariantId": "thunder_shock--rock_slide--double_iron_bash",
       "evidence": {
-        "pvpokeScorePrior": 92.6,
+        "pvpokeScorePrior": 90.7,
         "retainedFastMoves": [
           "THUNDER_SHOCK"
         ],
         "retainedChargedMoves": [
           "DOUBLE_IRON_BASH",
+          "ROCK_SLIDE",
           "DYNAMIC_PUNCH",
-          "SUPER_POWER",
-          "ROCK_SLIDE"
+          "SUPER_POWER"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "thunder_shock--dynamic_punch--double_iron_bash",
+          "id": "thunder_shock--rock_slide--double_iron_bash",
           "fastMove": "THUNDER_SHOCK",
           "chargedMove1": "DOUBLE_IRON_BASH",
-          "chargedMove2": "DYNAMIC_PUNCH",
+          "chargedMove2": "ROCK_SLIDE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -4849,7 +5166,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "thunder_shock--dynamic_punch--double_iron_bash"
+              "thunder_shock--rock_slide--double_iron_bash"
             ]
           },
           "acquisitionRequirements": {
@@ -4886,7 +5203,7 @@
       "speciesId": "metang",
       "defaultVariantId": "fury_cutter--psyshock--gyro_ball",
       "evidence": {
-        "pvpokeScorePrior": 89.3,
+        "pvpokeScorePrior": 89.2,
         "retainedFastMoves": [
           "FURY_CUTTER",
           "METAL_CLAW"
@@ -4949,7 +5266,7 @@
       "speciesId": "metang_shadow",
       "defaultVariantId": "fury_cutter--psyshock--gyro_ball",
       "evidence": {
-        "pvpokeScorePrior": 88.7,
+        "pvpokeScorePrior": 88.4,
         "retainedFastMoves": [
           "FURY_CUTTER",
           "METAL_CLAW"
@@ -5074,7 +5391,7 @@
       "speciesId": "milotic_shadow",
       "defaultVariantId": "waterfall--wrap--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 85.7,
+        "pvpokeScorePrior": 85.8,
         "retainedFastMoves": [
           "WATERFALL",
           "DRAGON_TAIL"
@@ -5137,7 +5454,7 @@
       "speciesId": "miltank",
       "defaultVariantId": "rollout--high_horsepower--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 85.7,
+        "pvpokeScorePrior": 85.8,
         "retainedFastMoves": [
           "ROLLOUT",
           "TACKLE"
@@ -5259,90 +5576,27 @@
       ]
     },
     {
-      "speciesId": "moltres_galarian",
-      "defaultVariantId": "sucker_punch--fly--brave_bird",
-      "evidence": {
-        "pvpokeScorePrior": 85.4,
-        "retainedFastMoves": [
-          "SUCKER_PUNCH",
-          "WING_ATTACK"
-        ],
-        "retainedChargedMoves": [
-          "BRAVE_BIRD",
-          "FLY",
-          "PAYBACK",
-          "ANCIENT_POWER"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "sucker_punch--fly--brave_bird",
-          "fastMove": "SUCKER_PUNCH",
-          "chargedMove1": "BRAVE_BIRD",
-          "chargedMove2": "FLY",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "sucker_punch--fly--brave_bird"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "moltres_galarian_0-0.csv",
-            "1-1": "moltres_galarian_1-1.csv",
-            "2-2": "moltres_galarian_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "morgrem",
-      "defaultVariantId": "sucker_punch--play_rough--foul_play",
+      "defaultVariantId": "sucker_punch--foul_play--dark_pulse",
       "evidence": {
-        "pvpokeScorePrior": 85.8,
+        "pvpokeScorePrior": 85.9,
         "retainedFastMoves": [
           "SUCKER_PUNCH",
           "BITE"
         ],
         "retainedChargedMoves": [
           "FOUL_PLAY",
-          "PLAY_ROUGH",
-          "DARK_PULSE"
+          "DARK_PULSE",
+          "PLAY_ROUGH"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "sucker_punch--play_rough--foul_play",
+          "id": "sucker_punch--foul_play--dark_pulse",
           "fastMove": "SUCKER_PUNCH",
           "chargedMove1": "FOUL_PLAY",
-          "chargedMove2": "PLAY_ROUGH",
+          "chargedMove2": "DARK_PULSE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -5350,7 +5604,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "sucker_punch--play_rough--foul_play"
+              "sucker_punch--foul_play--dark_pulse"
             ]
           },
           "acquisitionRequirements": {
@@ -5384,76 +5638,13 @@
       ]
     },
     {
-      "speciesId": "morpeko_full_belly",
-      "defaultVariantId": "thunder_shock--psychic_fangs--aura_wheel_electric",
-      "evidence": {
-        "pvpokeScorePrior": 85.4,
-        "retainedFastMoves": [
-          "THUNDER_SHOCK",
-          "BITE"
-        ],
-        "retainedChargedMoves": [
-          "AURA_WHEEL_ELECTRIC",
-          "PSYCHIC_FANGS",
-          "SEED_BOMB",
-          "OUTRAGE"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "thunder_shock--psychic_fangs--aura_wheel_electric",
-          "fastMove": "THUNDER_SHOCK",
-          "chargedMove1": "AURA_WHEEL_ELECTRIC",
-          "chargedMove2": "PSYCHIC_FANGS",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "thunder_shock--psychic_fangs--aura_wheel_electric"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "morpeko_full_belly_0-0.csv",
-            "1-1": "morpeko_full_belly_1-1.csv",
-            "2-2": "morpeko_full_belly_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "muk_alolan",
-      "defaultVariantId": "poison_jab--ice_punch--brutal_swing",
+      "defaultVariantId": "bite--ice_punch--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 87.7,
+        "pvpokeScorePrior": 88.3,
         "retainedFastMoves": [
-          "POISON_JAB",
-          "BITE"
+          "BITE",
+          "POISON_JAB"
         ],
         "retainedChargedMoves": [
           "BRUTAL_SWING",
@@ -5465,8 +5656,8 @@
       },
       "candidates": [
         {
-          "id": "poison_jab--ice_punch--brutal_swing",
-          "fastMove": "POISON_JAB",
+          "id": "bite--ice_punch--brutal_swing",
+          "fastMove": "BITE",
           "chargedMove1": "BRUTAL_SWING",
           "chargedMove2": "ICE_PUNCH",
           "isDefault": true,
@@ -5476,7 +5667,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "poison_jab--ice_punch--brutal_swing"
+              "bite--ice_punch--brutal_swing"
             ]
           },
           "acquisitionRequirements": {
@@ -5513,7 +5704,7 @@
       "speciesId": "muk_alolan_shadow",
       "defaultVariantId": "poison_jab--ice_punch--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 87.5,
+        "pvpokeScorePrior": 88.6,
         "retainedFastMoves": [
           "POISON_JAB",
           "BITE"
@@ -5576,7 +5767,7 @@
       "speciesId": "murkrow_shadow",
       "defaultVariantId": "peck--foul_play--drill_peck",
       "evidence": {
-        "pvpokeScorePrior": 87.6,
+        "pvpokeScorePrior": 87.7,
         "retainedFastMoves": [
           "PECK",
           "FEINT_ATTACK"
@@ -5638,7 +5829,7 @@
       "speciesId": "ninetales_alolan",
       "defaultVariantId": "powder_snow--weather_ball_ice--psyshock",
       "evidence": {
-        "pvpokeScorePrior": 87.2,
+        "pvpokeScorePrior": 87.3,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "CHARM"
@@ -5701,7 +5892,7 @@
       "speciesId": "ninetales_alolan_shadow",
       "defaultVariantId": "powder_snow--weather_ball_ice--psyshock",
       "evidence": {
-        "pvpokeScorePrior": 87.1,
+        "pvpokeScorePrior": 87,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "CHARM"
@@ -5764,7 +5955,7 @@
       "speciesId": "oinkologne_female",
       "defaultVariantId": "take_down--trailblaze--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 85.7,
+        "pvpokeScorePrior": 85.4,
         "retainedFastMoves": [
           "TAKE_DOWN",
           "MUD_SLAP"
@@ -5826,7 +6017,7 @@
       "speciesId": "oranguru",
       "defaultVariantId": "confusion--trailblaze--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 85.5,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
           "CONFUSION",
           "ZEN_HEADBUTT"
@@ -5889,7 +6080,7 @@
       "speciesId": "orthworm",
       "defaultVariantId": "mud_slap--rock_tomb--iron_head",
       "evidence": {
-        "pvpokeScorePrior": 87.2,
+        "pvpokeScorePrior": 86.7,
         "retainedFastMoves": [
           "MUD_SLAP",
           "IRON_TAIL"
@@ -5951,7 +6142,7 @@
       "speciesId": "overqwil",
       "defaultVariantId": "poison_sting--dark_pulse--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 85.7,
+        "pvpokeScorePrior": 85.6,
         "retainedFastMoves": [
           "POISON_STING",
           "POISON_JAB"
@@ -6014,7 +6205,7 @@
       "speciesId": "pelipper",
       "defaultVariantId": "wing_attack--weather_ball_water--hurricane",
       "evidence": {
-        "pvpokeScorePrior": 88.8,
+        "pvpokeScorePrior": 88.9,
         "retainedFastMoves": [
           "WING_ATTACK",
           "WATER_GUN"
@@ -6077,7 +6268,7 @@
       "speciesId": "persian",
       "defaultVariantId": "scratch--power_gem--night_slash",
       "evidence": {
-        "pvpokeScorePrior": 86.5,
+        "pvpokeScorePrior": 86.1,
         "retainedFastMoves": [
           "SCRATCH",
           "FEINT_ATTACK"
@@ -6140,7 +6331,7 @@
       "speciesId": "persian_shadow",
       "defaultVariantId": "scratch--power_gem--night_slash",
       "evidence": {
-        "pvpokeScorePrior": 85.7,
+        "pvpokeScorePrior": 85.4,
         "retainedFastMoves": [
           "SCRATCH",
           "FEINT_ATTACK"
@@ -6203,7 +6394,7 @@
       "speciesId": "politoed",
       "defaultVariantId": "mud_shot--weather_ball_water--ice_beam",
       "evidence": {
-        "pvpokeScorePrior": 85.4,
+        "pvpokeScorePrior": 85.6,
         "retainedFastMoves": [
           "MUD_SHOT",
           "BUBBLE"
@@ -6266,7 +6457,7 @@
       "speciesId": "politoed_shadow",
       "defaultVariantId": "mud_shot--weather_ball_water--ice_beam",
       "evidence": {
-        "pvpokeScorePrior": 86.2,
+        "pvpokeScorePrior": 86.5,
         "retainedFastMoves": [
           "MUD_SHOT",
           "BUBBLE"
@@ -6326,28 +6517,25 @@
       ]
     },
     {
-      "speciesId": "primarina",
-      "defaultVariantId": "waterfall--moonblast--hydro_cannon",
+      "speciesId": "pyukumuku",
+      "defaultVariantId": "soak--mirror_coat",
       "evidence": {
-        "pvpokeScorePrior": 85.4,
+        "pvpokeScorePrior": 93.3,
         "retainedFastMoves": [
-          "WATERFALL",
-          "CHARM"
+          "SOAK",
+          "COUNTER"
         ],
         "retainedChargedMoves": [
-          "HYDRO_CANNON",
-          "MOONBLAST",
-          "DISARMING_VOICE",
-          "PSYCHIC"
+          "MIRROR_COAT"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "waterfall--moonblast--hydro_cannon",
-          "fastMove": "WATERFALL",
-          "chargedMove1": "HYDRO_CANNON",
-          "chargedMove2": "MOONBLAST",
+          "id": "soak--mirror_coat",
+          "fastMove": "SOAK",
+          "chargedMove1": "MIRROR_COAT",
+          "chargedMove2": null,
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -6355,7 +6543,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "waterfall--moonblast--hydro_cannon"
+              "soak--mirror_coat"
             ]
           },
           "acquisitionRequirements": {
@@ -6363,16 +6551,14 @@
               "kind": "regular"
             },
             "chargedMove1": {
-              "kind": "elite"
-            },
-            "chargedMove2": {
               "kind": "regular"
-            }
+            },
+            "chargedMove2": null
           },
           "storageKeys": {
-            "0-0": "primarina_0-0.csv",
-            "1-1": "primarina_1-1.csv",
-            "2-2": "primarina_2-2.csv"
+            "0-0": "pyukumuku_0-0.csv",
+            "1-1": "pyukumuku_1-1.csv",
+            "2-2": "pyukumuku_2-2.csv"
           },
           "completeness": {
             "0-0": true,
@@ -6392,7 +6578,7 @@
       "speciesId": "qwilfish_hisuian",
       "defaultVariantId": "poison_sting--dark_pulse--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 86.3,
+        "pvpokeScorePrior": 86.2,
         "retainedFastMoves": [
           "POISON_STING",
           "POISON_JAB"
@@ -6455,7 +6641,7 @@
       "speciesId": "qwilfish_shadow",
       "defaultVariantId": "poison_sting--shadow_ball--aqua_tail",
       "evidence": {
-        "pvpokeScorePrior": 85.6,
+        "pvpokeScorePrior": 85.5,
         "retainedFastMoves": [
           "POISON_STING",
           "WATER_GUN"
@@ -6579,27 +6765,27 @@
     },
     {
       "speciesId": "registeel",
-      "defaultVariantId": "lock_on--zap_cannon--flash_cannon",
+      "defaultVariantId": "lock_on--focus_blast--flash_cannon",
       "evidence": {
-        "pvpokeScorePrior": 88.1,
+        "pvpokeScorePrior": 87.2,
         "retainedFastMoves": [
           "LOCK_ON",
           "METAL_CLAW"
         ],
         "retainedChargedMoves": [
           "FLASH_CANNON",
-          "ZAP_CANNON",
           "FOCUS_BLAST",
+          "ZAP_CANNON",
           "RETURN"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "lock_on--zap_cannon--flash_cannon",
+          "id": "lock_on--focus_blast--flash_cannon",
           "fastMove": "LOCK_ON",
           "chargedMove1": "FLASH_CANNON",
-          "chargedMove2": "ZAP_CANNON",
+          "chargedMove2": "FOCUS_BLAST",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -6607,7 +6793,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "lock_on--zap_cannon--flash_cannon"
+              "lock_on--focus_blast--flash_cannon"
             ]
           },
           "acquisitionRequirements": {
@@ -6618,7 +6804,7 @@
               "kind": "regular"
             },
             "chargedMove2": {
-              "kind": "elite"
+              "kind": "regular"
             }
           },
           "storageKeys": {
@@ -6644,7 +6830,7 @@
       "speciesId": "rillaboom",
       "defaultVariantId": "scratch--earth_power--drum_beating",
       "evidence": {
-        "pvpokeScorePrior": 86.6,
+        "pvpokeScorePrior": 86.9,
         "retainedFastMoves": [
           "SCRATCH",
           "RAZOR_LEAF"
@@ -6707,14 +6893,14 @@
       "speciesId": "runerigus",
       "defaultVariantId": "shadow_claw--sand_tomb--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 86.8,
+        "pvpokeScorePrior": 87.9,
         "retainedFastMoves": [
           "SHADOW_CLAW",
           "ASTONISH"
         ],
         "retainedChargedMoves": [
-          "SAND_TOMB",
           "BRUTAL_SWING",
+          "SAND_TOMB",
           "SHADOW_BALL",
           "ROCK_TOMB"
         ],
@@ -6724,8 +6910,8 @@
         {
           "id": "shadow_claw--sand_tomb--brutal_swing",
           "fastMove": "SHADOW_CLAW",
-          "chargedMove1": "SAND_TOMB",
-          "chargedMove2": "BRUTAL_SWING",
+          "chargedMove1": "BRUTAL_SWING",
+          "chargedMove2": "SAND_TOMB",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -6770,7 +6956,7 @@
       "speciesId": "sableye",
       "defaultVariantId": "shadow_claw--power_gem--foul_play",
       "evidence": {
-        "pvpokeScorePrior": 89.8,
+        "pvpokeScorePrior": 89.9,
         "retainedFastMoves": [
           "SHADOW_CLAW",
           "FEINT_ATTACK"
@@ -6896,7 +7082,7 @@
       "speciesId": "sandslash_alolan",
       "defaultVariantId": "powder_snow--ice_punch--drill_run",
       "evidence": {
-        "pvpokeScorePrior": 88.2,
+        "pvpokeScorePrior": 87.6,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "SHADOW_CLAW"
@@ -6959,7 +7145,7 @@
       "speciesId": "sandslash_alolan_shadow",
       "defaultVariantId": "powder_snow--ice_punch--drill_run",
       "evidence": {
-        "pvpokeScorePrior": 87.7,
+        "pvpokeScorePrior": 87.1,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "SHADOW_CLAW"
@@ -7022,7 +7208,7 @@
       "speciesId": "seaking",
       "defaultVariantId": "peck--icy_wind--drill_run",
       "evidence": {
-        "pvpokeScorePrior": 87.7,
+        "pvpokeScorePrior": 87.6,
         "retainedFastMoves": [
           "PECK",
           "WATERFALL"
@@ -7085,7 +7271,7 @@
       "speciesId": "sealeo",
       "defaultVariantId": "powder_snow--surf--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 87.1,
+        "pvpokeScorePrior": 86.7,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "WATER_GUN"
@@ -7148,7 +7334,7 @@
       "speciesId": "sealeo_shadow",
       "defaultVariantId": "powder_snow--surf--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 86.7,
+        "pvpokeScorePrior": 86.3,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "WATER_GUN"
@@ -7211,7 +7397,7 @@
       "speciesId": "shelgon",
       "defaultVariantId": "dragon_breath--twister--crunch",
       "evidence": {
-        "pvpokeScorePrior": 87.1,
+        "pvpokeScorePrior": 87.4,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "EMBER"
@@ -7337,7 +7523,7 @@
       "speciesId": "skarmory",
       "defaultVariantId": "air_slash--drill_run--brave_bird",
       "evidence": {
-        "pvpokeScorePrior": 87.3,
+        "pvpokeScorePrior": 87.1,
         "retainedFastMoves": [
           "AIR_SLASH",
           "STEEL_WING"
@@ -7400,7 +7586,7 @@
       "speciesId": "sliggoo",
       "defaultVariantId": "dragon_breath--dragon_pulse--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 88.6,
+        "pvpokeScorePrior": 88.8,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "WATER_GUN"
@@ -7463,7 +7649,7 @@
       "speciesId": "snorlax",
       "defaultVariantId": "psywave--super_power--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 89.6,
+        "pvpokeScorePrior": 89.4,
         "retainedFastMoves": [
           "PSYWAVE",
           "LICK"
@@ -7526,7 +7712,7 @@
       "speciesId": "snorlax_shadow",
       "defaultVariantId": "psywave--super_power--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 88.4,
+        "pvpokeScorePrior": 87.9,
         "retainedFastMoves": [
           "PSYWAVE",
           "LICK"
@@ -7589,14 +7775,14 @@
       "speciesId": "solrock",
       "defaultVariantId": "psywave--weather_ball_fire--rock_slide",
       "evidence": {
-        "pvpokeScorePrior": 85.5,
+        "pvpokeScorePrior": 87,
         "retainedFastMoves": [
           "PSYWAVE",
           "CONFUSION"
         ],
         "retainedChargedMoves": [
-          "WEATHER_BALL_FIRE",
           "ROCK_SLIDE",
+          "WEATHER_BALL_FIRE",
           "PSYCHIC",
           "SOLAR_BEAM"
         ],
@@ -7606,8 +7792,8 @@
         {
           "id": "psywave--weather_ball_fire--rock_slide",
           "fastMove": "PSYWAVE",
-          "chargedMove1": "WEATHER_BALL_FIRE",
-          "chargedMove2": "ROCK_SLIDE",
+          "chargedMove1": "ROCK_SLIDE",
+          "chargedMove2": "WEATHER_BALL_FIRE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -7669,8 +7855,8 @@
         {
           "id": "shadow_claw--rock_tomb--lunge",
           "fastMove": "SHADOW_CLAW",
-          "chargedMove1": "ROCK_TOMB",
-          "chargedMove2": "LUNGE",
+          "chargedMove1": "LUNGE",
+          "chargedMove2": "ROCK_TOMB",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -7715,7 +7901,7 @@
       "speciesId": "spiritomb",
       "defaultVariantId": "sucker_punch--shadow_ball--rock_tomb",
       "evidence": {
-        "pvpokeScorePrior": 87.3,
+        "pvpokeScorePrior": 87.6,
         "retainedFastMoves": [
           "SUCKER_PUNCH"
         ],
@@ -7773,10 +7959,73 @@
       ]
     },
     {
+      "speciesId": "starmie_shadow",
+      "defaultVariantId": "psywave--triple_axel--aqua_jet",
+      "evidence": {
+        "pvpokeScorePrior": 87.4,
+        "retainedFastMoves": [
+          "PSYWAVE",
+          "WATER_GUN"
+        ],
+        "retainedChargedMoves": [
+          "AQUA_JET",
+          "TRIPLE_AXEL",
+          "POWER_GEM",
+          "SURF"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "psywave--triple_axel--aqua_jet",
+          "fastMove": "PSYWAVE",
+          "chargedMove1": "AQUA_JET",
+          "chargedMove2": "TRIPLE_AXEL",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "psywave--triple_axel--aqua_jet"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "starmie_shadow_0-0.csv",
+            "1-1": "starmie_shadow_1-1.csv",
+            "2-2": "starmie_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "steelix",
       "defaultVariantId": "dragon_tail--psychic_fangs--earthquake",
       "evidence": {
-        "pvpokeScorePrior": 88.5,
+        "pvpokeScorePrior": 88.2,
         "retainedFastMoves": [
           "DRAGON_TAIL",
           "THUNDER_FANG"
@@ -7839,7 +8088,7 @@
       "speciesId": "steelix_shadow",
       "defaultVariantId": "dragon_tail--psychic_fangs--earthquake",
       "evidence": {
-        "pvpokeScorePrior": 86.3,
+        "pvpokeScorePrior": 85.5,
         "retainedFastMoves": [
           "DRAGON_TAIL",
           "THUNDER_FANG"
@@ -7902,7 +8151,7 @@
       "speciesId": "stunfisk",
       "defaultVariantId": "thunder_shock--mud_bomb--discharge",
       "evidence": {
-        "pvpokeScorePrior": 85.3,
+        "pvpokeScorePrior": 85.9,
         "retainedFastMoves": [
           "THUNDER_SHOCK",
           "MUD_SHOT"
@@ -7964,7 +8213,7 @@
       "speciesId": "stunfisk_galarian",
       "defaultVariantId": "mud_shot--rock_slide--earthquake",
       "evidence": {
-        "pvpokeScorePrior": 87.5,
+        "pvpokeScorePrior": 91.3,
         "retainedFastMoves": [
           "MUD_SHOT",
           "METAL_CLAW"
@@ -8027,7 +8276,7 @@
       "speciesId": "swalot",
       "defaultVariantId": "infestation--sludge--ice_beam",
       "evidence": {
-        "pvpokeScorePrior": 87.7,
+        "pvpokeScorePrior": 87.4,
         "retainedFastMoves": [
           "INFESTATION",
           "MUD_SHOT"
@@ -8153,7 +8402,7 @@
       "speciesId": "thievul",
       "defaultVariantId": "sucker_punch--night_slash--icy_wind",
       "evidence": {
-        "pvpokeScorePrior": 86.7,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
           "SUCKER_PUNCH",
           "SNARL"
@@ -8212,73 +8461,10 @@
       ]
     },
     {
-      "speciesId": "throh",
-      "defaultVariantId": "low_kick--brick_break--body_slam",
-      "evidence": {
-        "pvpokeScorePrior": 85.5,
-        "retainedFastMoves": [
-          "LOW_KICK",
-          "ZEN_HEADBUTT"
-        ],
-        "retainedChargedMoves": [
-          "BRICK_BREAK",
-          "BODY_SLAM",
-          "FOCUS_BLAST",
-          "LOW_SWEEP"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "low_kick--brick_break--body_slam",
-          "fastMove": "LOW_KICK",
-          "chargedMove1": "BRICK_BREAK",
-          "chargedMove2": "BODY_SLAM",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "low_kick--brick_break--body_slam"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "throh_0-0.csv",
-            "1-1": "throh_1-1.csv",
-            "2-2": "throh_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "tinkaton",
       "defaultVariantId": "fairy_wind--gigaton_hammer--bulldoze",
       "evidence": {
-        "pvpokeScorePrior": 94.2,
+        "pvpokeScorePrior": 93.7,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "ROCK_SMASH"
@@ -8402,27 +8588,27 @@
     },
     {
       "speciesId": "togetic",
-      "defaultVariantId": "fairy_wind--psyshock--draining_kiss",
+      "defaultVariantId": "fairy_wind--psyshock--heat_wave",
       "evidence": {
-        "pvpokeScorePrior": 85.4,
+        "pvpokeScorePrior": 87.1,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "EXTRASENSORY"
         ],
         "retainedChargedMoves": [
+          "HEAT_WAVE",
           "PSYSHOCK",
           "DRAINING_KISS",
-          "HEAT_WAVE",
           "AERIAL_ACE"
         ],
         "rejections": []
       },
       "candidates": [
         {
-          "id": "fairy_wind--psyshock--draining_kiss",
+          "id": "fairy_wind--psyshock--heat_wave",
           "fastMove": "FAIRY_WIND",
-          "chargedMove1": "PSYSHOCK",
-          "chargedMove2": "DRAINING_KISS",
+          "chargedMove1": "HEAT_WAVE",
+          "chargedMove2": "PSYSHOCK",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -8430,7 +8616,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "fairy_wind--psyshock--draining_kiss"
+              "fairy_wind--psyshock--heat_wave"
             ]
           },
           "acquisitionRequirements": {
@@ -8464,198 +8650,10 @@
       ]
     },
     {
-      "speciesId": "toucannon",
-      "defaultVariantId": "peck--drill_peck--beak_blast",
-      "evidence": {
-        "pvpokeScorePrior": 85.4,
-        "retainedFastMoves": [
-          "PECK",
-          "BULLET_SEED"
-        ],
-        "retainedChargedMoves": [
-          "BEAK_BLAST",
-          "DRILL_PECK",
-          "ROCK_BLAST",
-          "FLASH_CANNON"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "peck--drill_peck--beak_blast",
-          "fastMove": "PECK",
-          "chargedMove1": "BEAK_BLAST",
-          "chargedMove2": "DRILL_PECK",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "peck--drill_peck--beak_blast"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "elite"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "toucannon_0-0.csv",
-            "1-1": "toucannon_1-1.csv",
-            "2-2": "toucannon_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
-      "speciesId": "toucannon_shadow",
-      "defaultVariantId": "peck--drill_peck--beak_blast",
-      "evidence": {
-        "pvpokeScorePrior": 85.7,
-        "retainedFastMoves": [
-          "PECK",
-          "BULLET_SEED"
-        ],
-        "retainedChargedMoves": [
-          "BEAK_BLAST",
-          "DRILL_PECK",
-          "ROCK_BLAST",
-          "FLASH_CANNON"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "peck--drill_peck--beak_blast",
-          "fastMove": "PECK",
-          "chargedMove1": "BEAK_BLAST",
-          "chargedMove2": "DRILL_PECK",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "peck--drill_peck--beak_blast"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "elite"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "toucannon_shadow_0-0.csv",
-            "1-1": "toucannon_shadow_1-1.csv",
-            "2-2": "toucannon_shadow_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
-      "speciesId": "toxapex",
-      "defaultVariantId": "poison_jab--sludge_wave--brine",
-      "evidence": {
-        "pvpokeScorePrior": 85.4,
-        "retainedFastMoves": [
-          "POISON_JAB",
-          "BITE"
-        ],
-        "retainedChargedMoves": [
-          "BRINE",
-          "SLUDGE_WAVE",
-          "GUNK_SHOT"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "poison_jab--sludge_wave--brine",
-          "fastMove": "POISON_JAB",
-          "chargedMove1": "BRINE",
-          "chargedMove2": "SLUDGE_WAVE",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "poison_jab--sludge_wave--brine"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "toxapex_0-0.csv",
-            "1-1": "toxapex_1-1.csv",
-            "2-2": "toxapex_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "turtonator",
       "defaultVariantId": "incinerate--dragon_claw--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 86.3,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
           "INCINERATE",
           "EMBER"
@@ -8718,7 +8716,7 @@
       "speciesId": "umbreon",
       "defaultVariantId": "snarl--foul_play--dark_pulse",
       "evidence": {
-        "pvpokeScorePrior": 90.9,
+        "pvpokeScorePrior": 91.2,
         "retainedFastMoves": [
           "SNARL",
           "FEINT_ATTACK"
@@ -8778,80 +8776,17 @@
       ]
     },
     {
-      "speciesId": "ursaluna",
-      "defaultVariantId": "scratch--swift--high_horsepower",
-      "evidence": {
-        "pvpokeScorePrior": 85.3,
-        "retainedFastMoves": [
-          "SCRATCH",
-          "SMACK_DOWN"
-        ],
-        "retainedChargedMoves": [
-          "SWIFT",
-          "HIGH_HORSEPOWER",
-          "ICE_PUNCH",
-          "TRAILBLAZE"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "scratch--swift--high_horsepower",
-          "fastMove": "SCRATCH",
-          "chargedMove1": "SWIFT",
-          "chargedMove2": "HIGH_HORSEPOWER",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "scratch--swift--high_horsepower"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "elite"
-            }
-          },
-          "storageKeys": {
-            "0-0": "ursaluna_0-0.csv",
-            "1-1": "ursaluna_1-1.csv",
-            "2-2": "ursaluna_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
       "speciesId": "vigoroth",
       "defaultVariantId": "scratch--rock_slide--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 85.6,
+        "pvpokeScorePrior": 86.6,
         "retainedFastMoves": [
           "SCRATCH",
           "COUNTER"
         ],
         "retainedChargedMoves": [
-          "BODY_SLAM",
           "ROCK_SLIDE",
+          "BODY_SLAM",
           "BRICK_BREAK",
           "BULLDOZE"
         ],
@@ -8861,8 +8796,8 @@
         {
           "id": "scratch--rock_slide--body_slam",
           "fastMove": "SCRATCH",
-          "chargedMove1": "BODY_SLAM",
-          "chargedMove2": "ROCK_SLIDE",
+          "chargedMove1": "ROCK_SLIDE",
+          "chargedMove2": "BODY_SLAM",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -8904,10 +8839,73 @@
       ]
     },
     {
+      "speciesId": "vigoroth_shadow",
+      "defaultVariantId": "scratch--rock_slide--body_slam",
+      "evidence": {
+        "pvpokeScorePrior": 85.8,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "COUNTER"
+        ],
+        "retainedChargedMoves": [
+          "ROCK_SLIDE",
+          "BODY_SLAM",
+          "BRICK_BREAK",
+          "BULLDOZE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--rock_slide--body_slam",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "ROCK_SLIDE",
+          "chargedMove2": "BODY_SLAM",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--rock_slide--body_slam"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "vigoroth_shadow_0-0.csv",
+            "1-1": "vigoroth_shadow_1-1.csv",
+            "2-2": "vigoroth_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
       "speciesId": "walrein",
       "defaultVariantId": "powder_snow--water_pulse--icicle_spear",
       "evidence": {
-        "pvpokeScorePrior": 87.1,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "WATERFALL"
@@ -8970,7 +8968,7 @@
       "speciesId": "walrein_shadow",
       "defaultVariantId": "powder_snow--water_pulse--icicle_spear",
       "evidence": {
-        "pvpokeScorePrior": 86,
+        "pvpokeScorePrior": 85.7,
         "retainedFastMoves": [
           "POWDER_SNOW",
           "WATERFALL"
@@ -9031,12 +9029,12 @@
     },
     {
       "speciesId": "wartortle",
-      "defaultVariantId": "bite--ice_beam--aqua_jet",
+      "defaultVariantId": "waterfall--ice_beam--aqua_jet",
       "evidence": {
-        "pvpokeScorePrior": 87.2,
+        "pvpokeScorePrior": 86.8,
         "retainedFastMoves": [
-          "BITE",
-          "WATER_GUN"
+          "WATERFALL",
+          "BITE"
         ],
         "retainedChargedMoves": [
           "AQUA_JET",
@@ -9048,8 +9046,8 @@
       },
       "candidates": [
         {
-          "id": "bite--ice_beam--aqua_jet",
-          "fastMove": "BITE",
+          "id": "waterfall--ice_beam--aqua_jet",
+          "fastMove": "WATERFALL",
           "chargedMove1": "AQUA_JET",
           "chargedMove2": "ICE_BEAM",
           "isDefault": true,
@@ -9059,7 +9057,7 @@
               "overall"
             ],
             "sourceVariantIds": [
-              "bite--ice_beam--aqua_jet"
+              "waterfall--ice_beam--aqua_jet"
             ]
           },
           "acquisitionRequirements": {
@@ -9096,14 +9094,14 @@
       "speciesId": "weezing_galarian",
       "defaultVariantId": "fairy_wind--sludge--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 86.6,
+        "pvpokeScorePrior": 87.8,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "TACKLE"
         ],
         "retainedChargedMoves": [
-          "SLUDGE",
           "BRUTAL_SWING",
+          "SLUDGE",
           "PLAY_ROUGH",
           "OVERHEAT"
         ],
@@ -9113,8 +9111,8 @@
         {
           "id": "fairy_wind--sludge--brutal_swing",
           "fastMove": "FAIRY_WIND",
-          "chargedMove1": "SLUDGE",
-          "chargedMove2": "BRUTAL_SWING",
+          "chargedMove1": "BRUTAL_SWING",
+          "chargedMove2": "SLUDGE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -9159,14 +9157,14 @@
       "speciesId": "weezing_galarian_shadow",
       "defaultVariantId": "fairy_wind--sludge--brutal_swing",
       "evidence": {
-        "pvpokeScorePrior": 86.6,
+        "pvpokeScorePrior": 87.8,
         "retainedFastMoves": [
           "FAIRY_WIND",
           "TACKLE"
         ],
         "retainedChargedMoves": [
-          "SLUDGE",
           "BRUTAL_SWING",
+          "SLUDGE",
           "PLAY_ROUGH",
           "OVERHEAT"
         ],
@@ -9176,8 +9174,8 @@
         {
           "id": "fairy_wind--sludge--brutal_swing",
           "fastMove": "FAIRY_WIND",
-          "chargedMove1": "SLUDGE",
-          "chargedMove2": "BRUTAL_SWING",
+          "chargedMove1": "BRUTAL_SWING",
+          "chargedMove2": "SLUDGE",
           "isDefault": true,
           "evidence": {
             "kind": "preferred",
@@ -9222,7 +9220,7 @@
       "speciesId": "wobbuffet",
       "defaultVariantId": "counter--return--mirror_coat",
       "evidence": {
-        "pvpokeScorePrior": 86.1,
+        "pvpokeScorePrior": 86.4,
         "retainedFastMoves": [
           "COUNTER",
           "CHARM"
@@ -9283,7 +9281,7 @@
       "speciesId": "wormadam_trash",
       "defaultVariantId": "sucker_punch--iron_head--bug_buzz",
       "evidence": {
-        "pvpokeScorePrior": 86.3,
+        "pvpokeScorePrior": 86.5,
         "retainedFastMoves": [
           "SUCKER_PUNCH",
           "METAL_SOUND"
@@ -9345,7 +9343,7 @@
       "speciesId": "zweilous",
       "defaultVariantId": "dragon_breath--dark_pulse--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 86.6,
+        "pvpokeScorePrior": 86.7,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "BITE"
@@ -9408,7 +9406,7 @@
       "speciesId": "zweilous_shadow",
       "defaultVariantId": "dragon_breath--dark_pulse--body_slam",
       "evidence": {
-        "pvpokeScorePrior": 87.3,
+        "pvpokeScorePrior": 87,
         "retainedFastMoves": [
           "DRAGON_BREATH",
           "BITE"

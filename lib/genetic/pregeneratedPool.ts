@@ -72,7 +72,12 @@ export function getPregeneratedFingerprint(formatId: BattleFormatId): string {
   const hash = createHash('sha256').update(
     `pregenerated-v1:${TOURNAMENT_POLICY.version}`,
   );
+  // Runtime assets are declared explicitly in the Next.js trace plan.
   for (const file of files)
-    hash.update(file).update(readFileSync(path.join(process.cwd(), file)));
+    hash
+      .update(file)
+      .update(
+        readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), file)),
+      );
   return hash.digest('hex');
 }

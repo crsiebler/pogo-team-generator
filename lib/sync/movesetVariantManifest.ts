@@ -591,15 +591,18 @@ function buildManifestSpecies(
         candidate.chargedMove1,
         candidateSet.formatId,
       );
-      const chargedMove2 = getMoveAvailability(
-        candidateSet.speciesId,
-        candidate.chargedMove2,
-        candidateSet.formatId,
-      );
+      const chargedMove2 =
+        candidate.chargedMove2 === null
+          ? null
+          : getMoveAvailability(
+              candidateSet.speciesId,
+              candidate.chargedMove2,
+              candidateSet.formatId,
+            );
       if (
         fastMove.kind === 'excluded' ||
         chargedMove1.kind === 'excluded' ||
-        chargedMove2.kind === 'excluded'
+        chargedMove2?.kind === 'excluded'
       ) {
         throw new Error(
           `[sync-manifest] Candidate '${candidate.id}' is no longer eligible for ${selection.formatId}/${selection.speciesId}`,
@@ -835,7 +838,7 @@ function validatePreparedSimulationCsvTarget(
     : null;
   const canonicalPart = '[a-z0-9]+(?:_[a-z0-9]+)*';
   const canonicalFilenamePattern = new RegExp(
-    `^${canonicalPart}(?:(?:--${canonicalPart}){3})?_(?:0-0|1-1|2-2)\\.csv$`,
+    `^${canonicalPart}(?:(?:--${canonicalPart}){2,3})?_(?:0-0|1-1|2-2)\\.csv$`,
   );
   if (
     !expectedDirectory ||
@@ -973,7 +976,10 @@ function validateRuntimeSnapshotManifestBindings(
         variantId: snapshot.dictionaries.variantIds[variantIdIndex],
         fastMove: snapshot.dictionaries.moves[fastMoveIndex],
         chargedMove1: snapshot.dictionaries.moves[charged1Index],
-        chargedMove2: snapshot.dictionaries.moves[charged2Index],
+        chargedMove2:
+          charged2Index === null
+            ? null
+            : snapshot.dictionaries.moves[charged2Index],
       }),
     );
     const expectedDefaults = [...manifest.species]

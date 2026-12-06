@@ -224,12 +224,9 @@ const selectableBattleFormatIds: readonly BattleFormatId[] = [
   'mega-great-league',
   'mega-ultra-league',
   'mega-master-league',
-  'laic-2027-gbl-cup',
-  'laic-2027-cup',
   'spectral-cup',
   'cauldron-cup',
   'battle-frontier-master',
-  'devon-trail-cup',
   'devon-fable-cup',
   'gymbreakers-season-7',
 ];

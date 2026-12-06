@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "A web application that generates optimized 6-Pokémon teams for Play! Pokémon Great League (CP 1500) tournaments using genetic algorithms. Analyzes type coverage, move synergy, and strategic lineup patterns (ABA/ABB/ABC) to create competitive teams.",
   "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "analyze:generate-team-trace": "bun run lib/scripts/analyzeGenerateTeamTrace.ts",
     "build": "next build",
@@ -21,7 +24,7 @@
     "@tailwindcss/postcss": "^4.1.18",
     "autoprefixer": "^10.4.22",
     "csv-parse": "^7.0.3",
-    "next": "^16.4.1",
+    "next": "16.5.0",
     "postcss": "^8.5.31",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

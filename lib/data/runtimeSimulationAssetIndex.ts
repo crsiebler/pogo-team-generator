@@ -32,7 +32,7 @@ const catalogDirectories = new Set(
   ),
 );
 const canonicalAssetFilenamePattern =
-  /^(?:moveset-variants\.json|[a-z0-9]+(?:_[a-z0-9]+)*(?:(?:--[a-z0-9]+(?:_[a-z0-9]+)*){3})?_(?:0-0|1-1|2-2)\.csv)$/;
+  /^(?:moveset-variants\.json|[a-z0-9]+(?:_[a-z0-9]+)*(?:(?:--[a-z0-9]+(?:_[a-z0-9]+)*){2,3})?_(?:0-0|1-1|2-2)\.csv)$/;
 
 function fail(pathValue: string, message: string): never {
   throw new RuntimeSimulationAssetIndexValidationError(pathValue, message);

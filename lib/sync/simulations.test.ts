@@ -15,6 +15,8 @@ const VALID_SIMULATION_CSV =
 describe('simulation evidence species cells', () => {
   it.each([
     ['Castform H+WBR/EB', 'Castform'],
+    ['Wynaut C+MC', 'Wynaut'],
+    ['Pyukumuku So+MC', 'Pyukumuku'],
     ['Sealeo (Shadow) PS+S/BS', 'Sealeo (Shadow)'],
     ['Malamar (Mega) Psy+FoP/SP/Psb+', 'Malamar (Mega)'],
   ])('extracts the species name from %s', (cell, expected) => {

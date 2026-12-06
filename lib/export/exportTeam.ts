@@ -60,7 +60,7 @@ export function exportTeam(
     const exportedMoves = [
       moveset.fastMove,
       moveset.chargedMove1,
-      moveset.chargedMove2,
+      ...(moveset.chargedMove2 ? [moveset.chargedMove2] : []),
     ];
     if (moveset.additionalChargedMove) {
       exportedMoves.push(moveset.additionalChargedMove);
@@ -92,11 +92,13 @@ export function exportTeam(
         'chargedMove1',
         requirements.chargedMove1,
       ),
-      formatAcquisitionRequirement(
-        moveset.chargedMove2,
-        'chargedMove2',
-        requirements.chargedMove2,
-      ),
+      moveset.chargedMove2 && requirements.chargedMove2
+        ? formatAcquisitionRequirement(
+            moveset.chargedMove2,
+            'chargedMove2',
+            requirements.chargedMove2,
+          )
+        : null,
     ].filter((requirement): requirement is string => requirement !== null);
 
     if (specialRequirements.length > 0) {

@@ -10,17 +10,17 @@
       {
         "key": "formats/little-cup.json",
         "algorithm": "sha256",
-        "digest": "00ca9a4e130592203f8f141ee15d1358c42b02d37e479f63d462d1075303c963"
+        "digest": "d122a728dcf1a4e12129c0b2685e6f3911cae577dcc8d09e4a1939a85b0e2d48"
       },
       {
         "key": "moves.json",
         "algorithm": "sha256",
-        "digest": "b1c39489b8b7c8bea577ee7327e7335dbbf0936db139455cc1bf46cb3c611c66"
+        "digest": "26a5fa18de729ed50f1dee194f41c90cd5547f38880e8ed5f5f29b53a83c2282"
       },
       {
         "key": "pokemon.json",
         "algorithm": "sha256",
-        "digest": "58e45ba87b2a10f3a6e3028a85f29d2ff396ca173bb6fc82d83f9a882a86da27"
+        "digest": "98ae9dfe439b00c2e06c584cad61a3d675a7975d4dd49832c1c2d45bd378c3dd"
       }
     ],
     "derivationSettings": {
@@ -2840,68 +2840,6 @@
             "0-0": "growlithe_hisuian_0-0.csv",
             "1-1": "growlithe_hisuian_1-1.csv",
             "2-2": "growlithe_hisuian_2-2.csv"
-          },
-          "completeness": {
-            "0-0": true,
-            "1-1": true,
-            "2-2": true
-          },
-          "evaluationCounts": {
-            "0-0": 100,
-            "1-1": 100,
-            "2-2": 100
-          },
-          "active": true
-        }
-      ]
-    },
-    {
-      "speciesId": "growlithe_shadow",
-      "defaultVariantId": "ember--flame_wheel--body_slam",
-      "evidence": {
-        "pvpokeScorePrior": 77.7,
-        "retainedFastMoves": [
-          "EMBER",
-          "BITE"
-        ],
-        "retainedChargedMoves": [
-          "FLAME_WHEEL",
-          "BODY_SLAM",
-          "FLAMETHROWER"
-        ],
-        "rejections": []
-      },
-      "candidates": [
-        {
-          "id": "ember--flame_wheel--body_slam",
-          "fastMove": "EMBER",
-          "chargedMove1": "FLAME_WHEEL",
-          "chargedMove2": "BODY_SLAM",
-          "isDefault": true,
-          "evidence": {
-            "kind": "preferred",
-            "sourceCategories": [
-              "overall"
-            ],
-            "sourceVariantIds": [
-              "ember--flame_wheel--body_slam"
-            ]
-          },
-          "acquisitionRequirements": {
-            "fastMove": {
-              "kind": "regular"
-            },
-            "chargedMove1": {
-              "kind": "regular"
-            },
-            "chargedMove2": {
-              "kind": "regular"
-            }
-          },
-          "storageKeys": {
-            "0-0": "growlithe_shadow_0-0.csv",
-            "1-1": "growlithe_shadow_1-1.csv",
-            "2-2": "growlithe_shadow_2-2.csv"
           },
           "completeness": {
             "0-0": true,
@@ -8886,6 +8824,64 @@
             "0-0": "wooper_shadow_0-0.csv",
             "1-1": "wooper_shadow_1-1.csv",
             "2-2": "wooper_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 100,
+            "1-1": 100,
+            "2-2": 100
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "wynaut",
+      "defaultVariantId": "counter--mirror_coat",
+      "evidence": {
+        "pvpokeScorePrior": 97.9,
+        "retainedFastMoves": [
+          "COUNTER",
+          "SPLASH"
+        ],
+        "retainedChargedMoves": [
+          "MIRROR_COAT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "counter--mirror_coat",
+          "fastMove": "COUNTER",
+          "chargedMove1": "MIRROR_COAT",
+          "chargedMove2": null,
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "counter--mirror_coat"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": null
+          },
+          "storageKeys": {
+            "0-0": "wynaut_0-0.csv",
+            "1-1": "wynaut_1-1.csv",
+            "2-2": "wynaut_2-2.csv"
           },
           "completeness": {
             "0-0": true,

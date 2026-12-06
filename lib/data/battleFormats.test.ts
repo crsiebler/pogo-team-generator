@@ -221,18 +221,15 @@ describe('battle format catalog', () => {
       'mega-great-league',
       'mega-ultra-league',
       'mega-master-league',
-      'laic-2027-gbl-cup',
-      'laic-2027-cup',
       'spectral-cup',
       'cauldron-cup',
       'battle-frontier-master',
-      'devon-trail-cup',
       'devon-fable-cup',
       'gymbreakers-season-7',
     ]);
   });
 
-  it('enables LAIC GBL with its own synchronized runtime data', () => {
+  it('retains LAIC GBL data without exposing the retired format', () => {
     expect(getBattleFormatById('laic-2027-gbl-cup')).toMatchObject({
       cup: 'laic2027gbl',
       cp: 1500,
@@ -240,7 +237,7 @@ describe('battle format catalog', () => {
     expect(() =>
       assertBattleFormatAvailable('laic-2027-gbl-cup'),
     ).not.toThrow();
-    expect(getSelectableBattleFormats().map(({ id }) => id)).toContain(
+    expect(getSelectableBattleFormats().map(({ id }) => id)).not.toContain(
       'laic-2027-gbl-cup',
     );
   });
