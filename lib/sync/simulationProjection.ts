@@ -221,20 +221,23 @@ export function parseVariantSimulationFilename(
   const idPart = '[a-z0-9]+(?:_[a-z0-9]+)*';
   const match = filename.match(
     new RegExp(
-      `^(${idPart})--(${idPart})--(${idPart})--(${idPart})_(0-0|1-1|2-2)\\.csv$`,
+      `^(${idPart})--(${idPart})--(${idPart})(?:--(${idPart}))?_(0-0|1-1|2-2)\\.csv$`,
     ),
   );
   if (!match) {
     return null;
   }
 
-  const variantId = `${match[2]}--${match[3]}--${match[4]}` as MovesetVariantId;
+  const variantId = match
+    .slice(2, 5)
+    .filter(Boolean)
+    .join('--') as MovesetVariantId;
   if (
     match[3] === match[4] ||
     getMovesetVariantId({
       fastMove: match[2],
       chargedMove1: match[3],
-      chargedMove2: match[4],
+      chargedMove2: match[4] ?? null,
     }) !== variantId
   ) {
     return null;

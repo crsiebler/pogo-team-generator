@@ -401,25 +401,7 @@ export async function runSync(options: SyncRunOptions = {}): Promise<void> {
     );
     validatePhase1SourceFiles(sourceResolution.sourcePath);
 
-    // Wipe existing data files
-    const filesToDelete = ['pokemon.json', 'moves.json'];
-    filesToDelete.forEach((file) => {
-      const filePath = path.join(syncConfig.outputDir, file);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-        console.log(`[sync] Deleted existing ${file}`);
-      }
-    });
-
-    const legacyRankingFiles = fs
-      .readdirSync(syncConfig.outputDir)
-      .filter((file) => /^cp\d+_(all|kanto)_.+_rankings\.csv$/.test(file));
-    legacyRankingFiles.forEach((file) => {
-      const filePath = path.join(syncConfig.outputDir, file);
-      fs.unlinkSync(filePath);
-      console.log(`[sync] Deleted legacy ranking file ${file}`);
-    });
-
+    // Replace generated files in place and preserve retired format data.
     const rankingsDir = path.join(syncConfig.outputDir, 'rankings');
     const previousOverallRankingsByFormatId = new Map<BattleFormatId, string>();
     if (options.resume) {
@@ -437,10 +419,6 @@ export async function runSync(options: SyncRunOptions = {}): Promise<void> {
           );
         }
       }
-    }
-    if (fs.existsSync(rankingsDir)) {
-      fs.rmSync(rankingsDir, { recursive: true, force: true });
-      console.log('[sync] Deleted existing rankings directory');
     }
 
     if (options.resume) {

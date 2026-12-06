@@ -449,7 +449,7 @@ function resolveRankingMoveId(moveName: string, pokemonName: string): string {
 
 /**
  * Get optimal moveset for a Pokémon from rankings.
- * Returns the highest-ranked moveset (1 fast move + 2 charged moves).
+ * Returns the highest-ranked moveset (one fast move and one or two charged moves).
  */
 export function getOptimalMoveset(
   pokemonName: string,

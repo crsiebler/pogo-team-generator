@@ -109,10 +109,10 @@ describe('TeamConfigPanel', () => {
     );
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Battle Format' }), {
-      target: { value: 'laic-2027-cup' },
+      target: { value: 'mega-great-league' },
     });
 
-    expect(onFormatChange).toHaveBeenCalledWith('laic-2027-cup');
+    expect(onFormatChange).toHaveBeenCalledWith('mega-great-league');
   });
 
   it('resets anchor selection UI when the selected format changes', () => {

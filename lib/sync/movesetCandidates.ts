@@ -42,6 +42,8 @@ export type MoveAvailabilityResolver = (
 export interface DeriveMovesetCandidatesInput {
   readonly evidence: AggregatedRankingMoveEvidence;
   readonly pokemonTypes: readonly string[];
+  /** The only eligible charged move in the species movepool, when applicable. */
+  readonly soleChargedMove?: string;
   readonly moves: readonly Move[];
   readonly getMoveAvailability: MoveAvailabilityResolver;
   /** Fixed fourth move from a valid four-element Mega ranking moveset. */
@@ -93,14 +95,14 @@ interface RankedMoveCandidate extends MoveMechanicsCandidate {
 }
 
 function toMoveset(moveIds: readonly string[]): Moveset | null {
-  if (moveIds.length < 3 || moveIds.length > 4) {
+  if (moveIds.length < 2 || moveIds.length > 4) {
     return null;
   }
-  const [fastMove, chargedMove1, chargedMove2] = moveIds;
+  const [fastMove, chargedMove1, chargedMove2 = null] = moveIds;
   if (
     !fastMove ||
     !chargedMove1 ||
-    !chargedMove2 ||
+    chargedMove2 === '' ||
     chargedMove1 === chargedMove2
   ) {
     return null;
@@ -114,11 +116,13 @@ function isMovesetEligible(
   evidence: AggregatedRankingMoveEvidence,
   getMoveAvailability: MoveAvailabilityResolver,
 ): boolean {
-  return [moveset.fastMove, moveset.chargedMove1, moveset.chargedMove2].every(
-    (moveId) =>
-      getMoveAvailability(evidence.speciesId, moveId, evidence.formatId)
-        .kind !== 'excluded',
-  );
+  return [moveset.fastMove, moveset.chargedMove1, moveset.chargedMove2]
+    .filter((id) => id !== null)
+    .every(
+      (moveId) =>
+        getMoveAvailability(evidence.speciesId, moveId, evidence.formatId)
+          .kind !== 'excluded',
+    );
 }
 
 function getRankedMovesetRejections(
@@ -131,8 +135,9 @@ function getRankedMovesetRejections(
     return [];
   }
 
-  return [moveset.fastMove, moveset.chargedMove1, moveset.chargedMove2].flatMap(
-    (moveId): RankedMovesetRejection[] => {
+  return [moveset.fastMove, moveset.chargedMove1, moveset.chargedMove2]
+    .filter((id) => id !== null)
+    .flatMap((moveId): RankedMovesetRejection[] => {
       const availability = getMoveAvailability(
         evidence.speciesId,
         moveId,
@@ -147,8 +152,7 @@ function getRankedMovesetRejections(
             },
           ]
         : [];
-    },
-  );
+    });
 }
 
 function compareUsageEvidence(
@@ -372,11 +376,20 @@ function getPreferredOverallEvidence(
 function createObservedCandidate(
   source: ObservedRankingMovesetEvidence,
   defaultSource: ObservedRankingMovesetEvidence | null,
+  soleChargedMove?: string,
 ): RankedCandidate | null {
-  const moveset = toMoveset(source.moveset);
-  if (!moveset) {
-    return null;
-  }
+  const observed = toMoveset(source.moveset);
+  if (!observed) return null;
+  // An excluded second attack (for example Frustration) cannot occupy a slot.
+  const moveset =
+    soleChargedMove &&
+    [observed.chargedMove1, observed.chargedMove2].includes(soleChargedMove)
+      ? {
+          fastMove: observed.fastMove,
+          chargedMove1: soleChargedMove,
+          chargedMove2: null,
+        }
+      : observed;
 
   const isDefault = source === defaultSource;
   return createRankedCandidate(
@@ -400,7 +413,11 @@ function createOverrideMoveset(
   const fastMove = source.fastMove ?? baseline?.fastMove;
   const chargedMoves =
     source.chargedMoves ??
-    (baseline ? [baseline.chargedMove1, baseline.chargedMove2] : undefined);
+    (baseline
+      ? [baseline.chargedMove1, baseline.chargedMove2].filter(
+          (id) => id !== null,
+        )
+      : undefined);
   if (!fastMove || !chargedMoves) {
     return null;
   }
@@ -465,6 +482,7 @@ function addSingleMoveSubstitutions(
     );
   });
 
+  if (moveset.chargedMove2 === null) return;
   retainedChargedMoves.forEach((chargedMove, moveRank) => {
     if (
       chargedMove !== moveset.chargedMove1 &&
@@ -635,14 +653,18 @@ export function deriveMovesetCandidates(
     }
     const candidate =
       source.source === 'observed'
-        ? createObservedCandidate(source, defaultSource)
+        ? createObservedCandidate(source, defaultSource, input.soleChargedMove)
         : createOverrideCandidate(
             source,
             defaultMoveset,
             evidence,
             getMoveAvailability,
           );
-    if (!candidate) {
+    if (
+      !candidate ||
+      (candidate.variant.chargedMove2 === null &&
+        candidate.variant.chargedMove1 !== input.soleChargedMove)
+    ) {
       continue;
     }
     if (source.source === 'observed') {

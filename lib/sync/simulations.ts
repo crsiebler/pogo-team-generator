@@ -15,7 +15,10 @@ import {
   normalizeToChoosableSpeciesId,
 } from '@/lib/data/aliases';
 import { BattleFormat, BattleFormatId } from '@/lib/data/battleFormats';
-import { createMoveAvailabilityResolver } from '@/lib/data/moveAvailability';
+import {
+  createMoveAvailabilityResolver,
+  getSoleEligibleChargedMove,
+} from '@/lib/data/moveAvailability';
 import {
   MAX_MOVESET_CANDIDATES,
   MOVESET_VARIANT_MEGA_LEVEL,
@@ -97,7 +100,7 @@ const runtimeBySourcePath = new Map<string, PvpokeVmRuntime>();
 const CANONICAL_SPECIES_ID_PATTERN = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const CANONICAL_MOVE_ID_PATTERN = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/;
 const CANONICAL_VARIANT_ID_PATTERN =
-  /^[a-z0-9]+(?:_[a-z0-9]+)*(?:--[a-z0-9]+(?:_[a-z0-9]+)*){2}$/;
+  /^[a-z0-9]+(?:_[a-z0-9]+)*(?:--[a-z0-9]+(?:_[a-z0-9]+)*){1,2}$/;
 const TOP_META_OPPONENT_LIMIT = 50;
 const FULL_META_OPPONENT_LIMIT = 100;
 
@@ -211,7 +214,7 @@ function getValidatedCandidates(
   }
   const defaultCandidate = defaultCandidates[0];
   if (
-    !recommendedMoves?.chargedMove2 ||
+    !recommendedMoves ||
     defaultCandidate.fastMove !== recommendedMoves.fastMove ||
     defaultCandidate.chargedMove1 !== recommendedMoves.chargedMove1 ||
     defaultCandidate.chargedMove2 !== recommendedMoves.chargedMove2
@@ -240,12 +243,22 @@ function getValidatedCandidates(
       );
     }
 
+    if (
+      candidate.chargedMove2 === null &&
+      getSoleEligibleChargedMove(pokemon, format.id, getMoveAvailability) !==
+        candidate.chargedMove1
+    ) {
+      throw new Error(
+        `[sync-simulations] Incomplete charged moves for ${format.id}/${speciesId}`,
+      );
+    }
     const moveSlots = [
       ['fast', candidate.fastMove],
       ['charged', candidate.chargedMove1],
       ['charged', candidate.chargedMove2],
     ] as const;
     for (const [slot, moveId] of moveSlots) {
+      if (moveId === null) continue;
       if (!CANONICAL_MOVE_ID_PATTERN.test(moveId)) {
         throw new Error(
           `[sync-simulations] Candidate '${candidate.id}' has path-unsafe move '${moveId}'`,
@@ -880,7 +893,7 @@ export function generateScenarioCsvFromEngine(
         ranking.moveset = [
           recommendedMoves.fastMove,
           recommendedMoves.chargedMove1,
-          recommendedMoves.chargedMove2,
+          ...(recommendedMoves.chargedMove2 ? [recommendedMoves.chargedMove2] : []),
           ...(recommendedMoves.additionalChargedMove
             ? [recommendedMoves.additionalChargedMove]
             : []),
@@ -941,7 +954,7 @@ export function generateScenarioCsvFromEngine(
         }
         pokemon.selectMove('fast', recommendedMoves.fastMove);
         pokemon.selectMove('charged', recommendedMoves.chargedMove1, 0);
-        pokemon.selectMove('charged', recommendedMoves.chargedMove2, 1);
+        pokemon.selectMove('charged', recommendedMoves.chargedMove2 ?? 'none', 1);
         if (recommendedMoves.additionalChargedMove) {
           pokemon.selectMove(
             'extra-charged',
@@ -972,8 +985,8 @@ export function generateScenarioCsvFromEngine(
         selectedPokemon.selectMove('charged', globalThis.__selectedChargedMove1, 0);
       }
 
-      if (globalThis.__selectedChargedMove2) {
-        selectedPokemon.selectMove('charged', globalThis.__selectedChargedMove2, 1);
+      if (globalThis.__selectedChargedMove1) {
+        selectedPokemon.selectMove('charged', globalThis.__selectedChargedMove2 ?? 'none', 1);
       }
 
       if (globalThis.__selectedAdditionalChargedMove) {
@@ -1209,7 +1222,7 @@ export async function generateSimulations(
         if (speciesId) {
           const canonicalSpeciesId = normalizeToChoosableSpeciesId(speciesId);
           rankingBySpeciesId.set(canonicalSpeciesId, ranking);
-          if (recommendedMoves?.chargedMove2) {
+          if (recommendedMoves) {
             recommendedMovesBySpeciesId[canonicalSpeciesId] = recommendedMoves;
           }
         }

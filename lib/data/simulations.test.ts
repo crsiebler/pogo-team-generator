@@ -2,13 +2,20 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeAll } from 'vitest';
 import { getBattleFormats } from './battleFormats';
-import { getMovesetAvailability } from './moveAvailability';
+import {
+  getMovesetAvailability,
+  getSoleEligibleChargedMove,
+} from './moveAvailability';
 import {
   getMovesetVariantManifestPath,
   MOVESET_VARIANT_SCENARIOS,
   parseMovesetVariantManifestJson,
 } from './movesetVariantManifest';
-import { speciesIdToSpeciesName, speciesNameToChoosableId } from './pokemon';
+import {
+  getPokemonBySpeciesId,
+  speciesIdToSpeciesName,
+  speciesNameToChoosableId,
+} from './pokemon';
 import { getOptimalMoveset } from './rankings';
 import {
   parseRuntimeSimulationAssetIndexJson,
@@ -91,14 +98,29 @@ describe('format-aware simulation loading', () => {
 
   it('returns the requested shield scenario battle rating', () => {
     expect(
-      getShieldScenarioMatchupResult('abomasnow', 'absol', 0, 'ultra-league'),
-    ).toBe(461);
+      getShieldScenarioMatchupResult(
+        'tinkaton',
+        'corviknight',
+        0,
+        'ultra-league',
+      ),
+    ).toBe(362);
     expect(
-      getShieldScenarioMatchupResult('abomasnow', 'absol', 1, 'ultra-league'),
-    ).toBe(461);
+      getShieldScenarioMatchupResult(
+        'tinkaton',
+        'corviknight',
+        1,
+        'ultra-league',
+      ),
+    ).toBe(238);
     expect(
-      getShieldScenarioMatchupResult('abomasnow', 'absol', 2, 'ultra-league'),
-    ).toBe(352);
+      getShieldScenarioMatchupResult(
+        'tinkaton',
+        'corviknight',
+        2,
+        'ultra-league',
+      ),
+    ).toBe(272);
   });
 
   it('loads Little Cup matchups and defaults for every shield scenario', () => {
@@ -135,7 +157,7 @@ describe('format-aware simulation loading', () => {
         1,
         'battle-frontier-coupe-du-sillage',
       ),
-    ).toBe(564);
+    ).toBe(844);
 
     expect(() =>
       getMovesetVariantShieldScenarioMatchupResult(
@@ -158,7 +180,7 @@ describe('format-aware simulation loading', () => {
         1,
         'battle-frontier-coupe-du-sillage',
       ),
-    ).toBe(564);
+    ).toBe(844);
   });
 
   it('contains no generated variant-qualified simulation CSVs', () => {
@@ -195,13 +217,23 @@ describe('format-aware simulation loading', () => {
         expect(species.candidates).toHaveLength(1);
 
         for (const candidate of species.candidates) {
+          if (candidate.chargedMove2 === null) {
+            const pokemon = getPokemonBySpeciesId(species.speciesId);
+            expect(pokemon).toBeDefined();
+            expect(getSoleEligibleChargedMove(pokemon!, format.id)).toBe(
+              candidate.chargedMove1,
+            );
+            expect(candidate.acquisitionRequirements.chargedMove2).toBeNull();
+          }
           const availability = getMovesetAvailability(
             species.speciesId,
             candidate,
             format.id,
           );
           if (
-            Object.values(availability).some(({ kind }) => kind === 'excluded')
+            Object.values(availability).some(
+              (availability) => availability?.kind === 'excluded',
+            )
           ) {
             throw new Error(
               `${format.id}/${species.speciesId}/${candidate.id} contains an excluded move`,
@@ -210,12 +242,14 @@ describe('format-aware simulation loading', () => {
 
           if (
             candidate.isDefault &&
-            Object.values(availability).some(({ kind }) => kind === 'elite')
+            Object.values(availability).some(
+              (availability) => availability?.kind === 'elite',
+            )
           ) {
             eliteDefaultCount += 1;
           }
           eventExclusiveMoveCount += Object.values(availability).filter(
-            ({ kind }) => kind === 'eventExclusive',
+            (availability) => availability?.kind === 'eventExclusive',
           ).length;
         }
 

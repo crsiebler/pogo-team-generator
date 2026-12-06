@@ -27,7 +27,8 @@ describe('generateTeam performance safeguards', () => {
     const options = {
       mode: 'GBL' as const,
       formatId: 'great-league' as const,
-      populationSize: 12,
+      // Exercise finalist collection at the population size used to build the offline pools.
+      populationSize: 150,
       generations: 2,
     };
     try {

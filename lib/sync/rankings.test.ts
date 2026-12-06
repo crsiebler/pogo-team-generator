@@ -942,7 +942,7 @@ describe('rankings local sync', () => {
     expect(readMovesetOverridesJson).toHaveBeenCalledTimes(
       getBattleFormats().length,
     );
-    expect(result.rankings).toHaveLength(getBattleFormats().length * 21 + 6);
+    expect(result.rankings).toHaveLength(getBattleFormats().length * 21 + 8);
     expect(result.categoryEvidence).toHaveLength(
       getBattleFormats().length * categories.length,
     );
@@ -967,6 +967,8 @@ describe('rankings local sync', () => {
       'bulbasaur',
       'golisopod',
       'muk',
+      'wobbuffet_shadow',
+      'unown',
     ]);
     expect(result.candidateSets[0]?.candidates[0]).toMatchObject({
       fastMove: 'VINE_WHIP',
@@ -1027,7 +1029,14 @@ describe('rankings local sync', () => {
     expect(wobbuffetCandidates?.rejections).toEqual([
       expect.objectContaining({ excludedMove: 'FRUSTRATION' }),
     ]);
-    expect(wobbuffetCandidates?.candidates).toEqual([]);
+    expect(wobbuffetCandidates?.candidates).toEqual([
+      expect.objectContaining({
+        fastMove: 'COUNTER',
+        chargedMove1: 'MIRROR_COAT',
+        chargedMove2: null,
+        isDefault: true,
+      }),
+    ]);
     expect(
       result.categoryEvidence.some(({ entries }) =>
         entries.some(({ speciesId }) => speciesId === 'wobbuffet_shadow'),
@@ -1035,14 +1044,18 @@ describe('rankings local sync', () => {
     ).toBe(true);
     expect(
       result.rankings.filter(({ Pokemon }) => Pokemon === 'Wobbuffet (Shadow)'),
-    ).toHaveLength(6);
+    ).toHaveLength(7);
     const greatOverallWrite = writeFile.mock.calls.find(([filePath]) =>
       String(filePath).endsWith(
         path.join('rankings', 'cp1500', 'all', 'overall_rankings.csv'),
       ),
     );
-    expect(greatOverallWrite?.[1]).not.toContain('Wobbuffet (Shadow)');
-    expect(greatOverallWrite?.[1]).not.toContain('\nUnown,');
+    expect(greatOverallWrite?.[1]).toMatch(
+      /Wobbuffet \(Shadow\)[^\n]*,Counter,Mirror Coat,,/,
+    );
+    expect(greatOverallWrite?.[1]).toMatch(
+      /\nUnown,[^\n]*,Hidden Power \(Psychic\),Struggle,,/,
+    );
     expect(result.formatsWithChangedOverallRankings).toEqual(
       getBattleFormats()
         .map(({ id }) => id)
