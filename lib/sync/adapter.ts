@@ -32,6 +32,7 @@ const RANKING_CUPS = [
   'laic2027gbl',
   'retro',
   'little',
+  'mountain',
   'spectral',
   'cauldron',
   'battlefrontiermaster',

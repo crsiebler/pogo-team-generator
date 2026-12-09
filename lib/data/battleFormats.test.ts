@@ -31,6 +31,7 @@ describe('battle format catalog', () => {
       'LAIC 2027 Championship Series Cup',
       'LAIC 2027 Cup (GBL)',
       'Retro Cup',
+      'Mountain Cup',
       'Battle Frontier (Spectral)',
       'Battle Frontier (Cauldron)',
       'Battle Frontier (Master)',
@@ -73,6 +74,7 @@ describe('battle format catalog', () => {
     expect(isBattleFormatId('laic-2027-cup')).toBe(true);
     expect(isBattleFormatId('laic-2027-gbl-cup')).toBe(true);
     expect(isBattleFormatId('retro-cup')).toBe(true);
+    expect(isBattleFormatId('mountain-cup')).toBe(true);
     expect(isBattleFormatId('spectral-cup')).toBe(true);
     expect(isBattleFormatId('cauldron-cup')).toBe(true);
     expect(isBattleFormatId('battle-frontier-master')).toBe(true);
@@ -188,6 +190,12 @@ describe('battle format catalog', () => {
       cup: 'laic2027',
       cp: 1500,
     });
+    expect(getBattleFormatById('mountain-cup')).toEqual({
+      id: 'mountain-cup',
+      label: 'Mountain Cup',
+      cup: 'mountain',
+      cp: 1500,
+    });
     expect(getBattleFormatById('spectral-cup')).toEqual({
       id: 'spectral-cup',
       label: 'Battle Frontier (Spectral)',
@@ -221,6 +229,7 @@ describe('battle format catalog', () => {
       'mega-great-league',
       'mega-ultra-league',
       'mega-master-league',
+      'mountain-cup',
       'spectral-cup',
       'cauldron-cup',
       'battle-frontier-master',

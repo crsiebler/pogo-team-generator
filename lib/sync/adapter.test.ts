@@ -245,6 +245,7 @@ describe('createPvpokeAdapter', () => {
 
   it.each([
     'laic2027gbl',
+    'mountain',
     'fantasy',
     'halloweenmega',
     'trail',

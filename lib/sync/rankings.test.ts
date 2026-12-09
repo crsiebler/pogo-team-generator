@@ -1074,6 +1074,25 @@ describe('rankings local sync', () => {
     );
     expect(
       result.categoryEvidence
+        .filter(({ formatId }) => formatId === 'mountain-cup')
+        .map(({ cup, cp, category }) => ({ cup, cp, category })),
+    ).toEqual(
+      categories.map((category) => ({ cup: 'mountain', cp: 1500, category })),
+    );
+    for (const category of categories) {
+      expect(writeFile).toHaveBeenCalledWith(
+        path.join(
+          'data',
+          'rankings',
+          'cp1500',
+          'mountain',
+          `${category}_rankings.csv`,
+        ),
+        expect.stringContaining('Bulbasaur,'),
+      );
+    }
+    expect(
+      result.categoryEvidence
         .filter(({ formatId }) => formatId === 'great-league')
         .map(({ category }) => category),
     ).toEqual(categories);
