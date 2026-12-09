@@ -14,6 +14,7 @@ export interface BattleFormat {
     | 'laic2027gbl'
     | 'retro'
     | 'little'
+    | 'mountain'
     | 'spectral'
     | 'cauldron'
     | 'battlefrontiermaster'
@@ -47,6 +48,7 @@ export type BattleFormatId =
   | 'laic-2027-cup'
   | 'laic-2027-gbl-cup'
   | 'retro-cup'
+  | 'mountain-cup'
   | 'spectral-cup'
   | 'cauldron-cup'
   | 'battle-frontier-master'
@@ -152,6 +154,7 @@ export const BATTLE_FORMATS: readonly BattleFormat[] = [
     cup: 'retro',
     cp: 1500,
   },
+  { id: 'mountain-cup', label: 'Mountain Cup', cup: 'mountain', cp: 1500 },
   {
     id: 'spectral-cup',
     label: 'Battle Frontier (Spectral)',
@@ -224,6 +227,7 @@ const selectableBattleFormatIds: readonly BattleFormatId[] = [
   'mega-great-league',
   'mega-ultra-league',
   'mega-master-league',
+  'mountain-cup',
   'spectral-cup',
   'cauldron-cup',
   'battle-frontier-master',

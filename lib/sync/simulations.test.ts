@@ -867,6 +867,22 @@ describe('generateSimulations', () => {
         ),
         VALID_SIMULATION_CSV,
       );
+      expect(generatedCalls).toContainEqual({
+        cup: 'mountain',
+        cp: 1500,
+        speciesId: 'bulbasaur',
+        shields,
+      });
+      expect(writeFile).toHaveBeenCalledWith(
+        path.join(
+          'data',
+          'simulations',
+          'cp1500',
+          'mountain',
+          `bulbasaur_${shields}-${shields}.csv`,
+        ),
+        VALID_SIMULATION_CSV,
+      );
     }
     expect(generatedCalls).toContainEqual({
       cup: 'all',
