@@ -177,8 +177,11 @@ describe('TeamConfigPanel', () => {
     'battle-frontier-tsuki-cup',
     'laic-2027-cup',
     'laic-2027-gbl-cup',
+    'holiday-cup',
+    'euic-2027-cup',
     'devon-trail-cup',
     'devon-fable-cup',
+    'devon-paw-cup',
     'gymbreakers-season-7',
   ] as const)('hides the tournament format selector for %s', (formatId) => {
     render(

@@ -1072,24 +1072,29 @@ describe('rankings local sync', () => {
       path.join('data', 'rankings', 'cp500', 'little', 'overall_rankings.csv'),
       expect.stringContaining('Bulbasaur,'),
     );
-    expect(
-      result.categoryEvidence
-        .filter(({ formatId }) => formatId === 'mountain-cup')
-        .map(({ cup, cp, category }) => ({ cup, cp, category })),
-    ).toEqual(
-      categories.map((category) => ({ cup: 'mountain', cp: 1500, category })),
-    );
-    for (const category of categories) {
-      expect(writeFile).toHaveBeenCalledWith(
-        path.join(
-          'data',
-          'rankings',
-          'cp1500',
-          'mountain',
-          `${category}_rankings.csv`,
-        ),
-        expect.stringContaining('Bulbasaur,'),
-      );
+    for (const [formatId, cup] of [
+      ['mountain-cup', 'mountain'],
+      ['holiday-cup', 'holiday'],
+      ['euic-2027-cup', 'euic2027'],
+      ['devon-paw-cup', 'paw'],
+    ] as const) {
+      expect(
+        result.categoryEvidence
+          .filter((evidence) => evidence.formatId === formatId)
+          .map(({ cup, cp, category }) => ({ cup, cp, category })),
+      ).toEqual(categories.map((category) => ({ cup, cp: 1500, category })));
+      for (const category of categories) {
+        expect(writeFile).toHaveBeenCalledWith(
+          path.join(
+            'data',
+            'rankings',
+            'cp1500',
+            cup,
+            `${category}_rankings.csv`,
+          ),
+          expect.stringContaining('Bulbasaur,'),
+        );
+      }
     }
     expect(
       result.categoryEvidence

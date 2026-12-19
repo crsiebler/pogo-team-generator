@@ -9,7 +9,9 @@ import type { TournamentMode } from '@/lib/types';
 export function getRequiredTournamentMode(
   formatId: BattleFormatId,
 ): TournamentMode | undefined {
-  if (formatId === 'laic-2027-gbl-cup') return 'GBL';
+  if (formatId === 'laic-2027-gbl-cup' || formatId === 'holiday-cup') {
+    return 'GBL';
+  }
   if (
     isPickSixOnlyFormat(formatId) ||
     formatId.startsWith('play-pokemon-') ||

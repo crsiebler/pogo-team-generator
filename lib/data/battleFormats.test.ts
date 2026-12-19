@@ -32,6 +32,8 @@ describe('battle format catalog', () => {
       'LAIC 2027 Cup (GBL)',
       'Retro Cup',
       'Mountain Cup',
+      'Holiday Cup',
+      'EUIC 2027 Championship Series Cup',
       'Battle Frontier (Spectral)',
       'Battle Frontier (Cauldron)',
       'Battle Frontier (Master)',
@@ -40,6 +42,7 @@ describe('battle format catalog', () => {
       'Mega Halloween Cup',
       'Devon Trail Cup',
       'Devon Fable Cup',
+      'Devon Paw Cup',
       'Gymbreakers Invitational Season 7',
       'Master Premier Cup',
     ]);
@@ -230,10 +233,12 @@ describe('battle format catalog', () => {
       'mega-ultra-league',
       'mega-master-league',
       'mountain-cup',
+      'holiday-cup',
+      'euic-2027-cup',
       'spectral-cup',
       'cauldron-cup',
       'battle-frontier-master',
-      'devon-fable-cup',
+      'devon-paw-cup',
       'gymbreakers-season-7',
     ]);
   });
@@ -314,6 +319,9 @@ describe('battle format catalog', () => {
       true,
     );
     expect(hasOneMegaLimitForFormat('laic-2027-cup')).toBe(true);
+    expect(hasOneMegaLimitForFormat('euic-2027-cup')).toBe(true);
+    expect(hasOneMegaLimitForFormat('devon-paw-cup')).toBe(true);
+    expect(hasOneMegaLimitForFormat('holiday-cup')).toBe(false);
     expect(hasOneMegaLimitForFormat('cauldron-cup')).toBe(true);
     expect(hasOneMegaLimitForFormat('mega-halloween-cup')).toBe(true);
     expect(hasOneMegaLimitForFormat('fantasy-cup')).toBe(false);

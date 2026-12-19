@@ -16,9 +16,12 @@ describe('required tournament modes', () => {
     expect(getRequiredTournamentMode(id)).toBe('PlayPokemon');
   });
 
-  it('requires Pick 3 for LAIC GBL', () => {
-    expect(getRequiredTournamentMode('laic-2027-gbl-cup')).toBe('GBL');
-  });
+  it.each(['laic-2027-gbl-cup', 'holiday-cup'] as const)(
+    'requires Pick 3 for %s',
+    (formatId) => {
+      expect(getRequiredTournamentMode(formatId)).toBe('GBL');
+    },
+  );
 
   it.each(['great-league', 'ultra-league', 'master-league'] as const)(
     'preserves the mode choice for %s',
