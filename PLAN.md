@@ -37,7 +37,7 @@ The initial baseline used Node 24.13.0 and frozen lock. Typecheck passed. Duplic
 Consume the verified local DLS builds before shared control integration. No registry publishing. Dependency edges below follow data or component ownership. Independent stories can proceed separately once qualified. US-004 owns all combined behavior and recovery. Keep tests with features and protect the original business rules throughout.
 
 ### US-000 — Dependency baseline
-- [ ] Story complete
+- [x] Story complete
 - Priority: 0
 - Depends on: none
 - Requirements: FR-014 and consolidated proposal F. Tooling evidence above describes the original baseline. Approved A–F scope applies. Recheck the version matrix at launch.
@@ -46,9 +46,9 @@ Consume the verified local DLS builds before shared control integration. No regi
 - Review risk: High. Common runtime changes can invalidate every downstream check.
 
 #### Acceptance criteria
-- [ ] Target Node 26.15.1 with Bun 1.5.0. Reconcile the CSV typing stub and preserve the vendor import boundary and single-request response.
-- [ ] Compare the existing full gate against the pinned candidate in isolation before mixing in UI changes. Use the same safe fixtures, preserve strict checks and report pre-existing failures. For new packages use the scaffold smoke checks until the product gate exists.
-- [ ] Where applicable, regenerate only the native lock and verify a clean bun install --frozen-lockfile or npm ci in an isolated checkout. Check declared versus resolved versions, peer compatibility and the project checks listed below. Keep the upgrade independently reversible. No implicit engine, service or production changes.
+- [x] Target Node 26.15.1 with Bun 1.5.0. Reconcile the CSV typing stub and preserve the vendor import boundary and single-request response.
+- [x] Compare the existing full gate against the pinned candidate in isolation before mixing in UI changes. Use the same safe fixtures, preserve strict checks and report pre-existing failures. For new packages use the scaffold smoke checks until the product gate exists.
+- [x] Where applicable, regenerate only the native lock and verify a clean bun install --frozen-lockfile or npm ci in an isolated checkout. Check declared versus resolved versions, peer compatibility and the project checks listed below. Keep the upgrade independently reversible. No implicit engine, service or production changes.
 
 | Public package | Committed declaration or proposal | Proposed exact target |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Consume the verified local DLS builds before shared control integration. No regi
 
 
 ### US-001 — Configuration ownership
-- [ ] Story complete
+- [x] Story complete
 - Priority: 1
 - Depends on: US-000
 - Requirements: APP-005.1
@@ -103,12 +103,12 @@ Consume the verified local DLS builds before shared control integration. No regi
 - Review risk: High due to shared contracts, state integrity or integration. Require independent staged review.
 
 #### Acceptance criteria
-- [ ] Unify canonical anchors, exclusions, format and mode. Keep autocomplete queries local. Centralize species compatibility and eligibility checks.
-- [ ] Switch formats rapidly with reversed response order. Reject duplicate variants, prune invalid choices and verify keyboard selection, clearing, Escape and announced results.
-- [ ] Add automated coverage for this fixture and run `bun run test:ci`. Apply the rendered procedure for visible changes.
+- [x] Unify canonical anchors, exclusions, format and mode. Keep autocomplete queries local. Centralize species compatibility and eligibility checks.
+- [x] Switch formats rapidly with reversed response order. Reject duplicate variants, prune invalid choices and verify keyboard selection, clearing, Escape and announced results.
+- [x] Add automated coverage for this fixture and run `bun run test:ci`. Apply the rendered procedure for visible changes.
 
 ### US-002 — Generation and scoring
-- [ ] Story complete
+- [x] Story complete
 - Priority: 2
 - Depends on: US-001
 - Requirements: APP-005.2
@@ -117,12 +117,12 @@ Consume the verified local DLS builds before shared control integration. No regi
 - Review risk: High due to shared contracts, state integrity or integration. Require independent staged review.
 
 #### Acceptance criteria
-- [ ] Associate fitness, roster, moves and analysis with the request snapshot. Separate pure scoring and risk rules from presentation. Preserve optimization and one-request generation.
-- [ ] Compare fixed tournament fixtures before and after extraction. Delay a stale result and reject an invalid response. Assert current results stay coherent without a details request.
-- [ ] Add automated coverage for this fixture and run `bun run test:ci`. Apply the rendered procedure for visible changes.
+- [x] Associate fitness, roster, moves and analysis with the request snapshot. Separate pure scoring and risk rules from presentation. Preserve optimization and one-request generation.
+- [x] Compare fixed tournament fixtures before and after extraction. Delay a stale result and reject an invalid response. Assert current results stay coherent without a details request.
+- [x] Add automated coverage for this fixture and run `bun run test:ci`. Apply the rendered procedure for visible changes.
 
 ### US-003 — Comparison and export
-- [ ] Story complete
+- [x] Story complete
 - Priority: 3
 - Depends on: US-000
 - Requirements: APP-005.3
@@ -131,12 +131,12 @@ Consume the verified local DLS builds before shared control integration. No regi
 - Review risk: Routine scoped interaction. Perform staged self-review.
 
 #### Acceptance criteria
-- [ ] Use aligned tabular figures and labelled risk indicators. Make copy success contingent on completion and keep selectable fallback text on denial.
-- [ ] Compare long names and large values at zoom. Reject and repeat Copy. Verify one accurate announcement and no green failure toast or stale reset.
-- [ ] Add automated coverage for this fixture and run `bun run test:ci`. Apply the rendered procedure for visible changes.
+- [x] Use aligned tabular figures and labelled risk indicators. Make copy success contingent on completion and keep selectable fallback text on denial.
+- [x] Compare long names and large values at zoom. Reject and repeat Copy. Verify one accurate announcement and no green failure toast or stale reset.
+- [x] Add automated coverage for this fixture and run `bun run test:ci`. Apply the rendered procedure for visible changes.
 
 ### US-004 — Integrated acceptance
-- [ ] Story complete
+- [x] Story complete
 - Priority: 4
 - Depends on: US-000, US-001, US-002, US-003
 - Requirements: APP-005.1–3, FR-014 and all listed FR and VR criteria
@@ -145,9 +145,9 @@ Consume the verified local DLS builds before shared control integration. No regi
 - Review risk: High due to shared contracts, state integrity or integration. Require independent staged review.
 
 #### Acceptance criteria
-- [ ] Verify all three scenarios end to end with the same candidate and applicable shared requirements. Preserve previous successful flows while exercising the documented failures.
-- [ ] ExportButton omits error severity and the toast store defaults to success. Clear removes its focus outline. Reserve the export glyph slot and test a denied write followed immediately by a successful one. Repeat the source audit in the running product and assert the specified recovery and interface outcomes.
-- [ ] Run the full gate and rendered procedure below. Require independent integrated review against the confirmed base before scoped local delivery.
+- [x] Verify all three scenarios end to end with the same candidate and applicable shared requirements. Preserve previous successful flows while exercising the documented failures.
+- [x] ExportButton omits error severity and the toast store defaults to success. Clear removes its focus outline. Reserve the export glyph slot and test a denied write followed immediately by a successful one. Repeat the source audit in the running product and assert the specified recovery and interface outcomes.
+- [x] Run the full gate and rendered procedure below. Require independent integrated review against the confirmed base before scoped local delivery.
 
 ## Verification and coverage
 
