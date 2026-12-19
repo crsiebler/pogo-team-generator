@@ -15,6 +15,8 @@ export interface BattleFormat {
     | 'retro'
     | 'little'
     | 'mountain'
+    | 'holiday'
+    | 'euic2027'
     | 'spectral'
     | 'cauldron'
     | 'battlefrontiermaster'
@@ -22,6 +24,7 @@ export interface BattleFormat {
     | 'halloweenmega'
     | 'trail'
     | 'fable'
+    | 'paw'
     | 'gymbreakers'
     | 'premier';
   cp: 500 | 1500 | 2500 | 10000;
@@ -49,6 +52,8 @@ export type BattleFormatId =
   | 'laic-2027-gbl-cup'
   | 'retro-cup'
   | 'mountain-cup'
+  | 'holiday-cup'
+  | 'euic-2027-cup'
   | 'spectral-cup'
   | 'cauldron-cup'
   | 'battle-frontier-master'
@@ -57,6 +62,7 @@ export type BattleFormatId =
   | 'mega-halloween-cup'
   | 'devon-trail-cup'
   | 'devon-fable-cup'
+  | 'devon-paw-cup'
   | 'gymbreakers-season-7'
   | 'master-premier-cup';
 
@@ -155,6 +161,13 @@ export const BATTLE_FORMATS: readonly BattleFormat[] = [
     cp: 1500,
   },
   { id: 'mountain-cup', label: 'Mountain Cup', cup: 'mountain', cp: 1500 },
+  { id: 'holiday-cup', label: 'Holiday Cup', cup: 'holiday', cp: 1500 },
+  {
+    id: 'euic-2027-cup',
+    label: 'EUIC 2027 Championship Series Cup',
+    cup: 'euic2027',
+    cp: 1500,
+  },
   {
     id: 'spectral-cup',
     label: 'Battle Frontier (Spectral)',
@@ -188,6 +201,7 @@ export const BATTLE_FORMATS: readonly BattleFormat[] = [
   },
   { id: 'devon-trail-cup', label: 'Devon Trail Cup', cup: 'trail', cp: 1500 },
   { id: 'devon-fable-cup', label: 'Devon Fable Cup', cup: 'fable', cp: 1500 },
+  { id: 'devon-paw-cup', label: 'Devon Paw Cup', cup: 'paw', cp: 1500 },
   {
     id: 'gymbreakers-season-7',
     label: 'Gymbreakers Invitational Season 7',
@@ -214,6 +228,8 @@ const oneMegaLimitFormatIds: ReadonlySet<BattleFormatId> = new Set([
   'mega-master-league',
   'battle-frontier-coupe-du-sillage',
   'laic-2027-cup',
+  'euic-2027-cup',
+  'devon-paw-cup',
   'cauldron-cup',
   'mega-halloween-cup',
   'battle-frontier-master',
@@ -228,10 +244,12 @@ const selectableBattleFormatIds: readonly BattleFormatId[] = [
   'mega-ultra-league',
   'mega-master-league',
   'mountain-cup',
+  'holiday-cup',
+  'euic-2027-cup',
   'spectral-cup',
   'cauldron-cup',
   'battle-frontier-master',
-  'devon-fable-cup',
+  'devon-paw-cup',
   'gymbreakers-season-7',
 ];
 

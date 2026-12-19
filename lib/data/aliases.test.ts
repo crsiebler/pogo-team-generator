@@ -39,6 +39,11 @@ describe('species alias normalization', () => {
       canonical: 'golisopod',
       kind: 'moveset-variant',
     },
+    {
+      source: 'swalotm',
+      canonical: 'swalot',
+      kind: 'moveset-variant',
+    },
   ];
 
   it.each(aliases)('normalizes $source deterministically', (alias) => {
