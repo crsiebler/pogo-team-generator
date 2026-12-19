@@ -65,8 +65,7 @@ export function TeamConfigPanel({
     [onFormatChange],
   );
 
-  const showTournamentFormatSelector =
-    !getRequiredTournamentMode(selectedFormatId);
+  const requiredMode = getRequiredTournamentMode(selectedFormatId);
 
   return (
     <div
@@ -112,15 +111,17 @@ export function TeamConfigPanel({
         </div>
       ) : null}
 
-      {/* Tournament Mode Selection */}
-      {getRequiredTournamentMode(selectedFormatId) &&
-      selectedFormatId !== 'play-pokemon' ? (
-        <p className="mb-6 text-sm font-semibold text-gray-800 sm:mb-8 dark:text-gray-300">
-          {getRequiredTournamentMode(selectedFormatId) === 'GBL'
-            ? 'Pick 3'
-            : 'Show 6 Pick 3'}
-        </p>
-      ) : null}
+      <fieldset className="mb-6 min-w-0 sm:mb-8">
+        <legend className="mb-3 text-sm font-semibold text-gray-800 dark:text-gray-300">
+          Tournament Format
+        </legend>
+        <ModeSelector
+          mode={mode}
+          requiredMode={requiredMode}
+          onModeChange={onModeChange}
+        />
+      </fieldset>
+
       {selectedFormatId === 'play-pokemon' ? (
         <div className="mb-6 text-sm text-gray-800 sm:mb-8 dark:text-gray-300">
           <p className="font-semibold">Show 6 Pick 3 · Open Sheets</p>
@@ -135,19 +136,6 @@ export function TeamConfigPanel({
               Pokémon throughout the tournament.
             </li>
           </ul>
-        </div>
-      ) : null}
-      {showTournamentFormatSelector ? (
-        <div className="mb-6 sm:mb-8">
-          <span
-            className={clsx(
-              'mb-3 block text-sm font-semibold',
-              'text-gray-800 dark:text-gray-300',
-            )}
-          >
-            Tournament Format
-          </span>
-          <ModeSelector mode={mode} onModeChange={onModeChange} />
         </div>
       ) : null}
 
