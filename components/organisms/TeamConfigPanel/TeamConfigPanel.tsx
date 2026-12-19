@@ -15,6 +15,8 @@ import { getRequiredTournamentMode } from '@/lib/tournamentModes';
 import type { TournamentMode } from '@/lib/types';
 
 interface TeamConfigPanelProps {
+  anchors?: string[];
+  exclusions?: string[];
   pokemonList: string[];
   selectedFormatId: BattleFormatId;
   errorMessage?: string | null;
@@ -28,6 +30,8 @@ interface TeamConfigPanelProps {
 }
 
 export function TeamConfigPanel({
+  anchors,
+  exclusions,
   pokemonList,
   selectedFormatId,
   errorMessage,
@@ -153,6 +157,8 @@ export function TeamConfigPanel({
 
       {/* Anchor Pokémon Input */}
       <TeamGenerator
+        anchors={anchors}
+        exclusions={exclusions}
         key={`${mode}:${selectedFormatId}`}
         mode={mode}
         pokemonList={pokemonList}
@@ -176,7 +182,10 @@ export function TeamConfigPanel({
       >
         {isGenerating ? (
           <span className="flex items-center justify-center gap-3">
-            <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24">
+            <svg
+              className="h-5 w-5 motion-safe:animate-spin"
+              viewBox="0 0 24 24"
+            >
               <circle
                 className="opacity-25"
                 cx="12"

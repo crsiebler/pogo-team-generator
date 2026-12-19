@@ -13,8 +13,8 @@ interface ToastMessageProps {
 export function ToastMessage({ message, type, onDismiss }: ToastMessageProps) {
   const containerClasses =
     type === 'error'
-      ? 'animate-in slide-in-from-bottom-full pointer-events-auto flex items-center gap-2 rounded-lg bg-red-600 px-4 py-3 text-white shadow-lg transition-all duration-300'
-      : 'animate-in slide-in-from-bottom-full pointer-events-auto flex items-center gap-2 rounded-lg bg-green-600 px-4 py-3 text-white shadow-lg transition-all duration-300';
+      ? 'animate-in slide-in-from-bottom-full pointer-events-auto flex items-center gap-2 rounded-lg bg-red-800 px-4 py-3 text-white shadow-lg transition-all duration-300 motion-reduce:transition-none motion-reduce:animate-none'
+      : 'animate-in slide-in-from-bottom-full pointer-events-auto flex items-center gap-2 rounded-lg bg-green-800 px-4 py-3 text-white shadow-lg transition-all duration-300 motion-reduce:transition-none motion-reduce:animate-none';
 
   const buttonClasses =
     type === 'error'
@@ -34,7 +34,7 @@ export function ToastMessage({ message, type, onDismiss }: ToastMessageProps) {
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={2}
-          d="M5 13l4 4L19 7"
+          d={type === 'error' ? 'M6 6l12 12M6 18L18 6' : 'M5 13l4 4L19 7'}
         />
       </svg>
       <span className="text-sm font-medium">{message}</span>

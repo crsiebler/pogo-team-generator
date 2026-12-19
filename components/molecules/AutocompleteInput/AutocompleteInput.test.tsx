@@ -85,7 +85,7 @@ describe('AutocompleteInput', () => {
     fireEvent.focus(input);
     await waitFor(() => {
       const suggestions = screen
-        .getAllByRole('button')
+        .getAllByRole('option')
         .filter((btn) => btn.textContent?.startsWith('Pokemon'));
       expect(suggestions).toHaveLength(10);
     });
