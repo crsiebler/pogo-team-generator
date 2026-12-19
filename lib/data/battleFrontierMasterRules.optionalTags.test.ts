@@ -4,8 +4,8 @@ describe('Battle Frontier Master Mega detection', () => {
   afterEach(() => {
     vi.resetModules();
     vi.clearAllMocks();
-    vi.unmock('@/lib/data/pokemon');
-    vi.unmock('@/lib/data/rankings');
+    vi.doUnmock('@/lib/data/pokemon');
+    vi.doUnmock('@/lib/data/rankings');
   });
 
   it('treats Pokemon without tags as non-Mega species', async () => {
