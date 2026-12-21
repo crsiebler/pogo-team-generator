@@ -32,6 +32,9 @@ const RANKING_CUPS = [
   'laic2027gbl',
   'retro',
   'little',
+  'mountain',
+  'holiday',
+  'euic2027',
   'spectral',
   'cauldron',
   'battlefrontiermaster',
@@ -39,6 +42,7 @@ const RANKING_CUPS = [
   'halloweenmega',
   'trail',
   'fable',
+  'paw',
   'gymbreakers',
   'premier',
 ] as const;

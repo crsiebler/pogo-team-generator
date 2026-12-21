@@ -3,6 +3,7 @@ import {
   createRosterMovesetAssignment,
   enumerateRosterMovesetAssignments,
   getAssignedMovesetVariantId,
+  getAssignedMovesetDetails,
   getRecommendedMovesetForPokemon,
   getSimulationBackedMovesetForTeam,
   parseRosterMovesetAssignment,
@@ -14,7 +15,11 @@ import {
 import { MovesetVariantSimulationDataError } from '@/lib/data/movesetVariantSimulations';
 import type { MovesetVariantSimulationDataErrorCode } from '@/lib/data/movesetVariantSimulations';
 import { getPokemonBySpeciesId } from '@/lib/data/pokemon';
-import { ensureSimulationDataAvailable } from '@/lib/data/simulations';
+import {
+  getShieldScenarioMatchupResult,
+  ensureSimulationDataAvailable,
+} from '@/lib/data/simulations';
+import { exportTeam } from '@/lib/export/exportTeam';
 import type {
   MovesetAssignmentPolicyIdentity,
   RosterMovesetAssignment,
@@ -164,6 +169,48 @@ describe('getSimulationBackedMovesetForTeam', () => {
 });
 
 describe('roster moveset assignments', () => {
+  it.each([
+    ['pyukumuku', 'great-league', 'SOAK'],
+    ['pyukumuku', 'mega-great-league', 'SOAK'],
+    ['wynaut', 'little-cup', 'COUNTER'],
+  ] as const)(
+    'round trips and exports the simulated single attack for %s in %s',
+    (speciesId, formatId, fastMove) => {
+      ensureSimulationDataAvailable(formatId);
+      const team = [speciesId];
+      const assignment = resolveRosterMovesetAssignment(team, formatId);
+      const parsed = parseRosterMovesetAssignment(
+        JSON.parse(JSON.stringify(assignment)),
+        team,
+        formatId,
+      );
+      validateRosterMovesetAssignmentAuthority(parsed);
+      const details = getAssignedMovesetDetails(parsed, speciesId);
+      expect(details).toMatchObject({
+        fastMove,
+        chargedMove1: 'MIRROR_COAT',
+        chargedMove2: null,
+        authority: { source: 'manifest' },
+        acquisitionRequirements: { chargedMove2: null },
+      });
+      for (const shields of [0, 1, 2] as const) {
+        expect(
+          getShieldScenarioMatchupResult(
+            speciesId,
+            speciesId,
+            shields,
+            formatId,
+            details.id,
+          ),
+        ).toEqual(expect.any(Number));
+      }
+      expect(
+        exportTeam(team, parsed, {
+          [speciesId]: details.acquisitionRequirements,
+        }),
+      ).toBe(`${speciesId},${fastMove},MIRROR_COAT`);
+    },
+  );
   const manifestPolicy: MovesetAssignmentPolicyIdentity = {
     source: 'manifest',
     schemaVersion: 1,
@@ -304,6 +351,23 @@ describe('roster moveset assignments', () => {
         'great-league',
       ),
     ).toThrowError(RosterMovesetAssignmentValidationError);
+  });
+
+  it('rejects an omitted second attack for a species with multiple eligible attacks', () => {
+    const assignment = createRosterMovesetAssignment({
+      formatId: 'great-league',
+      authorityBySpeciesId: { golisopod: manifestPolicy },
+      variantsBySpeciesId: {
+        golisopod: {
+          ...defaultVariant,
+          id: 'fury_cutter--x_scissor',
+          chargedMove2: null,
+        },
+      },
+    });
+    expect(() =>
+      parseRosterMovesetAssignment(assignment, ['golisopod'], 'great-league'),
+    ).toThrow(/missing an eligible charged move/);
   });
 
   it('rejects an inconsistent serialized Mega level', () => {
@@ -469,7 +533,7 @@ describe('roster moveset assignments', () => {
         'modified preferred charged-move order',
         {
           ...alternateVariant,
-          chargedMove1: alternateVariant.chargedMove2,
+          chargedMove1: alternateVariant.chargedMove2!,
           chargedMove2: alternateVariant.chargedMove1,
         },
         [alternateVariant],

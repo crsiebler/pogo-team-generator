@@ -23,7 +23,10 @@ import {
   type SpeciesAliasKind,
 } from '@/lib/data/aliases';
 import { type BattleFormatId } from '@/lib/data/battleFormats';
-import { createMoveAvailabilityResolver } from '@/lib/data/moveAvailability';
+import {
+  createMoveAvailabilityResolver,
+  getSoleEligibleChargedMove,
+} from '@/lib/data/moveAvailability';
 
 /** One move-usage value retained from a PvPoke ranking entry. */
 export interface RankingMoveUsageEntry {
@@ -1242,6 +1245,11 @@ export async function scrapeRankings(
       return pokemon
         ? [
             deriveMovesetCandidates({
+              soleChargedMove: getSoleEligibleChargedMove(
+                pokemon,
+                evidence.formatId,
+                getMoveAvailability,
+              ),
               evidence,
               pokemonTypes: pokemon.types,
               moves: movesData,
@@ -1273,7 +1281,11 @@ export async function scrapeRankings(
           ({ isDefault }) => isDefault,
         );
         const hasCompleteSourceMoveset =
-          ranking.moveset.length === 3 &&
+          (ranking.moveset.length === 3 ||
+            (ranking.moveset.length === 2 &&
+              selectedDefault?.chargedMove2 === null &&
+              ranking.moveset[0] === selectedDefault.fastMove &&
+              ranking.moveset[1] === selectedDefault.chargedMove1)) &&
           ranking.moveset.every((moveId) => moveId.length > 0) &&
           ranking.moveset[1] !== ranking.moveset[2];
         const shouldReplaceInvalidDefault =
@@ -1299,7 +1311,9 @@ export async function scrapeRankings(
                 moveset: [
                   selectedDefault.fastMove,
                   selectedDefault.chargedMove1,
-                  selectedDefault.chargedMove2,
+                  ...(selectedDefault.chargedMove2
+                    ? [selectedDefault.chargedMove2]
+                    : []),
                   ...(ranking.moveset.length === 4 ? [ranking.moveset[3]] : []),
                 ],
               }

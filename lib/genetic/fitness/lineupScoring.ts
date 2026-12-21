@@ -1258,6 +1258,13 @@ function getContextMoveset(
     );
   }
 
+  if (pokemon.chargedMoves.length === 0) {
+    return {
+      fastMove: pokemon.fastMoves[0] ?? null,
+      chargedMove1: null,
+      chargedMove2: null,
+    };
+  }
   return getRecommendedMovesetForPokemon(pokemon, context.formatId);
 }
 

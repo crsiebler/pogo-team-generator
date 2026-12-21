@@ -245,10 +245,14 @@ describe('createPvpokeAdapter', () => {
 
   it.each([
     'laic2027gbl',
+    'mountain',
+    'holiday',
+    'euic2027',
     'fantasy',
     'halloweenmega',
     'trail',
     'fable',
+    'paw',
     'gymbreakers',
   ] as const)('resolves %s rankings', (cup) => {
     const adapter = createPvpokeAdapter({ sourcePath: '/source/pvpoke' });

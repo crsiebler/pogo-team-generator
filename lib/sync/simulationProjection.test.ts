@@ -185,6 +185,13 @@ describe('simulation projection', () => {
       variantId: 'shadow_claw--x_scissor--aqua_jet',
       scenario: '2-2',
     });
+    expect(
+      parseVariantSimulationFilename('wynaut--counter--mirror_coat_1-1.csv'),
+    ).toEqual({
+      speciesId: 'wynaut',
+      variantId: 'counter--mirror_coat',
+      scenario: '1-1',
+    });
     expect(parseVariantSimulationFilename('golisopod_2-2.csv')).toBeNull();
     expect(
       parseVariantSimulationFilename(

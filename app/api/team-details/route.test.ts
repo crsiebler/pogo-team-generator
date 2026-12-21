@@ -158,7 +158,10 @@ describe('POST /api/team-details format-aware movesets', () => {
         return {
           fastMove: availabilityByMoveId[moveset.fastMove]!,
           chargedMove1: availabilityByMoveId[moveset.chargedMove1]!,
-          chargedMove2: availabilityByMoveId[moveset.chargedMove2]!,
+          chargedMove2:
+            moveset.chargedMove2 === null
+              ? null
+              : availabilityByMoveId[moveset.chargedMove2]!,
         };
       },
     );

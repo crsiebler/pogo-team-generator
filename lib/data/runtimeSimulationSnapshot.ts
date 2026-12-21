@@ -75,7 +75,7 @@ export type RuntimeSimulationSnapshotVariant = readonly [
   variantIdIndex: number,
   fastMoveIndex: number,
   chargedMove1Index: number,
-  chargedMove2Index: number,
+  chargedMove2Index: number | null,
 ];
 
 /** Versioned compact active simulation data for one supported format. */
@@ -132,7 +132,7 @@ export class RuntimeSimulationSnapshotValidationError extends Error {
 const canonicalSpeciesIdPattern = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const canonicalMoveIdPattern = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/;
 const canonicalVariantIdPattern =
-  /^[a-z0-9]+(?:_[a-z0-9]+)*(?:--[a-z0-9]+(?:_[a-z0-9]+)*){2}$/;
+  /^[a-z0-9]+(?:_[a-z0-9]+)*(?:--[a-z0-9]+(?:_[a-z0-9]+)*){1,2}$/;
 const sha256Pattern = /^[a-f0-9]{64}$/;
 const maxDictionaryEntries = 10_000;
 const maxVariants = 5_000;
@@ -410,7 +410,9 @@ function readVariants(
       readBoundedIndex(entry[1], `${path}[1]`, dictionaries.variantIds.length),
       readBoundedIndex(entry[2], `${path}[2]`, dictionaries.moves.length),
       readBoundedIndex(entry[3], `${path}[3]`, dictionaries.moves.length),
-      readBoundedIndex(entry[4], `${path}[4]`, dictionaries.moves.length),
+      entry[4] === null
+        ? null
+        : readBoundedIndex(entry[4], `${path}[4]`, dictionaries.moves.length),
     ];
     const speciesId = dictionaries.species[variant[0]]!;
     const variantId = dictionaries.variantIds[variant[1]]!;
@@ -429,7 +431,8 @@ function readVariants(
     const identity = getMovesetVariantId({
       fastMove: dictionaries.moves[variant[2]]!,
       chargedMove1: dictionaries.moves[variant[3]]!,
-      chargedMove2: dictionaries.moves[variant[4]]!,
+      chargedMove2:
+        variant[4] === null ? null : dictionaries.moves[variant[4]]!,
     });
     if (identity !== dictionaries.variantIds[variant[1]]) {
       fail(path, 'move indexes must match the variant identity');

@@ -1,7 +1,14 @@
 import { resolveAdditionalChargedMove } from '@lib/data/additionalMegaMove';
 import { normalizeMoveId } from '@lib/data/aliases';
-import type { BattleFormatId } from '@lib/data/battleFormats';
-import { getMovesetAvailability } from '@lib/data/moveAvailability';
+import {
+  DEFAULT_BATTLE_FORMAT_ID,
+  type BattleFormatId,
+} from '@lib/data/battleFormats';
+import {
+  getEligibleChargedMoves,
+  getMovesetAvailability,
+  getSoleEligibleChargedMove,
+} from '@lib/data/moveAvailability';
 import { getMoveByMoveId } from '@lib/data/moves';
 import {
   getMovesetVariantId,
@@ -36,17 +43,26 @@ import type {
  */
 export function getRecommendedMovesetForPokemon(
   pokemon: Pokemon,
-  formatId?: BattleFormatId,
+  formatId: BattleFormatId = DEFAULT_BATTLE_FORMAT_ID,
 ): Moveset {
   const rankedMoves = getOptimalMoveset(pokemon.speciesName, formatId);
 
+  const fallback =
+    rankedMoves.chargedMove2 && rankedMoves.chargedMove1
+      ? []
+      : getEligibleChargedMoves(pokemon, formatId);
+  const chargedMove1 = rankedMoves.chargedMove1 ?? fallback[0];
+  if (!chargedMove1)
+    throw new Error(
+      `No eligible charged move for ${pokemon.speciesId} in ${formatId}.`,
+    );
   return {
     fastMove: rankedMoves.fastMove || pokemon.fastMoves[0],
-    chargedMove1: rankedMoves.chargedMove1 || pokemon.chargedMoves[0],
+    chargedMove1,
     chargedMove2:
-      rankedMoves.chargedMove2 ||
-      pokemon.chargedMoves[1] ||
-      pokemon.chargedMoves[0],
+      rankedMoves.chargedMove2 ??
+      fallback.find((moveId) => moveId !== chargedMove1) ??
+      null,
   };
 }
 
@@ -58,7 +74,9 @@ function getCompleteRankedMovesetForPokemon(
   if (
     !rankedMoves.fastMove ||
     !rankedMoves.chargedMove1 ||
-    !rankedMoves.chargedMove2
+    (rankedMoves.chargedMove2 === null &&
+      getSoleEligibleChargedMove(pokemon, formatId) !==
+        rankedMoves.chargedMove1)
   ) {
     return undefined;
   }
@@ -428,23 +446,35 @@ function validateCanonicalMoveId(moveId: string, field: string): void {
   }
 }
 
-function validateMoveSlots(speciesId: string, moveset: Moveset): void {
+function validateMoveSlots(
+  speciesId: string,
+  moveset: Moveset,
+  formatId: BattleFormatId,
+): void {
   const fastMove = getMoveByMoveId(moveset.fastMove);
-  const chargedMove1 = getMoveByMoveId(moveset.chargedMove1);
-  const chargedMove2 = getMoveByMoveId(moveset.chargedMove2);
   if (!fastMove || fastMove.energy !== 0 || fastMove.energyGain <= 0) {
     throw new RosterMovesetAssignmentValidationError(
       `Roster moveset assignment fast move for ${speciesId} is invalid.`,
     );
   }
-  if (
-    !chargedMove1 ||
-    chargedMove1.energy <= 0 ||
-    chargedMove1.energyGain !== 0 ||
-    !chargedMove2 ||
-    chargedMove2.energy <= 0 ||
-    chargedMove2.energyGain !== 0
-  ) {
+  if (moveset.chargedMove2 === null) {
+    const pokemon = getPokemonBySpeciesId(speciesId);
+    if (
+      !pokemon ||
+      getSoleEligibleChargedMove(pokemon, formatId) !== moveset.chargedMove1
+    ) {
+      throw new RosterMovesetAssignmentValidationError(
+        `Roster moveset assignment is missing an eligible charged move for ${speciesId}.`,
+      );
+    }
+  }
+  const validChargedMoves = [moveset.chargedMove1, moveset.chargedMove2]
+    .filter((id) => id !== null)
+    .every((id) => {
+      const move = getMoveByMoveId(id);
+      return move && move.energy > 0 && move.energyGain === 0;
+    });
+  if (!validChargedMoves) {
     throw new RosterMovesetAssignmentValidationError(
       `Roster moveset assignment charged moves for ${speciesId} are invalid.`,
     );
@@ -576,20 +606,27 @@ export function parseRosterMovesetAssignment(
         candidate.chargedMove1,
         `${speciesId}.chargedMove1`,
       ),
-      chargedMove2: readBoundedString(
-        candidate.chargedMove2,
-        `${speciesId}.chargedMove2`,
-      ),
+      chargedMove2:
+        candidate.chargedMove2 === null
+          ? null
+          : readBoundedString(
+              candidate.chargedMove2,
+              `${speciesId}.chargedMove2`,
+            ),
     };
     validateCanonicalMoveId(moveset.fastMove, `${speciesId}.fastMove`);
     validateCanonicalMoveId(moveset.chargedMove1, `${speciesId}.chargedMove1`);
-    validateCanonicalMoveId(moveset.chargedMove2, `${speciesId}.chargedMove2`);
+    if (moveset.chargedMove2 !== null)
+      validateCanonicalMoveId(
+        moveset.chargedMove2,
+        `${speciesId}.chargedMove2`,
+      );
     if (moveset.chargedMove1 === moveset.chargedMove2) {
       throw new RosterMovesetAssignmentValidationError(
         `Roster moveset assignment charged moves for ${speciesId} must be distinct.`,
       );
     }
-    validateMoveSlots(speciesId, moveset);
+    validateMoveSlots(speciesId, moveset, formatId);
     const rawAdditionalChargedMove = candidate.additionalChargedMove;
     let additionalChargedMove: string | undefined;
     if (rawAdditionalChargedMove !== undefined) {
@@ -769,7 +806,9 @@ export function validateRosterMovesetAssignmentAuthority(
 }
 
 function requireEligibleMoveAvailability(
-  availability: ReturnType<typeof getMovesetAvailability>[keyof Moveset],
+  availability: NonNullable<
+    ReturnType<typeof getMovesetAvailability>[keyof Moveset]
+  >,
 ): EligibleMoveAvailability {
   if (availability.kind === 'excluded') {
     throw new RosterMovesetAssignmentValidationError(availability.reason);
@@ -801,7 +840,10 @@ export function getAssignedMovesetDetails(
     acquisitionRequirements: {
       fastMove: requireEligibleMoveAvailability(availability.fastMove),
       chargedMove1: requireEligibleMoveAvailability(availability.chargedMove1),
-      chargedMove2: requireEligibleMoveAvailability(availability.chargedMove2),
+      chargedMove2:
+        availability.chargedMove2 === null
+          ? null
+          : requireEligibleMoveAvailability(availability.chargedMove2),
     } satisfies MovesetAcquisitionRequirements,
   };
 }

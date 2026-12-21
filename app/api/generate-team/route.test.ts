@@ -23,6 +23,7 @@ import {
 import { MissingSimulationDataError } from '@/lib/data/simulations';
 import { generateTeam } from '@/lib/genetic/algorithm';
 import { getTeamDetails } from '@/lib/teamDetails';
+import { getRequiredTournamentMode } from '@/lib/tournamentModes';
 import type { PokemonWithMoves, RosterMovesetAssignment } from '@/lib/types';
 
 const movesetAssignment: RosterMovesetAssignment = {
@@ -362,7 +363,7 @@ describe('POST /api/generate-team', () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          mode: formatId === 'laic-2027-gbl-cup' ? 'GBL' : 'PlayPokemon',
+          mode: getRequiredTournamentMode(formatId) ?? 'PlayPokemon',
           formatId,
         }),
       });
@@ -1241,6 +1242,20 @@ describe('POST /api/generate-team', () => {
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
       error: 'Play! Pokémon only supports Pick 6 team generation.',
+    });
+    expect(generateTeam).not.toHaveBeenCalled();
+  });
+
+  it('returns 400 when Holiday Cup requests use Show 6 Pick 3 mode', async () => {
+    const request = new Request('http://localhost/api/generate-team', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'PlayPokemon', formatId: 'holiday-cup' }),
+    });
+    const response = await POST(request as NextRequest);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      error: 'Holiday Cup only supports Pick 3 team generation.',
     });
     expect(generateTeam).not.toHaveBeenCalled();
   });

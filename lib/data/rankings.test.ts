@@ -1,5 +1,8 @@
 import { getBattleFormats } from './battleFormats';
-import { getMoveAvailability } from './moveAvailability';
+import {
+  getMoveAvailability,
+  getSoleEligibleChargedMove,
+} from './moveAvailability';
 import { getPokemonBySpeciesName, speciesNameToChoosableId } from './pokemon';
 import {
   getAllRankingsForPokemon,
@@ -289,7 +292,14 @@ describe('getOptimalMoveset', () => {
             moveset.fastMove,
             moveset.chargedMove1,
             moveset.chargedMove2,
-          ].flatMap((moveId) => {
+          ].flatMap((moveId, slot) => {
+            if (
+              slot === 2 &&
+              moveId === null &&
+              getSoleEligibleChargedMove(pokemon, format.id) ===
+                moveset.chargedMove1
+            )
+              return [];
             if (!moveId) {
               return [
                 {

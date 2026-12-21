@@ -66,6 +66,7 @@ describe('Battle Frontier bans', () => {
         'Golisopod',
         'Lanturn',
         'Morpeko (Hangry)',
+        'Swalot',
       ]),
       'master-league',
     );
@@ -78,6 +79,7 @@ describe('Battle Frontier bans', () => {
       'golisopodsh',
       'lanturnw',
       'morpeko_hangry',
+      'swalotm',
     ]) {
       expect(rankedSpeciesIds).not.toContain(alias);
     }

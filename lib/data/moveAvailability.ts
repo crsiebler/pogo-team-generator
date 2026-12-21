@@ -51,7 +51,9 @@ export function isApprovedLegacyMove(
 
 /** Availability classifications for every move slot in a moveset. */
 export type MovesetAvailability = Readonly<{
-  [Slot in keyof Moveset]: MoveAvailability;
+  fastMove: MoveAvailability;
+  chargedMove1: MoveAvailability;
+  chargedMove2: MoveAvailability | null;
 }>;
 
 function classifyMoveAvailability(
@@ -192,6 +194,34 @@ export function createMoveAvailabilityResolver(
     );
 }
 
+/** Eligible charged attacks in movepool order, including purified Return. */
+export function getEligibleChargedMoves(
+  pokemon: MoveAvailabilityPokemon,
+  formatId: BattleFormatId,
+  resolve: MoveAvailabilityLookup = (speciesId, moveId, format) =>
+    classifyMoveAvailability(speciesId, moveId, format, (id) =>
+      id === pokemon.speciesId ? pokemon : getPokemonBySpeciesId(id),
+    ),
+): string[] {
+  const moves = new Set(
+    [...pokemon.chargedMoves, 'RETURN'].map(normalizeMoveId),
+  );
+  return [...moves].filter(
+    (moveId) =>
+      resolve(pokemon.speciesId, moveId, formatId).kind !== 'excluded',
+  );
+}
+
+/** Resolve the single charged attack allowed for a species and format. */
+export function getSoleEligibleChargedMove(
+  pokemon: MoveAvailabilityPokemon,
+  formatId: BattleFormatId,
+  resolve?: MoveAvailabilityLookup,
+): string | undefined {
+  const eligible = getEligibleChargedMoves(pokemon, formatId, resolve);
+  return eligible.length === 1 ? eligible[0] : undefined;
+}
+
 /** Classify every move slot in a complete moveset. */
 export function getMovesetAvailability(
   speciesId: string,
@@ -205,10 +235,9 @@ export function getMovesetAvailability(
       moveset.chargedMove1,
       formatId,
     ),
-    chargedMove2: getMoveAvailability(
-      speciesId,
-      moveset.chargedMove2,
-      formatId,
-    ),
+    chargedMove2:
+      moveset.chargedMove2 === null
+        ? null
+        : getMoveAvailability(speciesId, moveset.chargedMove2, formatId),
   };
 }

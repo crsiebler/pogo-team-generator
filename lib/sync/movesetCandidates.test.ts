@@ -119,6 +119,32 @@ const allMoves = [
 ];
 
 describe('deriveMovesetCandidates', () => {
+  it('retains a ranked Pokemon with a single legal charged move', () => {
+    const evidence = createEvidence(
+      [createObserved('overall', ['SOAK', 'MIRROR_COAT'], true, 'pyukumuku')],
+      [createUsage('SOAK', 1)],
+      [createUsage('MIRROR_COAT', 1)],
+      'pyukumuku',
+    );
+    const result = deriveMovesetCandidates({
+      evidence,
+      pokemonTypes: ['water'],
+      soleChargedMove: 'MIRROR_COAT',
+      moves: [createMove('SOAK', 'fast'), createMove('MIRROR_COAT', 'charged')],
+      getMoveAvailability: allowAvailableMoves,
+    });
+    expect(result.candidates).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          isDefault: true,
+          fastMove: 'SOAK',
+          chargedMove1: 'MIRROR_COAT',
+          chargedMove2: null,
+        }),
+      ]),
+    );
+  });
+
   it('seeds the eligible Overall default, role sets, and overrides', () => {
     const evidence = createEvidence(
       [
@@ -765,6 +791,7 @@ describe('deriveMovesetCandidates', () => {
         ({ fastMove, chargedMove1, chargedMove2 }) =>
           fastMove !== 'FAST_B' &&
           !['CHARGED_C', 'CHARGED_D'].includes(chargedMove1) &&
+          chargedMove2 !== null &&
           !['CHARGED_C', 'CHARGED_D'].includes(chargedMove2),
       ),
     ).toBe(true);

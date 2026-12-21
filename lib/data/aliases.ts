@@ -34,6 +34,10 @@ const SPECIES_ALIASES: Readonly<Record<string, SpeciesAlias>> = {
     canonicalSpeciesId: 'golisopod',
     kind: 'moveset-variant',
   },
+  swalotm: {
+    canonicalSpeciesId: 'swalot',
+    kind: 'moveset-variant',
+  },
 };
 
 const SPECIES_NAME_ALIASES: Readonly<Record<string, string>> = {

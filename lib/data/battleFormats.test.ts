@@ -31,6 +31,9 @@ describe('battle format catalog', () => {
       'LAIC 2027 Championship Series Cup',
       'LAIC 2027 Cup (GBL)',
       'Retro Cup',
+      'Mountain Cup',
+      'Holiday Cup',
+      'EUIC 2027 Championship Series Cup',
       'Battle Frontier (Spectral)',
       'Battle Frontier (Cauldron)',
       'Battle Frontier (Master)',
@@ -39,6 +42,7 @@ describe('battle format catalog', () => {
       'Mega Halloween Cup',
       'Devon Trail Cup',
       'Devon Fable Cup',
+      'Devon Paw Cup',
       'Gymbreakers Invitational Season 7',
       'Master Premier Cup',
     ]);
@@ -73,6 +77,7 @@ describe('battle format catalog', () => {
     expect(isBattleFormatId('laic-2027-cup')).toBe(true);
     expect(isBattleFormatId('laic-2027-gbl-cup')).toBe(true);
     expect(isBattleFormatId('retro-cup')).toBe(true);
+    expect(isBattleFormatId('mountain-cup')).toBe(true);
     expect(isBattleFormatId('spectral-cup')).toBe(true);
     expect(isBattleFormatId('cauldron-cup')).toBe(true);
     expect(isBattleFormatId('battle-frontier-master')).toBe(true);
@@ -188,6 +193,12 @@ describe('battle format catalog', () => {
       cup: 'laic2027',
       cp: 1500,
     });
+    expect(getBattleFormatById('mountain-cup')).toEqual({
+      id: 'mountain-cup',
+      label: 'Mountain Cup',
+      cup: 'mountain',
+      cp: 1500,
+    });
     expect(getBattleFormatById('spectral-cup')).toEqual({
       id: 'spectral-cup',
       label: 'Battle Frontier (Spectral)',
@@ -221,18 +232,18 @@ describe('battle format catalog', () => {
       'mega-great-league',
       'mega-ultra-league',
       'mega-master-league',
-      'laic-2027-gbl-cup',
-      'laic-2027-cup',
+      'mountain-cup',
+      'holiday-cup',
+      'euic-2027-cup',
       'spectral-cup',
       'cauldron-cup',
       'battle-frontier-master',
-      'devon-trail-cup',
-      'devon-fable-cup',
+      'devon-paw-cup',
       'gymbreakers-season-7',
     ]);
   });
 
-  it('enables LAIC GBL with its own synchronized runtime data', () => {
+  it('retains LAIC GBL data without exposing the retired format', () => {
     expect(getBattleFormatById('laic-2027-gbl-cup')).toMatchObject({
       cup: 'laic2027gbl',
       cp: 1500,
@@ -240,7 +251,7 @@ describe('battle format catalog', () => {
     expect(() =>
       assertBattleFormatAvailable('laic-2027-gbl-cup'),
     ).not.toThrow();
-    expect(getSelectableBattleFormats().map(({ id }) => id)).toContain(
+    expect(getSelectableBattleFormats().map(({ id }) => id)).not.toContain(
       'laic-2027-gbl-cup',
     );
   });
@@ -308,6 +319,9 @@ describe('battle format catalog', () => {
       true,
     );
     expect(hasOneMegaLimitForFormat('laic-2027-cup')).toBe(true);
+    expect(hasOneMegaLimitForFormat('euic-2027-cup')).toBe(true);
+    expect(hasOneMegaLimitForFormat('devon-paw-cup')).toBe(true);
+    expect(hasOneMegaLimitForFormat('holiday-cup')).toBe(false);
     expect(hasOneMegaLimitForFormat('cauldron-cup')).toBe(true);
     expect(hasOneMegaLimitForFormat('mega-halloween-cup')).toBe(true);
     expect(hasOneMegaLimitForFormat('fantasy-cup')).toBe(false);

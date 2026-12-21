@@ -1,0 +1,3816 @@
+{
+  "metadata": {
+    "schemaVersion": 2,
+    "megaLevel": 4,
+    "policyVersion": "ranking-evidence-v1",
+    "formatId": "devon-paw-cup",
+    "cup": "paw",
+    "cp": 1500,
+    "sourceDigests": [
+      {
+        "key": "formats/devon-paw-cup.json",
+        "algorithm": "sha256",
+        "digest": "ee585d29aa7f02b552387cad54dd1c950f9d0ef1637e120f53491bc396c7e35f"
+      },
+      {
+        "key": "moves.json",
+        "algorithm": "sha256",
+        "digest": "26a5fa18de729ed50f1dee194f41c90cd5547f38880e8ed5f5f29b53a83c2282"
+      },
+      {
+        "key": "pokemon.json",
+        "algorithm": "sha256",
+        "digest": "46ce9d49303acd3d2b53d78c4da64960cf852a283682657fbe6eaffb7e673720"
+      }
+    ],
+    "derivationSettings": {
+      "maxCandidatesPerSpecies": 8,
+      "maxActiveVariantsPerSpecies": 3,
+      "maxExpansionFastMoves": 2,
+      "maxExpansionChargedMoves": 4,
+      "requiredScenarios": [
+        "0-0",
+        "1-1",
+        "2-2"
+      ],
+      "categoryWeights": {
+        "overall": 3,
+        "leads": 2,
+        "switches": 2,
+        "closers": 2,
+        "chargers": 1,
+        "attackers": 1,
+        "consistency": 1
+      }
+    }
+  },
+  "species": [
+    {
+      "speciesId": "arcanine",
+      "defaultVariantId": "bite--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 70.2,
+        "retainedFastMoves": [
+          "BITE",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "BULLDOZE",
+          "SCORCHING_SANDS"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "bite--wild_charge--psychic_fangs",
+          "fastMove": "BITE",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "bite--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "elite"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "arcanine_0-0.csv",
+            "1-1": "arcanine_1-1.csv",
+            "2-2": "arcanine_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "arcanine_hisuian",
+      "defaultVariantId": "snarl--wild_charge--rock_slide",
+      "evidence": {
+        "pvpokeScorePrior": 72.9,
+        "retainedFastMoves": [
+          "SNARL",
+          "FIRE_FANG"
+        ],
+        "retainedChargedMoves": [
+          "ROCK_SLIDE",
+          "WILD_CHARGE",
+          "CRUNCH",
+          "FLAMETHROWER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "snarl--wild_charge--rock_slide",
+          "fastMove": "SNARL",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "ROCK_SLIDE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "snarl--wild_charge--rock_slide"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "arcanine_hisuian_0-0.csv",
+            "1-1": "arcanine_hisuian_1-1.csv",
+            "2-2": "arcanine_hisuian_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "arcanine_shadow",
+      "defaultVariantId": "bite--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 71.5,
+        "retainedFastMoves": [
+          "BITE",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "BULLDOZE",
+          "SCORCHING_SANDS"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "bite--wild_charge--psychic_fangs",
+          "fastMove": "BITE",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "bite--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "elite"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "arcanine_shadow_0-0.csv",
+            "1-1": "arcanine_shadow_1-1.csv",
+            "2-2": "arcanine_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "boltund",
+      "defaultVariantId": "bite--thunder--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 60.8,
+        "retainedFastMoves": [
+          "BITE",
+          "VOLT_SWITCH"
+        ],
+        "retainedChargedMoves": [
+          "CRUNCH",
+          "THUNDER",
+          "DIG",
+          "PSYCHIC_FANGS"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "bite--thunder--crunch",
+          "fastMove": "BITE",
+          "chargedMove1": "CRUNCH",
+          "chargedMove2": "THUNDER",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "bite--thunder--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "boltund_0-0.csv",
+            "1-1": "boltund_1-1.csv",
+            "2-2": "boltund_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "dachsbun",
+      "defaultVariantId": "charm--psychic_fangs--play_rough",
+      "evidence": {
+        "pvpokeScorePrior": 84.5,
+        "retainedFastMoves": [
+          "CHARM",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "PSYCHIC_FANGS",
+          "PLAY_ROUGH",
+          "BODY_SLAM"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "charm--psychic_fangs--play_rough",
+          "fastMove": "CHARM",
+          "chargedMove1": "PSYCHIC_FANGS",
+          "chargedMove2": "PLAY_ROUGH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "charm--psychic_fangs--play_rough"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "dachsbun_0-0.csv",
+            "1-1": "dachsbun_1-1.csv",
+            "2-2": "dachsbun_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "delcatty",
+      "defaultVariantId": "charm--wild_charge--disarming_voice",
+      "evidence": {
+        "pvpokeScorePrior": 67.2,
+        "retainedFastMoves": [
+          "CHARM",
+          "FEINT_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "DISARMING_VOICE",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "charm--wild_charge--disarming_voice",
+          "fastMove": "CHARM",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "DISARMING_VOICE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "charm--wild_charge--disarming_voice"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "delcatty_0-0.csv",
+            "1-1": "delcatty_1-1.csv",
+            "2-2": "delcatty_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "delphox",
+      "defaultVariantId": "scratch--psyshock--blast_burn",
+      "evidence": {
+        "pvpokeScorePrior": 80.6,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "FIRE_SPIN"
+        ],
+        "retainedChargedMoves": [
+          "BLAST_BURN",
+          "PSYSHOCK",
+          "MYSTICAL_FIRE",
+          "FLAME_CHARGE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--psyshock--blast_burn",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "PSYSHOCK",
+          "chargedMove2": "BLAST_BURN",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--psyshock--blast_burn"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "delphox_0-0.csv",
+            "1-1": "delphox_1-1.csv",
+            "2-2": "delphox_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "delphox_shadow",
+      "defaultVariantId": "scratch--psyshock--blast_burn",
+      "evidence": {
+        "pvpokeScorePrior": 81.2,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "FIRE_SPIN"
+        ],
+        "retainedChargedMoves": [
+          "BLAST_BURN",
+          "PSYSHOCK",
+          "MYSTICAL_FIRE",
+          "FLAME_CHARGE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--psyshock--blast_burn",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "PSYSHOCK",
+          "chargedMove2": "BLAST_BURN",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--psyshock--blast_burn"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "delphox_shadow_0-0.csv",
+            "1-1": "delphox_shadow_1-1.csv",
+            "2-2": "delphox_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "entei",
+      "defaultVariantId": "fire_fang--scorching_sands--flame_charge",
+      "evidence": {
+        "pvpokeScorePrior": 67.3,
+        "retainedFastMoves": [
+          "FIRE_FANG",
+          "FIRE_SPIN"
+        ],
+        "retainedChargedMoves": [
+          "SCORCHING_SANDS",
+          "FLAME_CHARGE",
+          "IRON_HEAD",
+          "OVERHEAT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "fire_fang--scorching_sands--flame_charge",
+          "fastMove": "FIRE_FANG",
+          "chargedMove1": "FLAME_CHARGE",
+          "chargedMove2": "SCORCHING_SANDS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "fire_fang--scorching_sands--flame_charge"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "entei_0-0.csv",
+            "1-1": "entei_1-1.csv",
+            "2-2": "entei_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "entei_shadow",
+      "defaultVariantId": "fire_fang--scorching_sands--flame_charge",
+      "evidence": {
+        "pvpokeScorePrior": 70.2,
+        "retainedFastMoves": [
+          "FIRE_FANG",
+          "FIRE_SPIN"
+        ],
+        "retainedChargedMoves": [
+          "SCORCHING_SANDS",
+          "FLAME_CHARGE",
+          "IRON_HEAD",
+          "OVERHEAT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "fire_fang--scorching_sands--flame_charge",
+          "fastMove": "FIRE_FANG",
+          "chargedMove1": "FLAME_CHARGE",
+          "chargedMove2": "SCORCHING_SANDS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "fire_fang--scorching_sands--flame_charge"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "entei_shadow_0-0.csv",
+            "1-1": "entei_shadow_1-1.csv",
+            "2-2": "entei_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "espeon",
+      "defaultVariantId": "confusion--shadow_ball--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 62.2,
+        "retainedFastMoves": [
+          "CONFUSION",
+          "ZEN_HEADBUTT"
+        ],
+        "retainedChargedMoves": [
+          "PSYCHIC_FANGS",
+          "SHADOW_BALL",
+          "LAST_RESORT",
+          "FUTURE_SIGHT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "confusion--shadow_ball--psychic_fangs",
+          "fastMove": "CONFUSION",
+          "chargedMove1": "PSYCHIC_FANGS",
+          "chargedMove2": "SHADOW_BALL",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "confusion--shadow_ball--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "espeon_0-0.csv",
+            "1-1": "espeon_1-1.csv",
+            "2-2": "espeon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "flareon",
+      "defaultVariantId": "ember--super_power--heat_wave",
+      "evidence": {
+        "pvpokeScorePrior": 86.4,
+        "retainedFastMoves": [
+          "EMBER",
+          "FIRE_SPIN"
+        ],
+        "retainedChargedMoves": [
+          "SUPER_POWER",
+          "HEAT_WAVE",
+          "LAST_RESORT",
+          "FLAMETHROWER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "ember--super_power--heat_wave",
+          "fastMove": "EMBER",
+          "chargedMove1": "SUPER_POWER",
+          "chargedMove2": "HEAT_WAVE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "ember--super_power--heat_wave"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "elite"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "flareon_0-0.csv",
+            "1-1": "flareon_1-1.csv",
+            "2-2": "flareon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "furfrou",
+      "defaultVariantId": "take_down--grass_knot--dark_pulse",
+      "evidence": {
+        "pvpokeScorePrior": 85,
+        "retainedFastMoves": [
+          "TAKE_DOWN",
+          "SAND_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "DARK_PULSE",
+          "GRASS_KNOT",
+          "SURF"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "take_down--grass_knot--dark_pulse",
+          "fastMove": "TAKE_DOWN",
+          "chargedMove1": "DARK_PULSE",
+          "chargedMove2": "GRASS_KNOT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "take_down--grass_knot--dark_pulse"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "furfrou_0-0.csv",
+            "1-1": "furfrou_1-1.csv",
+            "2-2": "furfrou_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "glaceon",
+      "defaultVariantId": "ice_shard--water_pulse--avalanche",
+      "evidence": {
+        "pvpokeScorePrior": 50.1,
+        "retainedFastMoves": [
+          "ICE_SHARD",
+          "FROST_BREATH"
+        ],
+        "retainedChargedMoves": [
+          "AVALANCHE",
+          "WATER_PULSE",
+          "LAST_RESORT",
+          "ICY_WIND"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "ice_shard--water_pulse--avalanche",
+          "fastMove": "ICE_SHARD",
+          "chargedMove1": "AVALANCHE",
+          "chargedMove2": "WATER_PULSE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "ice_shard--water_pulse--avalanche"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "glaceon_0-0.csv",
+            "1-1": "glaceon_1-1.csv",
+            "2-2": "glaceon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "granbull",
+      "defaultVariantId": "charm--crunch--close_combat",
+      "evidence": {
+        "pvpokeScorePrior": 68.1,
+        "retainedFastMoves": [
+          "CHARM",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "CLOSE_COMBAT",
+          "CRUNCH",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "charm--crunch--close_combat",
+          "fastMove": "CHARM",
+          "chargedMove1": "CLOSE_COMBAT",
+          "chargedMove2": "CRUNCH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "charm--crunch--close_combat"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "granbull_0-0.csv",
+            "1-1": "granbull_1-1.csv",
+            "2-2": "granbull_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "granbull_shadow",
+      "defaultVariantId": "charm--crunch--close_combat",
+      "evidence": {
+        "pvpokeScorePrior": 72.8,
+        "retainedFastMoves": [
+          "CHARM",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "CLOSE_COMBAT",
+          "CRUNCH",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "charm--crunch--close_combat",
+          "fastMove": "CHARM",
+          "chargedMove1": "CLOSE_COMBAT",
+          "chargedMove2": "CRUNCH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "charm--crunch--close_combat"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "granbull_shadow_0-0.csv",
+            "1-1": "granbull_shadow_1-1.csv",
+            "2-2": "granbull_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "houndoom",
+      "defaultVariantId": "incinerate--trailblaze--foul_play",
+      "evidence": {
+        "pvpokeScorePrior": 91,
+        "retainedFastMoves": [
+          "INCINERATE",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "FOUL_PLAY",
+          "TRAILBLAZE",
+          "FLAMETHROWER",
+          "CRUNCH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "incinerate--trailblaze--foul_play",
+          "fastMove": "INCINERATE",
+          "chargedMove1": "FOUL_PLAY",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "incinerate--trailblaze--foul_play"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "houndoom_0-0.csv",
+            "1-1": "houndoom_1-1.csv",
+            "2-2": "houndoom_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "houndoom_mega",
+      "additionalChargedMove": "DARK_PULSE_PLUS",
+      "defaultVariantId": "incinerate--trailblaze--flamethrower",
+      "evidence": {
+        "pvpokeScorePrior": 93.7,
+        "retainedFastMoves": [
+          "INCINERATE",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "TRAILBLAZE",
+          "FLAMETHROWER",
+          "FOUL_PLAY",
+          "CRUNCH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "incinerate--trailblaze--flamethrower",
+          "fastMove": "INCINERATE",
+          "chargedMove1": "FLAMETHROWER",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "incinerate--trailblaze--flamethrower"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "houndoom_mega_0-0.csv",
+            "1-1": "houndoom_mega_1-1.csv",
+            "2-2": "houndoom_mega_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "houndoom_shadow",
+      "defaultVariantId": "incinerate--trailblaze--foul_play",
+      "evidence": {
+        "pvpokeScorePrior": 92,
+        "retainedFastMoves": [
+          "INCINERATE",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "FOUL_PLAY",
+          "TRAILBLAZE",
+          "FLAMETHROWER",
+          "CRUNCH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "incinerate--trailblaze--foul_play",
+          "fastMove": "INCINERATE",
+          "chargedMove1": "FOUL_PLAY",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "incinerate--trailblaze--foul_play"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "houndoom_shadow_0-0.csv",
+            "1-1": "houndoom_shadow_1-1.csv",
+            "2-2": "houndoom_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "houndstone",
+      "defaultVariantId": "bite--shadow_ball--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 66,
+        "retainedFastMoves": [
+          "BITE",
+          "LICK"
+        ],
+        "retainedChargedMoves": [
+          "SHADOW_BALL",
+          "PSYCHIC_FANGS",
+          "DIG",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "bite--shadow_ball--psychic_fangs",
+          "fastMove": "BITE",
+          "chargedMove1": "SHADOW_BALL",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "bite--shadow_ball--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "houndstone_0-0.csv",
+            "1-1": "houndstone_1-1.csv",
+            "2-2": "houndstone_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "incineroar",
+      "defaultVariantId": "fire_fang--brutal_swing--blast_burn",
+      "evidence": {
+        "pvpokeScorePrior": 89.9,
+        "retainedFastMoves": [
+          "FIRE_FANG",
+          "DOUBLE_KICK"
+        ],
+        "retainedChargedMoves": [
+          "BRUTAL_SWING",
+          "BLAST_BURN",
+          "BLAZE_KICK",
+          "DRAIN_PUNCH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "fire_fang--brutal_swing--blast_burn",
+          "fastMove": "FIRE_FANG",
+          "chargedMove1": "BRUTAL_SWING",
+          "chargedMove2": "BLAST_BURN",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "fire_fang--brutal_swing--blast_burn"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "incineroar_0-0.csv",
+            "1-1": "incineroar_1-1.csv",
+            "2-2": "incineroar_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "jolteon",
+      "defaultVariantId": "thunder_shock--last_resort--discharge",
+      "evidence": {
+        "pvpokeScorePrior": 76.1,
+        "retainedFastMoves": [
+          "THUNDER_SHOCK",
+          "VOLT_SWITCH"
+        ],
+        "retainedChargedMoves": [
+          "DISCHARGE",
+          "LAST_RESORT",
+          "THUNDERBOLT",
+          "THUNDER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "thunder_shock--last_resort--discharge",
+          "fastMove": "THUNDER_SHOCK",
+          "chargedMove1": "DISCHARGE",
+          "chargedMove2": "LAST_RESORT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "thunder_shock--last_resort--discharge"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "jolteon_0-0.csv",
+            "1-1": "jolteon_1-1.csv",
+            "2-2": "jolteon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "leafeon",
+      "defaultVariantId": "quick_attack--leaf_blade--last_resort",
+      "evidence": {
+        "pvpokeScorePrior": 81.8,
+        "retainedFastMoves": [
+          "QUICK_ATTACK",
+          "BULLET_SEED"
+        ],
+        "retainedChargedMoves": [
+          "LEAF_BLADE",
+          "LAST_RESORT",
+          "ENERGY_BALL",
+          "SOLAR_BEAM"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "quick_attack--leaf_blade--last_resort",
+          "fastMove": "QUICK_ATTACK",
+          "chargedMove1": "LEAF_BLADE",
+          "chargedMove2": "LAST_RESORT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "quick_attack--leaf_blade--last_resort"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "leafeon_0-0.csv",
+            "1-1": "leafeon_1-1.csv",
+            "2-2": "leafeon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "liepard",
+      "defaultVariantId": "snarl--play_rough--dark_pulse",
+      "evidence": {
+        "pvpokeScorePrior": 68.8,
+        "retainedFastMoves": [
+          "SNARL",
+          "CHARM"
+        ],
+        "retainedChargedMoves": [
+          "DARK_PULSE",
+          "PLAY_ROUGH",
+          "RETURN",
+          "GUNK_SHOT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "snarl--play_rough--dark_pulse",
+          "fastMove": "SNARL",
+          "chargedMove1": "DARK_PULSE",
+          "chargedMove2": "PLAY_ROUGH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "snarl--play_rough--dark_pulse"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "liepard_0-0.csv",
+            "1-1": "liepard_1-1.csv",
+            "2-2": "liepard_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "liepard_shadow",
+      "defaultVariantId": "snarl--play_rough--dark_pulse",
+      "evidence": {
+        "pvpokeScorePrior": 67.9,
+        "retainedFastMoves": [
+          "SNARL",
+          "CHARM"
+        ],
+        "retainedChargedMoves": [
+          "DARK_PULSE",
+          "PLAY_ROUGH",
+          "GUNK_SHOT",
+          "PAYBACK"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "snarl--play_rough--dark_pulse",
+          "fastMove": "SNARL",
+          "chargedMove1": "DARK_PULSE",
+          "chargedMove2": "PLAY_ROUGH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "snarl--play_rough--dark_pulse"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "liepard_shadow_0-0.csv",
+            "1-1": "liepard_shadow_1-1.csv",
+            "2-2": "liepard_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "litleo",
+      "defaultVariantId": "incinerate--flame_charge--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 79.2,
+        "retainedFastMoves": [
+          "INCINERATE",
+          "EMBER"
+        ],
+        "retainedChargedMoves": [
+          "FLAME_CHARGE",
+          "CRUNCH",
+          "SWIFT",
+          "FLAMETHROWER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "incinerate--flame_charge--crunch",
+          "fastMove": "INCINERATE",
+          "chargedMove1": "FLAME_CHARGE",
+          "chargedMove2": "CRUNCH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "incinerate--flame_charge--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "litleo_0-0.csv",
+            "1-1": "litleo_1-1.csv",
+            "2-2": "litleo_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "luxray",
+      "defaultVariantId": "spark--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 72.1,
+        "retainedFastMoves": [
+          "SPARK",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "CRUNCH",
+          "HYPER_BEAM"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "spark--wild_charge--psychic_fangs",
+          "fastMove": "SPARK",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "spark--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "luxray_0-0.csv",
+            "1-1": "luxray_1-1.csv",
+            "2-2": "luxray_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "luxray_shadow",
+      "defaultVariantId": "spark--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 69.2,
+        "retainedFastMoves": [
+          "SPARK",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "CRUNCH",
+          "HYPER_BEAM"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "spark--wild_charge--psychic_fangs",
+          "fastMove": "SPARK",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "spark--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "luxray_shadow_0-0.csv",
+            "1-1": "luxray_shadow_1-1.csv",
+            "2-2": "luxray_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "lycanroc_dusk",
+      "defaultVariantId": "sucker_punch--trailblaze--stone_edge",
+      "evidence": {
+        "pvpokeScorePrior": 67.9,
+        "retainedFastMoves": [
+          "SUCKER_PUNCH",
+          "COUNTER"
+        ],
+        "retainedChargedMoves": [
+          "STONE_EDGE",
+          "TRAILBLAZE",
+          "CRUNCH",
+          "IRON_HEAD"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "sucker_punch--trailblaze--stone_edge",
+          "fastMove": "SUCKER_PUNCH",
+          "chargedMove1": "STONE_EDGE",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "sucker_punch--trailblaze--stone_edge"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "lycanroc_dusk_0-0.csv",
+            "1-1": "lycanroc_dusk_1-1.csv",
+            "2-2": "lycanroc_dusk_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "lycanroc_midday",
+      "defaultVariantId": "sucker_punch--stone_edge--drill_run",
+      "evidence": {
+        "pvpokeScorePrior": 78,
+        "retainedFastMoves": [
+          "SUCKER_PUNCH",
+          "ROCK_THROW"
+        ],
+        "retainedChargedMoves": [
+          "DRILL_RUN",
+          "STONE_EDGE",
+          "TRAILBLAZE",
+          "CRUNCH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "sucker_punch--stone_edge--drill_run",
+          "fastMove": "SUCKER_PUNCH",
+          "chargedMove1": "DRILL_RUN",
+          "chargedMove2": "STONE_EDGE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "sucker_punch--stone_edge--drill_run"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "lycanroc_midday_0-0.csv",
+            "1-1": "lycanroc_midday_1-1.csv",
+            "2-2": "lycanroc_midday_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "lycanroc_midnight",
+      "defaultVariantId": "counter--trailblaze--stone_edge",
+      "evidence": {
+        "pvpokeScorePrior": 75,
+        "retainedFastMoves": [
+          "COUNTER",
+          "ROCK_THROW"
+        ],
+        "retainedChargedMoves": [
+          "STONE_EDGE",
+          "TRAILBLAZE",
+          "CRUNCH",
+          "PSYCHIC_FANGS"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "counter--trailblaze--stone_edge",
+          "fastMove": "COUNTER",
+          "chargedMove1": "STONE_EDGE",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "counter--trailblaze--stone_edge"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "lycanroc_midnight_0-0.csv",
+            "1-1": "lycanroc_midnight_1-1.csv",
+            "2-2": "lycanroc_midnight_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "mabosstiff",
+      "defaultVariantId": "bite--psychic_fangs--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 69,
+        "retainedFastMoves": [
+          "BITE",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "CRUNCH",
+          "PSYCHIC_FANGS",
+          "DIG"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "bite--psychic_fangs--crunch",
+          "fastMove": "BITE",
+          "chargedMove1": "CRUNCH",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "bite--psychic_fangs--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "mabosstiff_0-0.csv",
+            "1-1": "mabosstiff_1-1.csv",
+            "2-2": "mabosstiff_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "manectric",
+      "defaultVariantId": "thunder_fang--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 77,
+        "retainedFastMoves": [
+          "THUNDER_FANG",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "OVERHEAT",
+          "RETURN"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "thunder_fang--wild_charge--psychic_fangs",
+          "fastMove": "THUNDER_FANG",
+          "chargedMove1": "PSYCHIC_FANGS",
+          "chargedMove2": "WILD_CHARGE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "thunder_fang--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "manectric_0-0.csv",
+            "1-1": "manectric_1-1.csv",
+            "2-2": "manectric_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "manectric_mega",
+      "defaultVariantId": "thunder_fang--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 73,
+        "retainedFastMoves": [
+          "THUNDER_FANG",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "OVERHEAT",
+          "THUNDER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "thunder_fang--wild_charge--psychic_fangs",
+          "fastMove": "THUNDER_FANG",
+          "chargedMove1": "PSYCHIC_FANGS",
+          "chargedMove2": "WILD_CHARGE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "thunder_fang--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "manectric_mega_0-0.csv",
+            "1-1": "manectric_mega_1-1.csv",
+            "2-2": "manectric_mega_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "manectric_shadow",
+      "defaultVariantId": "snarl--wild_charge--psychic_fangs",
+      "evidence": {
+        "pvpokeScorePrior": 59.4,
+        "retainedFastMoves": [
+          "SNARL",
+          "THUNDER_FANG"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "PSYCHIC_FANGS",
+          "OVERHEAT",
+          "THUNDER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "snarl--wild_charge--psychic_fangs",
+          "fastMove": "SNARL",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "PSYCHIC_FANGS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "snarl--wild_charge--psychic_fangs"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "manectric_shadow_0-0.csv",
+            "1-1": "manectric_shadow_1-1.csv",
+            "2-2": "manectric_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "meowscarada",
+      "defaultVariantId": "leafage--night_slash--frenzy_plant",
+      "evidence": {
+        "pvpokeScorePrior": 84.8,
+        "retainedFastMoves": [
+          "LEAFAGE",
+          "CHARM"
+        ],
+        "retainedChargedMoves": [
+          "FRENZY_PLANT",
+          "NIGHT_SLASH",
+          "FLOWER_TRICK",
+          "ENERGY_BALL"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "leafage--night_slash--frenzy_plant",
+          "fastMove": "LEAFAGE",
+          "chargedMove1": "NIGHT_SLASH",
+          "chargedMove2": "FRENZY_PLANT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "leafage--night_slash--frenzy_plant"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "meowscarada_0-0.csv",
+            "1-1": "meowscarada_1-1.csv",
+            "2-2": "meowscarada_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "meowstic",
+      "defaultVariantId": "confusion--thunderbolt--energy_ball",
+      "evidence": {
+        "pvpokeScorePrior": 57,
+        "retainedFastMoves": [
+          "CONFUSION",
+          "SUCKER_PUNCH"
+        ],
+        "retainedChargedMoves": [
+          "ENERGY_BALL",
+          "THUNDERBOLT",
+          "PSYCHIC"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "confusion--thunderbolt--energy_ball",
+          "fastMove": "CONFUSION",
+          "chargedMove1": "ENERGY_BALL",
+          "chargedMove2": "THUNDERBOLT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "confusion--thunderbolt--energy_ball"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "meowstic_0-0.csv",
+            "1-1": "meowstic_1-1.csv",
+            "2-2": "meowstic_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "meowstic_female",
+      "defaultVariantId": "confusion--shadow_ball--energy_ball",
+      "evidence": {
+        "pvpokeScorePrior": 56.8,
+        "retainedFastMoves": [
+          "CONFUSION",
+          "MAGICAL_LEAF"
+        ],
+        "retainedChargedMoves": [
+          "ENERGY_BALL",
+          "SHADOW_BALL",
+          "PSYCHIC"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "confusion--shadow_ball--energy_ball",
+          "fastMove": "CONFUSION",
+          "chargedMove1": "ENERGY_BALL",
+          "chargedMove2": "SHADOW_BALL",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "confusion--shadow_ball--energy_ball"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "meowstic_female_0-0.csv",
+            "1-1": "meowstic_female_1-1.csv",
+            "2-2": "meowstic_female_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "mightyena",
+      "defaultVariantId": "sucker_punch--poison_fang--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 85.2,
+        "retainedFastMoves": [
+          "SUCKER_PUNCH",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "CRUNCH",
+          "POISON_FANG",
+          "PLAY_ROUGH",
+          "RETURN"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "sucker_punch--poison_fang--crunch",
+          "fastMove": "SUCKER_PUNCH",
+          "chargedMove1": "CRUNCH",
+          "chargedMove2": "POISON_FANG",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "sucker_punch--poison_fang--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "mightyena_0-0.csv",
+            "1-1": "mightyena_1-1.csv",
+            "2-2": "mightyena_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "mightyena_shadow",
+      "defaultVariantId": "sucker_punch--poison_fang--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 86.5,
+        "retainedFastMoves": [
+          "SUCKER_PUNCH",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "CRUNCH",
+          "POISON_FANG",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "sucker_punch--poison_fang--crunch",
+          "fastMove": "SUCKER_PUNCH",
+          "chargedMove1": "CRUNCH",
+          "chargedMove2": "POISON_FANG",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "sucker_punch--poison_fang--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "mightyena_shadow_0-0.csv",
+            "1-1": "mightyena_shadow_1-1.csv",
+            "2-2": "mightyena_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "perrserker",
+      "defaultVariantId": "shadow_claw--trailblaze--close_combat",
+      "evidence": {
+        "pvpokeScorePrior": 82.3,
+        "retainedFastMoves": [
+          "SHADOW_CLAW",
+          "METAL_SOUND"
+        ],
+        "retainedChargedMoves": [
+          "CLOSE_COMBAT",
+          "TRAILBLAZE",
+          "FOUL_PLAY",
+          "IRON_HEAD"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "shadow_claw--trailblaze--close_combat",
+          "fastMove": "SHADOW_CLAW",
+          "chargedMove1": "CLOSE_COMBAT",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "shadow_claw--trailblaze--close_combat"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "perrserker_0-0.csv",
+            "1-1": "perrserker_1-1.csv",
+            "2-2": "perrserker_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "persian",
+      "defaultVariantId": "scratch--power_gem--night_slash",
+      "evidence": {
+        "pvpokeScorePrior": 91.6,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "FEINT_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "NIGHT_SLASH",
+          "POWER_GEM",
+          "RETURN",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--power_gem--night_slash",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "NIGHT_SLASH",
+          "chargedMove2": "POWER_GEM",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--power_gem--night_slash"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "elite"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "persian_0-0.csv",
+            "1-1": "persian_1-1.csv",
+            "2-2": "persian_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "persian_alolan",
+      "defaultVariantId": "scratch--play_rough--foul_play",
+      "evidence": {
+        "pvpokeScorePrior": 86.5,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "FEINT_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "FOUL_PLAY",
+          "PLAY_ROUGH",
+          "TRAILBLAZE",
+          "DARK_PULSE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--play_rough--foul_play",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "FOUL_PLAY",
+          "chargedMove2": "PLAY_ROUGH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--play_rough--foul_play"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "persian_alolan_0-0.csv",
+            "1-1": "persian_alolan_1-1.csv",
+            "2-2": "persian_alolan_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "persian_shadow",
+      "defaultVariantId": "scratch--power_gem--night_slash",
+      "evidence": {
+        "pvpokeScorePrior": 92.9,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "FEINT_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "POWER_GEM",
+          "NIGHT_SLASH",
+          "PLAY_ROUGH",
+          "FOUL_PLAY"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--power_gem--night_slash",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "NIGHT_SLASH",
+          "chargedMove2": "POWER_GEM",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--power_gem--night_slash"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "elite"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "persian_shadow_0-0.csv",
+            "1-1": "persian_shadow_1-1.csv",
+            "2-2": "persian_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "purugly",
+      "defaultVariantId": "scratch--thunder--aerial_ace",
+      "evidence": {
+        "pvpokeScorePrior": 78.8,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "SHADOW_CLAW"
+        ],
+        "retainedChargedMoves": [
+          "AERIAL_ACE",
+          "THUNDER",
+          "RETURN",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--thunder--aerial_ace",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "AERIAL_ACE",
+          "chargedMove2": "THUNDER",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--thunder--aerial_ace"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "purugly_0-0.csv",
+            "1-1": "purugly_1-1.csv",
+            "2-2": "purugly_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "purugly_shadow",
+      "defaultVariantId": "scratch--thunder--aerial_ace",
+      "evidence": {
+        "pvpokeScorePrior": 78.3,
+        "retainedFastMoves": [
+          "SCRATCH",
+          "SHADOW_CLAW"
+        ],
+        "retainedChargedMoves": [
+          "AERIAL_ACE",
+          "THUNDER",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "scratch--thunder--aerial_ace",
+          "fastMove": "SCRATCH",
+          "chargedMove1": "AERIAL_ACE",
+          "chargedMove2": "THUNDER",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "scratch--thunder--aerial_ace"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "purugly_shadow_0-0.csv",
+            "1-1": "purugly_shadow_1-1.csv",
+            "2-2": "purugly_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "pyroar",
+      "defaultVariantId": "incinerate--flame_charge--dark_pulse",
+      "evidence": {
+        "pvpokeScorePrior": 74.8,
+        "retainedFastMoves": [
+          "INCINERATE",
+          "EMBER"
+        ],
+        "retainedChargedMoves": [
+          "DARK_PULSE",
+          "FLAME_CHARGE",
+          "SWIFT",
+          "OVERHEAT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "incinerate--flame_charge--dark_pulse",
+          "fastMove": "INCINERATE",
+          "chargedMove1": "FLAME_CHARGE",
+          "chargedMove2": "DARK_PULSE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "incinerate--flame_charge--dark_pulse"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "pyroar_0-0.csv",
+            "1-1": "pyroar_1-1.csv",
+            "2-2": "pyroar_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "skuntank",
+      "defaultVariantId": "poison_jab--trailblaze--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 92,
+        "retainedFastMoves": [
+          "POISON_JAB",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "CRUNCH",
+          "TRAILBLAZE",
+          "SLUDGE_BOMB",
+          "FLAMETHROWER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "poison_jab--trailblaze--crunch",
+          "fastMove": "POISON_JAB",
+          "chargedMove1": "CRUNCH",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "poison_jab--trailblaze--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "skuntank_0-0.csv",
+            "1-1": "skuntank_1-1.csv",
+            "2-2": "skuntank_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "skuntank_shadow",
+      "defaultVariantId": "poison_jab--trailblaze--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 88,
+        "retainedFastMoves": [
+          "POISON_JAB",
+          "BITE"
+        ],
+        "retainedChargedMoves": [
+          "CRUNCH",
+          "TRAILBLAZE",
+          "SLUDGE_BOMB",
+          "FLAMETHROWER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "poison_jab--trailblaze--crunch",
+          "fastMove": "POISON_JAB",
+          "chargedMove1": "CRUNCH",
+          "chargedMove2": "TRAILBLAZE",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "poison_jab--trailblaze--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "skuntank_shadow_0-0.csv",
+            "1-1": "skuntank_shadow_1-1.csv",
+            "2-2": "skuntank_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "slurpuff",
+      "defaultVariantId": "fairy_wind--energy_ball--draining_kiss",
+      "evidence": {
+        "pvpokeScorePrior": 87,
+        "retainedFastMoves": [
+          "FAIRY_WIND",
+          "CHARM"
+        ],
+        "retainedChargedMoves": [
+          "DRAINING_KISS",
+          "ENERGY_BALL",
+          "FLAMETHROWER",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "fairy_wind--energy_ball--draining_kiss",
+          "fastMove": "FAIRY_WIND",
+          "chargedMove1": "ENERGY_BALL",
+          "chargedMove2": "DRAINING_KISS",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "fairy_wind--energy_ball--draining_kiss"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "slurpuff_0-0.csv",
+            "1-1": "slurpuff_1-1.csv",
+            "2-2": "slurpuff_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "stoutland",
+      "defaultVariantId": "take_down--wild_charge--crunch",
+      "evidence": {
+        "pvpokeScorePrior": 78.6,
+        "retainedFastMoves": [
+          "TAKE_DOWN",
+          "SAND_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "WILD_CHARGE",
+          "CRUNCH",
+          "PLAY_ROUGH"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "take_down--wild_charge--crunch",
+          "fastMove": "TAKE_DOWN",
+          "chargedMove1": "WILD_CHARGE",
+          "chargedMove2": "CRUNCH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "take_down--wild_charge--crunch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "stoutland_0-0.csv",
+            "1-1": "stoutland_1-1.csv",
+            "2-2": "stoutland_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "suicune",
+      "defaultVariantId": "ice_fang--scald--bubble_beam",
+      "evidence": {
+        "pvpokeScorePrior": 73.3,
+        "retainedFastMoves": [
+          "ICE_FANG",
+          "WATER_GUN"
+        ],
+        "retainedChargedMoves": [
+          "SCALD",
+          "BUBBLE_BEAM",
+          "WATER_PULSE",
+          "ICE_BEAM"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "ice_fang--scald--bubble_beam",
+          "fastMove": "ICE_FANG",
+          "chargedMove1": "BUBBLE_BEAM",
+          "chargedMove2": "SCALD",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "ice_fang--scald--bubble_beam"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "suicune_0-0.csv",
+            "1-1": "suicune_1-1.csv",
+            "2-2": "suicune_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "suicune_shadow",
+      "defaultVariantId": "ice_fang--scald--bubble_beam",
+      "evidence": {
+        "pvpokeScorePrior": 64.9,
+        "retainedFastMoves": [
+          "ICE_FANG",
+          "WATER_GUN"
+        ],
+        "retainedChargedMoves": [
+          "SCALD",
+          "BUBBLE_BEAM",
+          "WATER_PULSE",
+          "ICE_BEAM"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "ice_fang--scald--bubble_beam",
+          "fastMove": "ICE_FANG",
+          "chargedMove1": "BUBBLE_BEAM",
+          "chargedMove2": "SCALD",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "ice_fang--scald--bubble_beam"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "suicune_shadow_0-0.csv",
+            "1-1": "suicune_shadow_1-1.csv",
+            "2-2": "suicune_shadow_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "sylveon",
+      "defaultVariantId": "fairy_wind--psyshock--moonblast",
+      "evidence": {
+        "pvpokeScorePrior": 91.8,
+        "retainedFastMoves": [
+          "FAIRY_WIND",
+          "QUICK_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "MOONBLAST",
+          "PSYSHOCK",
+          "SHADOW_BALL",
+          "LAST_RESORT"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "fairy_wind--psyshock--moonblast",
+          "fastMove": "FAIRY_WIND",
+          "chargedMove1": "PSYSHOCK",
+          "chargedMove2": "MOONBLAST",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "fairy_wind--psyshock--moonblast"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "elite"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "sylveon_0-0.csv",
+            "1-1": "sylveon_1-1.csv",
+            "2-2": "sylveon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "umbreon",
+      "defaultVariantId": "snarl--last_resort--dark_pulse",
+      "evidence": {
+        "pvpokeScorePrior": 94.7,
+        "retainedFastMoves": [
+          "SNARL",
+          "FEINT_ATTACK"
+        ],
+        "retainedChargedMoves": [
+          "DARK_PULSE",
+          "LAST_RESORT",
+          "FOUL_PLAY",
+          "PSYCHIC"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "snarl--last_resort--dark_pulse",
+          "fastMove": "SNARL",
+          "chargedMove1": "DARK_PULSE",
+          "chargedMove2": "LAST_RESORT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "snarl--last_resort--dark_pulse"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "umbreon_0-0.csv",
+            "1-1": "umbreon_1-1.csv",
+            "2-2": "umbreon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "vaporeon",
+      "defaultVariantId": "water_gun--last_resort--aqua_tail",
+      "evidence": {
+        "pvpokeScorePrior": 84.6,
+        "retainedFastMoves": [
+          "WATER_GUN"
+        ],
+        "retainedChargedMoves": [
+          "AQUA_TAIL",
+          "LAST_RESORT",
+          "LIQUIDATION",
+          "SCALD"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "water_gun--last_resort--aqua_tail",
+          "fastMove": "WATER_GUN",
+          "chargedMove1": "AQUA_TAIL",
+          "chargedMove2": "LAST_RESORT",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "water_gun--last_resort--aqua_tail"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "elite"
+            }
+          },
+          "storageKeys": {
+            "0-0": "vaporeon_0-0.csv",
+            "1-1": "vaporeon_1-1.csv",
+            "2-2": "vaporeon_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "zangoose",
+      "defaultVariantId": "shadow_claw--night_slash--close_combat",
+      "evidence": {
+        "pvpokeScorePrior": 81.2,
+        "retainedFastMoves": [
+          "SHADOW_CLAW",
+          "FURY_CUTTER"
+        ],
+        "retainedChargedMoves": [
+          "CLOSE_COMBAT",
+          "NIGHT_SLASH",
+          "DIG"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "shadow_claw--night_slash--close_combat",
+          "fastMove": "SHADOW_CLAW",
+          "chargedMove1": "CLOSE_COMBAT",
+          "chargedMove2": "NIGHT_SLASH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "shadow_claw--night_slash--close_combat"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "zangoose_0-0.csv",
+            "1-1": "zangoose_1-1.csv",
+            "2-2": "zangoose_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "zeraora",
+      "defaultVariantId": "volt_switch--plasma_fists--dynamic_punch",
+      "evidence": {
+        "pvpokeScorePrior": 89.7,
+        "retainedFastMoves": [
+          "VOLT_SWITCH",
+          "SPARK"
+        ],
+        "retainedChargedMoves": [
+          "PLASMA_FISTS",
+          "DYNAMIC_PUNCH",
+          "WILD_CHARGE"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "volt_switch--plasma_fists--dynamic_punch",
+          "fastMove": "VOLT_SWITCH",
+          "chargedMove1": "PLASMA_FISTS",
+          "chargedMove2": "DYNAMIC_PUNCH",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "volt_switch--plasma_fists--dynamic_punch"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "zeraora_0-0.csv",
+            "1-1": "zeraora_1-1.csv",
+            "2-2": "zeraora_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "zoroark",
+      "defaultVariantId": "sucker_punch--sludge_bomb--foul_play",
+      "evidence": {
+        "pvpokeScorePrior": 80.7,
+        "retainedFastMoves": [
+          "SUCKER_PUNCH",
+          "SHADOW_CLAW"
+        ],
+        "retainedChargedMoves": [
+          "FOUL_PLAY",
+          "SLUDGE_BOMB",
+          "NIGHT_SHADE",
+          "FLAMETHROWER"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "sucker_punch--sludge_bomb--foul_play",
+          "fastMove": "SUCKER_PUNCH",
+          "chargedMove1": "FOUL_PLAY",
+          "chargedMove2": "SLUDGE_BOMB",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "sucker_punch--sludge_bomb--foul_play"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "elite"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "zoroark_0-0.csv",
+            "1-1": "zoroark_1-1.csv",
+            "2-2": "zoroark_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "speciesId": "zoroark_hisuian",
+      "defaultVariantId": "shadow_claw--shadow_ball--foul_play",
+      "evidence": {
+        "pvpokeScorePrior": 67.4,
+        "retainedFastMoves": [
+          "SHADOW_CLAW",
+          "SNARL"
+        ],
+        "retainedChargedMoves": [
+          "FOUL_PLAY",
+          "SHADOW_BALL",
+          "SWIFT",
+          "SLUDGE_BOMB"
+        ],
+        "rejections": []
+      },
+      "candidates": [
+        {
+          "id": "shadow_claw--shadow_ball--foul_play",
+          "fastMove": "SHADOW_CLAW",
+          "chargedMove1": "SHADOW_BALL",
+          "chargedMove2": "FOUL_PLAY",
+          "isDefault": true,
+          "evidence": {
+            "kind": "preferred",
+            "sourceCategories": [
+              "overall"
+            ],
+            "sourceVariantIds": [
+              "shadow_claw--shadow_ball--foul_play"
+            ]
+          },
+          "acquisitionRequirements": {
+            "fastMove": {
+              "kind": "regular"
+            },
+            "chargedMove1": {
+              "kind": "regular"
+            },
+            "chargedMove2": {
+              "kind": "regular"
+            }
+          },
+          "storageKeys": {
+            "0-0": "zoroark_hisuian_0-0.csv",
+            "1-1": "zoroark_hisuian_1-1.csv",
+            "2-2": "zoroark_hisuian_2-2.csv"
+          },
+          "completeness": {
+            "0-0": true,
+            "1-1": true,
+            "2-2": true
+          },
+          "evaluationCounts": {
+            "0-0": 60,
+            "1-1": 60,
+            "2-2": 60
+          },
+          "active": true
+        }
+      ]
+    }
+  ]
+}

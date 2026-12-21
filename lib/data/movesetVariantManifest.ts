@@ -8,6 +8,7 @@ import { getMovesetVariantId } from './movesetVariants';
 import type {
   EligibleMoveAvailability,
   Moveset,
+  MovesetAcquisitionRequirements,
   MovesetVariantId,
   ShieldScenarioKey,
 } from '@/lib/types';
@@ -89,11 +90,8 @@ export interface MovesetVariantCandidateEvidence {
 }
 
 /** Acquisition requirements for each move slot in one candidate. */
-export interface MovesetVariantAcquisitionRequirements {
-  readonly fastMove: EligibleMoveAvailability;
-  readonly chargedMove1: EligibleMoveAvailability;
-  readonly chargedMove2: EligibleMoveAvailability;
-}
+export type MovesetVariantAcquisitionRequirements =
+  MovesetAcquisitionRequirements;
 
 /** One complete, validated simulation candidate in a species manifest record. */
 export interface MovesetVariantManifestCandidate extends Moveset {
@@ -174,7 +172,7 @@ const canonicalIdPartPattern = '[a-z0-9]+(?:_[a-z0-9]+)*';
 const canonicalMoveIdPattern = /^[A-Z0-9]+(?:_[A-Z0-9]+)*$/;
 const canonicalSpeciesIdPattern = new RegExp(`^${canonicalIdPartPattern}$`);
 const canonicalVariantIdPattern = new RegExp(
-  `^${canonicalIdPartPattern}--${canonicalIdPartPattern}--${canonicalIdPartPattern}$`,
+  `^${canonicalIdPartPattern}--${canonicalIdPartPattern}(?:--${canonicalIdPartPattern})?$`,
 );
 
 function fail(path: string, message: string): never {
@@ -275,14 +273,14 @@ function isCanonicalVariantId(value: string): value is MovesetVariantId {
   if (!canonicalVariantIdPattern.test(value)) {
     return false;
   }
-  const [fastMove, chargedMove1, chargedMove2] = value.split('--');
-  if (!fastMove || !chargedMove1 || !chargedMove2) {
+  const [fastMove, chargedMove1, chargedMove2 = null] = value.split('--');
+  if (!fastMove || !chargedMove1) {
     return false;
   }
   return (
     isCanonicalVariantMoveId(fastMove) &&
     isCanonicalVariantMoveId(chargedMove1) &&
-    isCanonicalVariantMoveId(chargedMove2) &&
+    (chargedMove2 === null || isCanonicalVariantMoveId(chargedMove2)) &&
     chargedMove1 !== chargedMove2 &&
     getMovesetVariantId({ fastMove, chargedMove1, chargedMove2 }) === value
   );
@@ -309,11 +307,11 @@ function readMoveset(value: unknown, path: string): Moveset {
     record.chargedMove1,
     `${path}.chargedMove1`,
   );
-  const chargedMove2 = readCanonicalMoveId(
-    record.chargedMove2,
-    `${path}.chargedMove2`,
-  );
-  if (chargedMove1.toLowerCase() === chargedMove2.toLowerCase()) {
+  const chargedMove2 =
+    record.chargedMove2 === null
+      ? null
+      : readCanonicalMoveId(record.chargedMove2, `${path}.chargedMove2`);
+  if (chargedMove1.toLowerCase() === chargedMove2?.toLowerCase()) {
     fail(path, 'must contain two distinct charged moves');
   }
   return { fastMove, chargedMove1, chargedMove2 };
@@ -550,12 +548,18 @@ function readAvailability(
 function readAcquisitionRequirements(
   value: unknown,
   path: string,
+  moveset: Moveset,
 ): MovesetVariantAcquisitionRequirements {
   const record = readRecord(value, path);
+  if ((record.chargedMove2 === null) !== (moveset.chargedMove2 === null))
+    fail(path, 'second move and acquisition requirement must agree');
   return {
     fastMove: readAvailability(record.fastMove, `${path}.fastMove`),
     chargedMove1: readAvailability(record.chargedMove1, `${path}.chargedMove1`),
-    chargedMove2: readAvailability(record.chargedMove2, `${path}.chargedMove2`),
+    chargedMove2:
+      record.chargedMove2 === null
+        ? null
+        : readAvailability(record.chargedMove2, `${path}.chargedMove2`),
   };
 }
 
@@ -592,6 +596,7 @@ function readCandidate(
     acquisitionRequirements: readAcquisitionRequirements(
       record.acquisitionRequirements,
       `${path}.acquisitionRequirements`,
+      moveset,
     ),
     storageKeys,
     completeness: readScenarioRecord(
@@ -801,8 +806,8 @@ function compareRejectionEvidence(
       right.sourceMoveset.chargedMove1,
     ) ||
     compareAscii(
-      left.sourceMoveset.chargedMove2,
-      right.sourceMoveset.chargedMove2,
+      left.sourceMoveset.chargedMove2 ?? '',
+      right.sourceMoveset.chargedMove2 ?? '',
     ) ||
     compareAscii(left.excludedMove, right.excludedMove) ||
     compareAscii(left.reason, right.reason)

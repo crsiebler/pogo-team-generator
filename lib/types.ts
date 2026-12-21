@@ -4,11 +4,12 @@ import type { BattleFormatId } from '@/lib/data/battleFormats';
 export interface Moveset {
   readonly fastMove: string;
   readonly chargedMove1: string;
-  readonly chargedMove2: string;
+  /** Null when the species has only one eligible charged move in the format. */
+  readonly chargedMove2: string | null;
 }
 
-/** Canonical identity for a fast move and order-independent charged-move pair. */
-export type MovesetVariantId = `${string}--${string}--${string}`;
+/** Canonical identity for a fast move and its order-independent charged moves. */
+export type MovesetVariantId = `${string}--${string}`;
 
 /** Acquisition category for one move in a moveset. */
 export type MoveAvailability =
@@ -26,7 +27,9 @@ export type EligibleMoveAvailability = Exclude<
 
 /** Acquisition requirements for every move slot in one recommended moveset. */
 export type MovesetAcquisitionRequirements = Readonly<{
-  [Slot in keyof Moveset]: EligibleMoveAvailability;
+  fastMove: EligibleMoveAvailability;
+  chargedMove1: EligibleMoveAvailability;
+  chargedMove2: EligibleMoveAvailability | null;
 }>;
 
 /** One legal moveset variant with canonical identity and preferred move order. */

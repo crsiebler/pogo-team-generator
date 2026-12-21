@@ -441,7 +441,10 @@ function prepareFormat(
         id: snapshot.dictionaries.variantIds[variantIdIndex]!,
         fastMove: snapshot.dictionaries.moves[fastMoveIndex]!,
         chargedMove1: snapshot.dictionaries.moves[charge1Index]!,
-        chargedMove2: snapshot.dictionaries.moves[charge2Index]!,
+        chargedMove2:
+          charge2Index === null
+            ? null
+            : snapshot.dictionaries.moves[charge2Index]!,
         ...(additionalChargedMovesBySpecies.get(speciesId)
           ? {
               additionalChargedMove:

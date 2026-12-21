@@ -15,6 +15,8 @@ const VALID_SIMULATION_CSV =
 describe('simulation evidence species cells', () => {
   it.each([
     ['Castform H+WBR/EB', 'Castform'],
+    ['Wynaut C+MC', 'Wynaut'],
+    ['Pyukumuku So+MC', 'Pyukumuku'],
     ['Sealeo (Shadow) PS+S/BS', 'Sealeo (Shadow)'],
     ['Malamar (Mega) Psy+FoP/SP/Psb+', 'Malamar (Mega)'],
   ])('extracts the species name from %s', (cell, expected) => {
@@ -865,6 +867,24 @@ describe('generateSimulations', () => {
         ),
         VALID_SIMULATION_CSV,
       );
+      for (const cup of ['mountain', 'holiday', 'euic2027', 'paw']) {
+        expect(generatedCalls).toContainEqual({
+          cup,
+          cp: 1500,
+          speciesId: 'bulbasaur',
+          shields,
+        });
+        expect(writeFile).toHaveBeenCalledWith(
+          path.join(
+            'data',
+            'simulations',
+            'cp1500',
+            cup,
+            `bulbasaur_${shields}-${shields}.csv`,
+          ),
+          VALID_SIMULATION_CSV,
+        );
+      }
     }
     expect(generatedCalls).toContainEqual({
       cup: 'all',

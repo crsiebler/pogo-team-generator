@@ -295,11 +295,13 @@ function isTournamentSelection(value: unknown): value is TournamentSelection {
 
 function isAcquisitionRequirements(
   value: unknown,
+  hasSecondMove: boolean,
 ): value is MovesetAcquisitionRequirements {
   if (!isRecord(value)) return false;
 
   return ['fastMove', 'chargedMove1', 'chargedMove2'].every((slot) => {
     const requirement = value[slot];
+    if (slot === 'chargedMove2' && !hasSecondMove) return requirement === null;
     return (
       isRecord(requirement) &&
       (requirement.kind === 'regular' ||
@@ -351,7 +353,8 @@ function hasDisplayFields(pokemon: unknown): pokemon is DisplayPokemonResponse {
     isNonEmptyString(recommendedMoveset.id) &&
     isNonEmptyString(recommendedMoveset.fastMove) &&
     isNonEmptyString(recommendedMoveset.chargedMove1) &&
-    isNonEmptyString(recommendedMoveset.chargedMove2) &&
+    (recommendedMoveset.chargedMove2 === null ||
+      isNonEmptyString(recommendedMoveset.chargedMove2)) &&
     typeof recommendedMoveset.isDefault === 'boolean' &&
     (recommendedMoveset.additionalChargedMove === undefined ||
       isNonEmptyString(recommendedMoveset.additionalChargedMove)) &&
@@ -361,7 +364,10 @@ function hasDisplayFields(pokemon: unknown): pokemon is DisplayPokemonResponse {
       authority.source === 'ranked-default-fallback') &&
     Number.isInteger(authority.schemaVersion) &&
     isNonEmptyString(authority.policyVersion) &&
-    isAcquisitionRequirements(requirements)
+    isAcquisitionRequirements(
+      requirements,
+      recommendedMoveset.chargedMove2 !== null,
+    )
   );
 }
 
@@ -385,7 +391,8 @@ function isAssignment(value: unknown): value is RosterMovesetAssignment {
       isNonEmptyString(variant.id) &&
       isNonEmptyString(variant.fastMove) &&
       isNonEmptyString(variant.chargedMove1) &&
-      isNonEmptyString(variant.chargedMove2) &&
+      (variant.chargedMove2 === null ||
+        isNonEmptyString(variant.chargedMove2)) &&
       typeof variant.isDefault === 'boolean' &&
       (variant.additionalChargedMove === undefined ||
         isNonEmptyString(variant.additionalChargedMove)) &&

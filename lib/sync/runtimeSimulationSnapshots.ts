@@ -309,7 +309,7 @@ function buildSnapshot(
       ...activeVariants.flatMap(({ candidate }) => [
         candidate.fastMove,
         candidate.chargedMove1,
-        candidate.chargedMove2,
+        ...(candidate.chargedMove2 ? [candidate.chargedMove2] : []),
       ]),
       ...manifest.species.flatMap(({ additionalChargedMove }) =>
         additionalChargedMove ? [additionalChargedMove] : [],
@@ -337,7 +337,9 @@ function buildSnapshot(
       getRequiredIndex(variantIdIndexes, candidate.id),
       getRequiredIndex(moveIndexes, candidate.fastMove),
       getRequiredIndex(moveIndexes, candidate.chargedMove1),
-      getRequiredIndex(moveIndexes, candidate.chargedMove2),
+      candidate.chargedMove2 === null
+        ? null
+        : getRequiredIndex(moveIndexes, candidate.chargedMove2),
     ],
   );
   const defaultVariantBySpecies = species.map((speciesId) => {

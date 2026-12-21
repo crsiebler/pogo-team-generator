@@ -3,10 +3,6 @@ import { vi } from 'vitest';
 import { TeamConfigPanel } from './TeamConfigPanel';
 import { getSelectableBattleFormats } from '@/lib/data/battleFormats';
 
-vi.mock('@/components/molecules', () => ({
-  ModeSelector: () => <div>Mode Selector</div>,
-}));
-
 vi.mock('@/components/organisms', async () => {
   const React = await import('react');
 
@@ -31,7 +27,7 @@ vi.mock('@/components/organisms', async () => {
 });
 
 describe('TeamConfigPanel', () => {
-  it('shows only the fixed Pick 6 format for Play Pokemon', () => {
+  it('keeps the Play Pokémon rules next to the restricted mode buttons', () => {
     render(
       <TeamConfigPanel
         pokemonList={[]}
@@ -50,7 +46,13 @@ describe('TeamConfigPanel', () => {
     expect(
       screen.getByText(/Mimikyu is eligible and included/),
     ).toBeInTheDocument();
-    expect(screen.queryByText('Mode Selector')).not.toBeInTheDocument();
+    const modes = within(
+      screen.getByRole('group', { name: 'Tournament Format' }),
+    );
+    expect(modes.getByRole('button', { name: /^Play! Pokémon/ })).toBeEnabled();
+    expect(
+      modes.getByRole('button', { name: /^GO Battle League/ }),
+    ).toBeDisabled();
   });
 
   it('renders the battle format dropdown with expected options and default value', () => {
@@ -109,10 +111,10 @@ describe('TeamConfigPanel', () => {
     );
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Battle Format' }), {
-      target: { value: 'laic-2027-cup' },
+      target: { value: 'mega-great-league' },
     });
 
-    expect(onFormatChange).toHaveBeenCalledWith('laic-2027-cup');
+    expect(onFormatChange).toHaveBeenCalledWith('mega-great-league');
   });
 
   it('resets anchor selection UI when the selected format changes', () => {
@@ -154,14 +156,15 @@ describe('TeamConfigPanel', () => {
     );
   });
 
-  it('shows the tournament format selector for non-Battle Frontier formats', () => {
+  it('offers both modes when the format supports either', () => {
+    const onModeChange = vi.fn();
     render(
       <TeamConfigPanel
         pokemonList={[]}
         selectedFormatId="great-league"
         onFormatChange={vi.fn()}
         mode="PlayPokemon"
-        onModeChange={vi.fn()}
+        onModeChange={onModeChange}
         onAnchorsChange={vi.fn()}
         onExclusionsChange={vi.fn()}
         onGenerate={vi.fn()}
@@ -169,35 +172,69 @@ describe('TeamConfigPanel', () => {
       />,
     );
 
-    expect(screen.getByText('Tournament Format')).toBeInTheDocument();
-    expect(screen.getByText('Mode Selector')).toBeInTheDocument();
+    const modes = within(
+      screen.getByRole('group', { name: 'Tournament Format' }),
+    );
+    const showSix = modes.getByRole('button', { name: /^Play! Pokémon/ });
+    const bringThree = modes.getByRole('button', { name: /^GO Battle League/ });
+    expect(showSix).toBeEnabled();
+    expect(showSix).toHaveAttribute('aria-pressed', 'true');
+    expect(bringThree).toBeEnabled();
+    expect(bringThree).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(bringThree);
+    expect(onModeChange).toHaveBeenCalledWith('GBL');
   });
 
   it.each([
-    'battle-frontier-tsuki-cup',
-    'laic-2027-cup',
-    'laic-2027-gbl-cup',
-    'devon-trail-cup',
-    'devon-fable-cup',
-    'gymbreakers-season-7',
-  ] as const)('hides the tournament format selector for %s', (formatId) => {
-    render(
-      <TeamConfigPanel
-        pokemonList={[]}
-        selectedFormatId={formatId}
-        onFormatChange={vi.fn()}
-        mode="PlayPokemon"
-        onModeChange={vi.fn()}
-        onAnchorsChange={vi.fn()}
-        onExclusionsChange={vi.fn()}
-        onGenerate={vi.fn()}
-        isGenerating={false}
-      />,
-    );
+    ['battle-frontier-tsuki-cup', 'PlayPokemon'],
+    ['laic-2027-cup', 'PlayPokemon'],
+    ['laic-2027-gbl-cup', 'GBL'],
+    ['holiday-cup', 'GBL'],
+    ['euic-2027-cup', 'PlayPokemon'],
+    ['devon-trail-cup', 'PlayPokemon'],
+    ['devon-fable-cup', 'PlayPokemon'],
+    ['devon-paw-cup', 'PlayPokemon'],
+    ['gymbreakers-season-7', 'PlayPokemon'],
+  ] as const)(
+    'shows both modes and locks the selection for %s',
+    (formatId, mode) => {
+      const onModeChange = vi.fn();
 
-    expect(screen.queryByText('Tournament Format')).not.toBeInTheDocument();
-    expect(screen.queryByText('Mode Selector')).not.toBeInTheDocument();
-  });
+      render(
+        <TeamConfigPanel
+          pokemonList={[]}
+          selectedFormatId={formatId}
+          onFormatChange={vi.fn()}
+          mode={mode}
+          onModeChange={onModeChange}
+          onAnchorsChange={vi.fn()}
+          onExclusionsChange={vi.fn()}
+          onGenerate={vi.fn()}
+          isGenerating={false}
+        />,
+      );
+
+      const modes = within(
+        screen.getByRole('group', { name: 'Tournament Format' }),
+      );
+      const showSix = modes.getByRole('button', { name: /^Play! Pokémon/ });
+      const bringThree = modes.getByRole('button', {
+        name: /^GO Battle League/,
+      });
+      const [allowed, unavailable] =
+        mode === 'GBL' ? [bringThree, showSix] : [showSix, bringThree];
+
+      expect(allowed).toBeEnabled();
+      expect(allowed).toHaveAttribute('aria-pressed', 'true');
+      expect(unavailable).toBeDisabled();
+      expect(unavailable).toHaveAttribute('aria-pressed', 'false');
+
+      fireEvent.click(unavailable);
+      fireEvent.click(allowed);
+      expect(onModeChange).not.toHaveBeenCalled();
+    },
+  );
 
   it('does not pass hidden feature props to TeamGenerator', () => {
     render(

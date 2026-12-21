@@ -9,6 +9,7 @@ const ALTERNATE_FAST_MOVES_BY_SPECIES_ID: Readonly<
 /** Build a stable identifier without changing preferred charged-move order. */
 export function getMovesetVariantId(moveset: Moveset): MovesetVariantId {
   const chargedMoves = [moveset.chargedMove1, moveset.chargedMove2]
+    .filter((moveId) => moveId !== null)
     .map((moveId) => moveId.toLowerCase())
     .sort((left, right) => (left < right ? 1 : left > right ? -1 : 0));
 
