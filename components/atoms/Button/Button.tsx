@@ -26,11 +26,11 @@ export const Button = ({
         size === 'lg' && 'px-6 py-3 text-lg',
         // Variant
         variant === 'primary' &&
-          'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800',
+          'bg-blue-600 text-white enabled:not-aria-disabled:hover:bg-blue-700 dark:bg-blue-700 dark:enabled:not-aria-disabled:hover:bg-blue-800',
         variant === 'secondary' &&
-          'bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-800',
+          'bg-gray-100 text-gray-800 enabled:not-aria-disabled:hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-100 dark:enabled:not-aria-disabled:hover:bg-gray-800',
         variant === 'danger' &&
-          'bg-red-600 text-white hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-800',
+          'bg-red-600 text-white enabled:not-aria-disabled:hover:bg-red-700 dark:bg-red-700 dark:enabled:not-aria-disabled:hover:bg-red-800',
         className,
       )}
       {...rest}
