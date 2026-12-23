@@ -12,10 +12,10 @@ export default function Page() {
           height={96}
           className="mx-auto mb-4 h-16 w-16 sm:h-20 sm:w-20"
         />
-        <h1 className="mb-4 text-3xl font-bold text-black sm:text-4xl lg:text-5xl dark:text-gray-100">
+        <h1 className="text-foreground mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">
           Pokémon GO PvP Team Generator
         </h1>
-        <p className="text-base text-gray-700 sm:text-lg lg:text-xl dark:text-gray-400">
+        <p className="text-muted-foreground text-base sm:text-lg lg:text-xl">
           Generate optimized teams for competitive PvP using genetic algorithms
         </p>
       </header>

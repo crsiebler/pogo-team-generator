@@ -160,12 +160,10 @@ export function TeamConfigPanel({
         onClick={onGenerate}
         disabled={isGenerating}
         className={clsx(
-          'w-full rounded-xl px-6 py-4 text-base font-bold transition-all sm:text-lg',
+          'w-full rounded-xl px-6 py-4 text-base font-bold transition-shadow sm:text-lg',
           isGenerating
             ? 'cursor-not-allowed bg-gray-400 text-gray-200 dark:bg-gray-600 dark:text-gray-400'
-            : mode === 'PlayPokemon'
-              ? 'bg-blue-600 text-white shadow-lg hover:bg-blue-700 hover:shadow-xl dark:bg-blue-700 dark:hover:bg-blue-800'
-              : 'bg-purple-600 text-white shadow-lg hover:bg-purple-700 hover:shadow-xl dark:bg-purple-700 dark:hover:bg-purple-800',
+            : 'bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:outline-ring shadow-lg hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2',
         )}
       >
         {isGenerating ? (
