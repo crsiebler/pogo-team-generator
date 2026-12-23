@@ -111,7 +111,7 @@ export function AutocompleteInput({
     'absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white shadow-lg sm:max-h-60 dark:border-gray-600 dark:bg-gray-800';
 
   const suggestionClasses =
-    'block w-full px-4 py-3 text-left text-sm text-foreground hover:bg-accent focus:bg-accent aria-selected:bg-accent aria-selected:text-accent-foreground sm:text-base';
+    'block w-full px-4 py-3 text-left text-sm hover:bg-blue-50 focus:bg-blue-50 aria-selected:bg-blue-100 dark:aria-selected:bg-blue-900 sm:text-base dark:text-gray-100 dark:hover:bg-gray-700 dark:focus:bg-gray-700';
 
   return (
     <div ref={containerRef} className="relative">
@@ -191,7 +191,6 @@ export function AutocompleteInput({
                 index === filteredSuggestions.length - 1 ? 'rounded-b-lg' : ''
               }`}
             >
-              {active === index && <span aria-hidden="true">✓ </span>}
               {suggestion}
             </div>
           ))}

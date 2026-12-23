@@ -73,7 +73,7 @@ export function ResultsPanel({
         <div className="flex h-64 items-center justify-center sm:h-96">
           <div className="text-center">
             <svg
-              className="text-muted-foreground mx-auto mb-4 h-12 w-12 animate-spin sm:h-16 sm:w-16"
+              className="mx-auto mb-4 h-12 w-12 animate-spin text-blue-600 sm:h-16 sm:w-16 dark:text-blue-400"
               viewBox="0 0 24 24"
             >
               <circle

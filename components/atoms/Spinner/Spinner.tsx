@@ -13,7 +13,10 @@ export const Spinner = ({ size = 20, className }: SpinnerProps) => {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      className={clsx('text-muted-foreground animate-spin', className)}
+      className={clsx(
+        'animate-spin text-blue-600 dark:text-blue-300',
+        className,
+      )}
       fill="none"
     >
       <circle

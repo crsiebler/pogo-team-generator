@@ -26,14 +26,14 @@ describe('ModeSelector', () => {
     const gblButton = screen.getByText('GO Battle League').closest('button');
 
     expect(playPokemonButton).toHaveClass(
-      'border-foreground',
-      'bg-accent',
-      'text-accent-foreground',
+      'border-blue-600',
+      'bg-blue-50',
+      'text-blue-900',
     );
     expect(gblButton).toHaveClass(
-      'border-muted-foreground',
-      'bg-card',
-      'text-card-foreground',
+      'border-gray-300',
+      'bg-white',
+      'text-gray-700',
     );
   });
 
@@ -46,14 +46,14 @@ describe('ModeSelector', () => {
     const gblButton = screen.getByText('GO Battle League').closest('button');
 
     expect(playPokemonButton).toHaveClass(
-      'border-muted-foreground',
-      'bg-card',
-      'text-card-foreground',
+      'border-gray-300',
+      'bg-white',
+      'text-gray-700',
     );
     expect(gblButton).toHaveClass(
-      'border-foreground',
-      'bg-accent',
-      'text-accent-foreground',
+      'border-purple-600',
+      'bg-purple-50',
+      'text-purple-900',
     );
   });
 

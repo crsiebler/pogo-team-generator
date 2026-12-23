@@ -26,17 +26,14 @@ export function ModeSelector({
         disabled={requiredMode === 'GBL'}
         onClick={requiredMode ? undefined : () => onModeChange('PlayPokemon')}
         className={clsx(
-          'focus-visible:outline-ring rounded-xl border-2 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+          'rounded-xl border-2 p-4 transition-all disabled:cursor-not-allowed disabled:opacity-50',
           selectedMode === 'PlayPokemon'
-            ? 'border-foreground bg-accent text-accent-foreground'
-            : 'border-muted-foreground bg-card text-card-foreground enabled:hover:border-foreground',
+            ? 'border-blue-600 bg-blue-50 text-blue-900 dark:bg-blue-900/20 dark:text-blue-100'
+            : 'border-gray-300 bg-white text-gray-700 enabled:hover:border-blue-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:enabled:hover:border-blue-400',
         )}
       >
-        <div className="mb-1 text-base font-bold sm:text-lg">
-          {selectedMode === 'PlayPokemon' && <span aria-hidden="true">✓ </span>}
-          Play! Pokémon
-        </div>
-        <div className="text-muted-foreground text-xs sm:text-sm">
+        <div className="mb-1 text-base font-bold sm:text-lg">Play! Pokémon</div>
+        <div className="text-xs opacity-75 sm:text-sm">
           6 Pokémon, Open Sheets
         </div>
       </button>
@@ -46,19 +43,16 @@ export function ModeSelector({
         disabled={requiredMode === 'PlayPokemon'}
         onClick={requiredMode ? undefined : () => onModeChange('GBL')}
         className={clsx(
-          'focus-visible:outline-ring rounded-xl border-2 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+          'rounded-xl border-2 p-4 transition-all disabled:cursor-not-allowed disabled:opacity-50',
           selectedMode === 'GBL'
-            ? 'border-foreground bg-accent text-accent-foreground'
-            : 'border-muted-foreground bg-card text-card-foreground enabled:hover:border-foreground',
+            ? 'border-purple-600 bg-purple-50 text-purple-900 dark:bg-purple-900/20 dark:text-purple-100'
+            : 'border-gray-300 bg-white text-gray-700 enabled:hover:border-purple-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:enabled:hover:border-purple-400',
         )}
       >
         <div className="mb-1 text-base font-bold sm:text-lg">
-          {selectedMode === 'GBL' && <span aria-hidden="true">✓ </span>}GO
-          Battle League
+          GO Battle League
         </div>
-        <div className="text-muted-foreground text-xs sm:text-sm">
-          3 Pokémon, Blind
-        </div>
+        <div className="text-xs opacity-75 sm:text-sm">3 Pokémon, Blind</div>
       </button>
     </div>
   );
