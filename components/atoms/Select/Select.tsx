@@ -67,9 +67,9 @@ export function Select({
       <label
         htmlFor={selectId}
         className={clsx(
-          'absolute left-3 z-10 bg-white px-1 text-sm transition-all duration-150',
+          'absolute left-3 z-10 bg-white px-1 text-sm transition-[top,translate,font-size] duration-150',
           labelFloated
-            ? 'top-2 text-xs font-semibold text-blue-700 dark:bg-gray-900 dark:text-blue-300'
+            ? 'text-muted-foreground top-2 text-xs font-semibold dark:bg-gray-900'
             : 'top-1/2 -translate-y-1/2 text-gray-600 dark:bg-gray-900 dark:text-gray-400',
           disabled &&
             'text-gray-400 dark:bg-gray-900 dark:text-gray-500 dark:opacity-100',
@@ -80,8 +80,8 @@ export function Select({
       <select
         id={selectId}
         className={clsx(
-          'w-full appearance-none rounded-xl border bg-white px-4 pt-6 pb-2 text-base text-gray-900 transition outline-none',
-          'focus:ring-2 focus:ring-blue-500',
+          'w-full appearance-none rounded-xl border bg-white px-4 pt-6 pb-2 text-base text-gray-900 transition-shadow outline-none',
+          'focus:ring-ring focus:ring-2',
           'border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100',
           'disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 dark:disabled:bg-gray-800 dark:disabled:text-gray-500',
           className,

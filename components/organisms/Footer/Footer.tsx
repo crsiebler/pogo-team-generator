@@ -19,7 +19,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit Ekvelt on X"
-            className="rounded-md p-1 text-gray-700 hover:text-black focus:ring-2 focus:ring-blue-500 focus:outline-none dark:text-gray-300 dark:hover:text-white"
+            className="focus:ring-ring rounded-md p-1 text-gray-700 hover:text-black focus:ring-2 focus:outline-none dark:text-gray-300 dark:hover:text-white"
           >
             <XIcon size={24} />
           </a>
@@ -28,7 +28,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit Ekvelt on Twitch"
-            className="rounded-md p-1 transition-opacity hover:opacity-80 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="focus:ring-ring rounded-md p-1 transition-opacity hover:opacity-80 focus:ring-2 focus:outline-none"
           >
             <TwitchIcon size={24} />
           </a>

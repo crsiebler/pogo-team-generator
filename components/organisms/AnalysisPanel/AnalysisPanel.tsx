@@ -558,7 +558,7 @@ export function AnalysisPanel({
                       aria-expanded={expandedSections[section.id]}
                       aria-controls={`${accordionIdPrefix}-${section.id}-panel`}
                       id={`${accordionIdPrefix}-${section.id}-trigger`}
-                      className="flex w-full items-center justify-between rounded-lg p-3 text-left focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="focus-visible:ring-ring focus-visible:ring-offset-background flex w-full items-center justify-between rounded-lg p-3 text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                       onClick={() => {
                         toggleSection(section.id);
                       }}

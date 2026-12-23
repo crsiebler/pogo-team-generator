@@ -24,6 +24,25 @@ it.each([':root', '.dark'])(
 
     check('primary-foreground', 'primary');
     check('primary-foreground', 'primary-hover');
+    check('primary-foreground', 'primary-pressed');
+    check('secondary-foreground', 'secondary');
+    check('ring', 'accent', 3);
+    check('muted-foreground', 'accent');
+    check('foreground', 'accent', 3);
+    check('foreground', 'card', 3);
+    for (const role of [
+      'ring',
+      'accent',
+      'accent-foreground',
+      'secondary',
+      'foreground',
+      'muted-foreground',
+    ]) {
+      expect(
+        [colors.primary, colors['primary-hover'], colors['primary-pressed']],
+        role,
+      ).not.toContain(colors[role]);
+    }
     check('accent-foreground', 'accent');
     check('destructive-foreground', 'destructive');
     for (const surface of ['background', 'card', 'muted', 'input']) {

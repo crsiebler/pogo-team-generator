@@ -41,6 +41,19 @@ describe('TeamConfigPanel', () => {
         isGenerating={false}
       />,
     );
+    const generator = screen.getByRole('button', {
+      name: 'Generate Optimized Team',
+    });
+    expect(
+      screen
+        .getAllByRole('button')
+        .filter((button) => button.classList.contains('bg-primary')),
+    ).toEqual([generator]);
+    expect(generator).toHaveClass(
+      'hover:bg-primary-hover',
+      'active:bg-primary-pressed',
+      'focus-visible:outline-ring',
+    );
     expect(screen.getByText('Show 6 Pick 3 · Open Sheets')).toBeInTheDocument();
     expect(screen.getByText(/Best Buddy CP boost/)).toBeInTheDocument();
     expect(
