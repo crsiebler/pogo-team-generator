@@ -18,6 +18,25 @@ const mockSuggestions = [
 ];
 
 describe('AutocompleteInput', () => {
+  it('moves the decorative checkmark with keyboard selection', () => {
+    render(
+      <AutocompleteInput
+        value="chu"
+        onChange={vi.fn()}
+        onSelect={vi.fn()}
+        suggestions={mockSuggestions}
+      />,
+    );
+    const input = screen.getByRole('combobox');
+    fireEvent.focus(input);
+    for (const name of ['Pikachu', 'Raichu']) {
+      fireEvent.keyDown(input, { key: 'ArrowDown' });
+      const option = screen.getByRole('option', { name, selected: true });
+      expect(option).toContainElement(screen.getByText('✓'));
+      expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+
   it('renders input with placeholder', () => {
     render(
       <AutocompleteInput

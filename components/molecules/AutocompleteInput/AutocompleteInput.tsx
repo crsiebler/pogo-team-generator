@@ -191,6 +191,7 @@ export function AutocompleteInput({
                 index === filteredSuggestions.length - 1 ? 'rounded-b-lg' : ''
               }`}
             >
+              {active === index && <span aria-hidden="true">✓ </span>}
               {suggestion}
             </div>
           ))}
