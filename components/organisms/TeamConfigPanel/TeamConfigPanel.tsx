@@ -15,6 +15,8 @@ import { getRequiredTournamentMode } from '@/lib/tournamentModes';
 import type { TournamentMode } from '@/lib/types';
 
 interface TeamConfigPanelProps {
+  anchors?: string[];
+  exclusions?: string[];
   pokemonList: string[];
   selectedFormatId: BattleFormatId;
   errorMessage?: string | null;
@@ -28,6 +30,8 @@ interface TeamConfigPanelProps {
 }
 
 export function TeamConfigPanel({
+  anchors,
+  exclusions,
   pokemonList,
   selectedFormatId,
   errorMessage,
@@ -141,6 +145,8 @@ export function TeamConfigPanel({
 
       {/* Anchor Pokémon Input */}
       <TeamGenerator
+        anchors={anchors}
+        exclusions={exclusions}
         key={`${mode}:${selectedFormatId}`}
         mode={mode}
         pokemonList={pokemonList}
@@ -154,17 +160,18 @@ export function TeamConfigPanel({
         onClick={onGenerate}
         disabled={isGenerating}
         className={clsx(
-          'w-full rounded-xl px-6 py-4 text-base font-bold transition-all sm:text-lg',
+          'w-full rounded-xl px-6 py-4 text-base font-bold transition-shadow sm:text-lg',
           isGenerating
             ? 'cursor-not-allowed bg-gray-400 text-gray-200 dark:bg-gray-600 dark:text-gray-400'
-            : mode === 'PlayPokemon'
-              ? 'bg-blue-600 text-white shadow-lg hover:bg-blue-700 hover:shadow-xl dark:bg-blue-700 dark:hover:bg-blue-800'
-              : 'bg-purple-600 text-white shadow-lg hover:bg-purple-700 hover:shadow-xl dark:bg-purple-700 dark:hover:bg-purple-800',
+            : 'bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:outline-ring shadow-lg hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2',
         )}
       >
         {isGenerating ? (
           <span className="flex items-center justify-center gap-3">
-            <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24">
+            <svg
+              className="h-5 w-5 motion-safe:animate-spin"
+              viewBox="0 0 24 24"
+            >
               <circle
                 className="opacity-25"
                 cx="12"

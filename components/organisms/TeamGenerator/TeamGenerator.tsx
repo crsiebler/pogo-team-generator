@@ -1,14 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import clsx from 'clsx';
 import { AutocompleteInput, PokemonTag } from '@/components/molecules';
+import { hasDuplicateBaseSpecies } from '@/features/team/configuration';
 import type { BattleFormatId } from '@/lib/data/battleFormats';
 import { useToast } from '@/lib/hooks/useToast';
 import { TournamentMode } from '@/lib/types';
 
 interface TeamGeneratorProps {
   mode: TournamentMode;
+  anchors?: string[];
+  exclusions?: string[];
   pokemonList: string[];
   selectedFormatId: BattleFormatId;
   onAnchorsChange: (anchors: string[]) => void;
@@ -17,98 +20,64 @@ interface TeamGeneratorProps {
 
 export function TeamGenerator({
   mode,
+  anchors,
+  exclusions,
   pokemonList,
   onAnchorsChange,
   onExclusionsChange,
 }: TeamGeneratorProps) {
   const { showToast } = useToast();
   const maxAnchors = mode === 'GBL' ? 3 : 6;
-  const [anchorInputs, setAnchorInputs] = useState<string[]>(
-    Array(maxAnchors).fill(''),
+  // Standalone consumers can own selection locally. TeamManager supplies both lists.
+  const [localAnchors, setLocalAnchors] = useState<string[]>([]);
+  const [localExcluded, setLocalExcluded] = useState<string[]>([]);
+  const committed = anchors ?? localAnchors;
+  const excludedPokemon = exclusions ?? localExcluded;
+  const [queries, setQueries] = useState<Record<number, string | undefined>>(
+    {},
   );
-  const [excludedPokemon, setExcludedPokemon] = useState<string[]>([]);
-  const [exclusionInput, setExclusionInput] = useState<string>('');
-
-  // Update parent when anchors change - but only non-empty values
-  useEffect(() => {
-    const validAnchors = anchorInputs.filter(Boolean);
-    onAnchorsChange(validAnchors);
-  }, [anchorInputs, onAnchorsChange]);
-
-  // Update parent when exclusions change
-  useEffect(() => {
-    onExclusionsChange(excludedPokemon);
-  }, [excludedPokemon, onExclusionsChange]);
-
-  const handleInputChange = (index: number, value: string) => {
-    const newInputs = [...anchorInputs];
-    newInputs[index] = value;
-    setAnchorInputs(newInputs);
-  };
-
-  const getBaseSpeciesName = (pokemonName: string): string =>
-    pokemonName
-      .replace(/\s*\([^)]*\)\s*/g, '')
-      .trim()
-      .toLowerCase();
-
-  const hasDuplicateBaseSpecies = (
-    anchors: string[],
-    nextAnchor: string,
-    nextIndex: number,
-  ): boolean => {
-    const nextBase = getBaseSpeciesName(nextAnchor);
-    if (!nextBase) {
-      return false;
-    }
-
-    return anchors.some((anchor, index) => {
-      if (!anchor || index === nextIndex) {
-        return false;
-      }
-
-      return getBaseSpeciesName(anchor) === nextBase;
-    });
-  };
-
-  const handleSuggestionClick = (index: number, suggestion: string) => {
-    if (hasDuplicateBaseSpecies(anchorInputs, suggestion, index)) {
-      const newInputs = [...anchorInputs];
-      newInputs[index] = '';
-      setAnchorInputs(newInputs);
+  const [exclusionInput, setExclusionInput] = useState('');
+  const anchorInputs = Array.from(
+    { length: maxAnchors },
+    (_, i) => queries[i] ?? committed[i] ?? '',
+  );
+  function handleInputChange(index: number, value: string) {
+    const next = Array.from(
+      { length: maxAnchors },
+      (_, i) => committed[i] ?? '',
+    );
+    next[index] = pokemonList.includes(value) ? value : '';
+    const duplicate =
+      hasDuplicateBaseSpecies(next) || excludedPokemon.includes(value);
+    if (duplicate) {
+      next[index] = '';
       showToast(
         'Invalid anchor: duplicate species or variant is not allowed.',
         'error',
       );
+    }
+    setQueries((previous) => ({
+      ...previous,
+      [index]: duplicate || next[index] ? undefined : value,
+    }));
+    if ((committed[index] ?? '') !== next[index]) {
+      if (!anchors) setLocalAnchors(next);
+      onAnchorsChange(next);
+    }
+  }
+  function setExcludedPokemon(next: string[]) {
+    if (!exclusions) setLocalExcluded(next);
+    onExclusionsChange(next);
+  }
+  function addExclusion(name: string) {
+    if (!pokemonList.includes(name)) return;
+    if (committed.includes(name) || excludedPokemon.includes(name)) {
+      showToast('This Pokémon has already been selected.', 'error');
       return;
     }
-
-    const newInputs = [...anchorInputs];
-    newInputs[index] = suggestion;
-    setAnchorInputs(newInputs);
-  };
-
-  const handleExclusionInputChange = (value: string) => {
-    setExclusionInput(value);
-  };
-
-  const handleExclusionSelect = (pokemon: string) => {
-    setExclusionInput(pokemon);
-    addExclusion();
-  };
-
-  const addExclusion = () => {
-    if (
-      exclusionInput &&
-      !excludedPokemon.includes(exclusionInput) &&
-      !anchorInputs.includes(exclusionInput) &&
-      pokemonList.includes(exclusionInput)
-    ) {
-      setExcludedPokemon([...excludedPokemon, exclusionInput]);
-      setExclusionInput('');
-    }
-  };
-
+    setExcludedPokemon([...excludedPokemon, name]);
+    setExclusionInput('');
+  }
   const removeExclusion = (pokemon: string) => {
     setExcludedPokemon(excludedPokemon.filter((p) => p !== pokemon));
   };
@@ -144,11 +113,11 @@ export function TeamGenerator({
             >
               #{index + 1}
             </span>
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <AutocompleteInput
                 value={input}
                 onChange={(value) => handleInputChange(index, value)}
-                onSelect={(value) => handleSuggestionClick(index, value)}
+                onSelect={(value) => handleInputChange(index, value)}
                 suggestions={pokemonList}
                 placeholder={`Pokémon ${index + 1}`}
               />
@@ -177,11 +146,11 @@ export function TeamGenerator({
         </p>
 
         <div className="mb-4 flex gap-2">
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <AutocompleteInput
               value={exclusionInput}
-              onChange={handleExclusionInputChange}
-              onSelect={handleExclusionSelect}
+              onChange={setExclusionInput}
+              onSelect={addExclusion}
               suggestions={pokemonList.filter(
                 (p) =>
                   !excludedPokemon.includes(p) && !anchorInputs.includes(p),
@@ -191,7 +160,7 @@ export function TeamGenerator({
           </div>
 
           <button
-            onClick={addExclusion}
+            onClick={() => addExclusion(exclusionInput)}
             disabled={
               !exclusionInput ||
               excludedPokemon.includes(exclusionInput) ||

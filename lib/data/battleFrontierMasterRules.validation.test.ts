@@ -4,10 +4,10 @@ describe('Battle Frontier Master rules table validation', () => {
   afterEach(() => {
     vi.resetModules();
     vi.clearAllMocks();
-    vi.unmock('fs');
-    vi.unmock('csv-parse/sync');
-    vi.unmock('@/lib/data/pokemon');
-    vi.unmock('@/lib/data/rankings');
+    vi.doUnmock('fs');
+    vi.doUnmock('csv-parse/sync');
+    vi.doUnmock('@/lib/data/pokemon');
+    vi.doUnmock('@/lib/data/rankings');
   });
 
   it('throws when the points table contains duplicate species ids', async () => {

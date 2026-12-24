@@ -1,10 +1,8 @@
 'use client';
 
-import { useState, type ReactElement } from 'react';
-import {
-  copyTeamToClipboard,
-  type TeamAcquisitionRequirements,
-} from '@/lib/export';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { Button } from '@crsiebler/ui';
+import { exportTeam, type TeamAcquisitionRequirements } from '@/lib/export';
 import { useToast } from '@/lib/hooks/useToast';
 import type { RosterMovesetAssignment } from '@/lib/types';
 
@@ -25,52 +23,73 @@ export function ExportButton({
   acquisitionRequirementsBySpeciesId,
   disabled = false,
 }: ExportButtonProps): ReactElement {
+  const text = team.length
+    ? exportTeam(team, movesetAssignment, acquisitionRequirementsBySpeciesId)
+    : '';
+  return <CopyExport key={text} text={text} disabled={disabled || !text} />;
+}
+function CopyExport({ text, disabled }: { text: string; disabled: boolean }) {
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const [failed, setFailed] = useState(false);
   const [isCopying, setIsCopying] = useState(false);
   const { showToast } = useToast();
-
-  const handleExport = async () => {
-    if (team.length === 0 || disabled) {
-      return;
-    }
-
+  async function handleExport() {
+    if (disabled || isCopying) return;
+    setIsCopying(true);
     try {
-      setIsCopying(true);
-      await copyTeamToClipboard(
-        team,
-        movesetAssignment,
-        acquisitionRequirementsBySpeciesId,
-      );
+      await navigator.clipboard.writeText(text);
+      if (!mounted.current) return;
+      setFailed(false);
       showToast('Team Copied');
-    } catch (error) {
-      console.error('Failed to copy team to clipboard:', error);
-      showToast('Failed to copy team');
+    } catch {
+      if (!mounted.current) return;
+      setFailed(true);
+      showToast('Failed to copy team', 'error');
     } finally {
-      setIsCopying(false);
+      if (mounted.current) setIsCopying(false);
     }
-  };
-
+  }
   return (
-    <button
-      onClick={handleExport}
-      disabled={disabled || isCopying || team.length === 0}
-      className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-      aria-label="Copy team export to clipboard"
-    >
-      <svg
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
+    <div className="max-w-full min-w-0">
+      <Button
+        variant="secondary"
+        onClick={handleExport}
+        disabled={disabled}
+        pending={isCopying}
+        aria-label="Copy team export to clipboard"
       >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+        <svg
+          aria-hidden="true"
+          className="inline-block size-4 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+          />
+        </svg>
+        {isCopying ? 'Copying...' : 'Copy Team Export'}
+      </Button>
+      {failed && (
+        <textarea
+          aria-label="Team export for manual copy"
+          className="block w-full"
+          readOnly
+          value={text}
+          onFocus={(event) => event.target.select()}
         />
-      </svg>
-      {isCopying ? 'Copying...' : 'Copy Team Export'}
-    </button>
+      )}
+    </div>
   );
 }
