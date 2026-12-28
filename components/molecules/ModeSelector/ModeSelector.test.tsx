@@ -25,6 +25,10 @@ describe('ModeSelector', () => {
       .closest('button');
     const gblButton = screen.getByText('GO Battle League').closest('button');
 
+    expect(screen.getByRole('button', { pressed: true })).toContainElement(
+      screen.getByText('✓'),
+    );
+    expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true');
     expect(playPokemonButton).toHaveClass(
       'border-blue-600',
       'bg-blue-50',
@@ -45,6 +49,10 @@ describe('ModeSelector', () => {
       .closest('button');
     const gblButton = screen.getByText('GO Battle League').closest('button');
 
+    expect(screen.getByRole('button', { pressed: true })).toContainElement(
+      screen.getByText('✓'),
+    );
+    expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true');
     expect(playPokemonButton).toHaveClass(
       'border-gray-300',
       'bg-white',

@@ -2,6 +2,12 @@
 
 import { KeyboardEvent, useId, useRef, useState } from 'react';
 import clsx from 'clsx';
+import {
+  formatRiskTier,
+  getThreatProfile,
+  getOptimizerScoreGrade,
+  type ThreatProfile,
+} from '@/features/team/scoring';
 import type { BattleFormatId } from '@/lib/data/battleFormats';
 import type {
   GenerationAnalysis,
@@ -93,10 +99,6 @@ const optimizerScoreComponentDetails: Record<
   },
 };
 
-type OptimizerScoreGrade = 'A' | 'B' | 'C' | 'D' | 'F';
-
-type ThreatProfile = 'elite' | 'strong' | 'neutral' | 'weak';
-
 const threatProfileClasses: Record<ThreatProfile, string> = {
   elite:
     'border-violet-200 bg-violet-100 text-violet-800 dark:border-violet-800/60 dark:bg-violet-950/60 dark:text-violet-200',
@@ -106,44 +108,6 @@ const threatProfileClasses: Record<ThreatProfile, string> = {
     'border-sky-200 bg-sky-100 text-sky-800 dark:border-sky-800/60 dark:bg-sky-950/60 dark:text-sky-200',
   weak: 'border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/60 dark:text-amber-200',
 };
-
-function getThreatProfile(score: number): ThreatProfile {
-  if (score <= 0.15) {
-    return 'elite';
-  }
-
-  if (score <= 0.3) {
-    return 'strong';
-  }
-
-  if (score <= 0.45) {
-    return 'neutral';
-  }
-
-  return 'weak';
-}
-
-function getOptimizerScoreGrade(score: number): OptimizerScoreGrade {
-  const displayedScore = Number(formatScore(score));
-
-  if (displayedScore >= 0.9) {
-    return 'A';
-  }
-
-  if (displayedScore >= 0.75) {
-    return 'B';
-  }
-
-  if (displayedScore >= 0.55) {
-    return 'C';
-  }
-
-  if (displayedScore >= 0.4) {
-    return 'D';
-  }
-
-  return 'F';
-}
 
 function getOptimizerScoreMetrics(
   scoreBreakdown: OptimizerScoreBreakdown,
@@ -166,10 +130,6 @@ function getOptimizerScoreMetrics(
   });
 }
 
-function formatScore(score: number): string {
-  return score.toFixed(2);
-}
-
 function formatThreatEntry(threat: OptimizerThreatScoreEntry): string {
   return threat.pokemon;
 }
@@ -184,14 +144,6 @@ function getBadgeClasses(riskTier: PokemonContributionRiskTier): string {
   }
 
   return 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200';
-}
-
-function formatRiskTier(riskTier: PokemonContributionRiskTier): string {
-  if (riskTier === 'moderate') {
-    return 'Moderate';
-  }
-
-  return riskTier === 'high' ? 'High' : 'Low';
 }
 
 export function AnalysisPanel({

@@ -6,7 +6,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="fixed top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-800 shadow-lg transition-colors hover:bg-gray-300 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none sm:top-6 sm:right-6 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+      className="fixed top-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-gray-200 text-gray-800 shadow-lg hover:bg-gray-300 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none sm:top-6 sm:right-6 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
       aria-label="Toggle theme"
     >
       {/* Moon icon for dark mode toggle (visible in light mode) */}

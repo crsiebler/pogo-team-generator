@@ -1,12 +1,14 @@
 'use client';
 
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useRef, useState, useCallback, useEffect, useMemo } from 'react';
 import type { ReactElement } from 'react';
+import { z } from 'zod';
 import {
   AnalysisPanel,
   ResultsPanel,
   TeamConfigPanel,
 } from '@/components/organisms';
+import { hasDuplicateBaseSpecies } from '@/features/team/configuration';
 import {
   DEFAULT_BATTLE_FORMAT_ID,
   getSelectableBattleFormats,
@@ -39,18 +41,19 @@ interface GeneratedTeamResult {
   scoreBreakdown?: OptimizerScoreBreakdown;
 }
 
-interface PokemonListResponse {
-  pokemon: string[];
-}
+const eligibility = z.object({ pokemon: z.array(z.string().min(1)) });
 
 export function TeamManager({
   pokemonList = [],
 }: TeamManagerProps): ReactElement {
   const { showToast } = useToast();
-  const [generatedTeam, setGeneratedTeam] =
-    useState<GeneratedTeamResult | null>(null);
-  const [fitness, setFitness] = useState<number | null>(null);
-  const [analysis, setAnalysis] = useState<GenerationAnalysis | null>(null);
+  const [result, setResult] = useState<
+    | (GeneratedTeamResult & {
+        fitness: number | null;
+        analysis: GenerationAnalysis;
+      })
+    | null
+  >(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isLoadingPokemonList, setIsLoadingPokemonList] = useState(false);
   const [currentMode, setCurrentMode] = useState<TournamentMode>('PlayPokemon');
@@ -63,6 +66,19 @@ export function TeamManager({
   const [excludedPokemon, setExcludedPokemon] = useState<string[]>([]);
   const [generationError, setGenerationError] = useState<string | null>(null);
 
+  const epoch = useRef(0);
+  const invalidate = useCallback(() => {
+    epoch.current++;
+    setIsGenerating(false);
+    setResult(null);
+    setGenerationError(null);
+  }, []);
+  useEffect(
+    () => () => {
+      epoch.current++;
+    },
+    [],
+  );
   const eligiblePokemonSet = useMemo(() => {
     return new Set(eligiblePokemonList);
   }, [eligiblePokemonList]);
@@ -90,9 +106,11 @@ export function TeamManager({
           );
         }
 
-        const data = (await response.json()) as PokemonListResponse;
-
-        const nextEligiblePokemonList = data.pokemon ?? [];
+        const data = eligibility.safeParse(await response.json());
+        if (abortController.signal.aborted) return;
+        if (!data.success)
+          throw new Error('Failed to load eligible Pokémon list.');
+        const nextEligiblePokemonList = data.data.pokemon;
         setEligiblePokemonList(nextEligiblePokemonList);
 
         setAnchorPokemon((previousAnchors) =>
@@ -133,54 +151,45 @@ export function TeamManager({
 
   const handleModeChange = useCallback(
     (mode: TournamentMode) => {
-      setCurrentMode(getRequiredTournamentMode(currentFormatId) ?? mode);
+      const nextMode = getRequiredTournamentMode(currentFormatId) ?? mode;
+      if (nextMode === currentMode) return;
+      invalidate();
+      setCurrentMode(nextMode);
       setAnchorPokemon([]);
       setExcludedPokemon([]);
       setGenerationError(null);
     },
-    [currentFormatId],
+    [currentFormatId, currentMode, invalidate],
   );
 
-  const handleFormatChange = useCallback((formatId: BattleFormatId) => {
-    setCurrentFormatId(formatId);
-    setCurrentMode((mode) => getRequiredTournamentMode(formatId) ?? mode);
-    setAnchorPokemon([]);
-    setExcludedPokemon([]);
-    setGenerationError(null);
-  }, []);
+  const handleFormatChange = useCallback(
+    (formatId: BattleFormatId) => {
+      invalidate();
+      setEligiblePokemonList([]);
+      setCurrentFormatId(formatId);
+      setCurrentMode((mode) => getRequiredTournamentMode(formatId) ?? mode);
+      setAnchorPokemon([]);
+      setExcludedPokemon([]);
+      setGenerationError(null);
+    },
+    [invalidate],
+  );
 
-  const handleAnchorsChange = useCallback((anchors: string[]) => {
-    setAnchorPokemon(anchors);
-  }, []);
+  const handleAnchorsChange = useCallback(
+    (anchors: string[]) => {
+      invalidate();
+      setAnchorPokemon(anchors);
+    },
+    [invalidate],
+  );
 
-  const handleExclusionsChange = useCallback((exclusions: string[]) => {
-    setExcludedPokemon(exclusions);
-  }, []);
-
-  const getBaseSpeciesName = (pokemonName: string): string =>
-    pokemonName
-      .replace(/\s*\([^)]*\)\s*/g, '')
-      .trim()
-      .toLowerCase();
-
-  const hasDuplicateBaseSpecies = (pokemon: string[]): boolean => {
-    const seenBaseSpecies = new Set<string>();
-
-    for (const name of pokemon) {
-      const baseSpecies = getBaseSpeciesName(name);
-      if (!baseSpecies) {
-        continue;
-      }
-
-      if (seenBaseSpecies.has(baseSpecies)) {
-        return true;
-      }
-
-      seenBaseSpecies.add(baseSpecies);
-    }
-
-    return false;
-  };
+  const handleExclusionsChange = useCallback(
+    (exclusions: string[]) => {
+      invalidate();
+      setExcludedPokemon(exclusions);
+    },
+    [invalidate],
+  );
 
   const handleGenerate = async () => {
     if (isLoadingPokemonList) {
@@ -189,9 +198,8 @@ export function TeamManager({
     }
 
     setIsGenerating(true);
-    setGeneratedTeam(null);
-    setFitness(null);
-    setAnalysis(null);
+    const request = ++epoch.current;
+    setResult(null);
     setGenerationError(null);
 
     try {
@@ -247,7 +255,10 @@ export function TeamManager({
         currentFormatId,
         currentMode,
       );
-      setGeneratedTeam({
+      if (request !== epoch.current) return;
+      setResult({
+        fitness: data.fitness ?? null,
+        analysis: data.analysis,
         team: data.team,
         formatId: currentFormatId,
         mode: data.analysis.mode,
@@ -256,11 +267,10 @@ export function TeamManager({
         recommendedLineups: data.recommendedLineups,
         scoreBreakdown: data.scoreBreakdown,
       });
-      setFitness(data.fitness ?? null);
-      setAnalysis(data.analysis ?? null);
+
       setGenerationError(null);
     } catch (error) {
-      console.error('Error generating team:', error);
+      if (request !== epoch.current) return;
       const message =
         error instanceof Error
           ? error.message
@@ -268,13 +278,15 @@ export function TeamManager({
       setGenerationError(message);
       showToast(message, 'error');
     } finally {
-      setIsGenerating(false);
+      if (request === epoch.current) setIsGenerating(false);
     }
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 [overflow-wrap:anywhere] tabular-nums sm:gap-8 lg:grid-cols-2 xl:grid-cols-3">
       <TeamConfigPanel
+        anchors={anchorPokemon}
+        exclusions={excludedPokemon}
         pokemonList={eligiblePokemonList}
         selectedFormatId={currentFormatId}
         errorMessage={generationError}
@@ -286,12 +298,12 @@ export function TeamManager({
         onGenerate={handleGenerate}
         isGenerating={isGenerating}
       />
-      <ResultsPanel generatedTeam={generatedTeam} isGenerating={isGenerating} />
+      <ResultsPanel generatedTeam={result} isGenerating={isGenerating} />
       <AnalysisPanel
-        generatedTeam={generatedTeam}
+        generatedTeam={result}
         isGenerating={isGenerating}
-        fitness={fitness}
-        analysis={analysis}
+        fitness={result?.fitness ?? null}
+        analysis={result?.analysis ?? null}
       />
     </div>
   );

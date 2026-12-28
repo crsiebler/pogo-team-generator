@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@crsiebler/design-tokens/styles.css' layer(base);
+@import '@crsiebler/ui/styles.css' layer(base);
 
 @custom-variant dark (&:is(.dark *));
 
@@ -11,6 +13,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -52,48 +55,61 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f5f8fd;
+  --foreground: #15243b;
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #15243b;
   --popover: #ffffff;
-  --popover-foreground: #171717;
-  --primary: #3b82f6;
+  --popover-foreground: #15243b;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
+  --secondary-foreground: #15243b;
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
+  --muted-foreground: #455770;
+  --accent: #b9d6ff;
+  --accent-foreground: #15243b;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --border: #e2e8f0;
   --input: #ffffff;
-  --ring: #3b82f6;
+  --ring: #1d4ed8;
   --radius: 0.5rem;
+  --dls-action: var(--primary);
+  --dls-on-action: var(--primary-foreground);
+  --dls-hover: var(--primary-hover);
+  --dls-focus: var(--ring);
+  --dls-text: var(--foreground);
+  --dls-muted: var(--muted-foreground);
+  --dls-surface: var(--card);
+  --dls-background: var(--background);
+  --dls-border: var(--muted-foreground);
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card: #0f172a;
+  color-scheme: dark;
+  --background: #101b2d;
+  --foreground: #e8effa;
+  --card: #15243b;
   --card-foreground: #f8fafc;
-  --popover: #0f172a;
+  --popover: #15243b;
   --popover-foreground: #f8fafc;
-  --primary: #3b82f6;
-  --primary-foreground: #ffffff;
+  --primary: #93c5fd;
+  --primary-hover: #b9d6ff;
+  --primary-foreground: #101b2d;
   --secondary: #1e293b;
   --secondary-foreground: #f8fafc;
   --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
+  --muted-foreground: #bbcbdf;
+  --accent: #638abf;
+  --accent-foreground: #07111f;
+  --destructive: #fca5a5;
+  --destructive-foreground: #101b2d;
   --border: #334155;
   --input: #1e293b;
-  --ring: #3b82f6;
+  --ring: #93c5fd;
 }
 
 body {

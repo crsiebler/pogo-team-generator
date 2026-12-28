@@ -32,7 +32,10 @@ export function ModeSelector({
             : 'border-gray-300 bg-white text-gray-700 enabled:hover:border-blue-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:enabled:hover:border-blue-400',
         )}
       >
-        <div className="mb-1 text-base font-bold sm:text-lg">Play! Pokémon</div>
+        <div className="mb-1 text-base font-bold sm:text-lg">
+          {selectedMode === 'PlayPokemon' && <span aria-hidden="true">✓ </span>}
+          Play! Pokémon
+        </div>
         <div className="text-xs opacity-75 sm:text-sm">
           6 Pokémon, Open Sheets
         </div>
@@ -50,6 +53,7 @@ export function ModeSelector({
         )}
       >
         <div className="mb-1 text-base font-bold sm:text-lg">
+          {selectedMode === 'GBL' && <span aria-hidden="true">✓ </span>}
           GO Battle League
         </div>
         <div className="text-xs opacity-75 sm:text-sm">3 Pokémon, Blind</div>

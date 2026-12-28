@@ -6,7 +6,7 @@ describe('TypeBadge', () => {
     render(<TypeBadge type="fire" />);
     const badge = screen.getByText('fire');
     expect(badge).toBeInTheDocument();
-    expect(badge).toHaveClass('text-white');
+    expect(badge).toHaveClass('bg-fire', 'text-black');
   });
 
   it('renders with correct water type color', () => {

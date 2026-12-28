@@ -176,3 +176,7 @@
 - All API-001, UI-002 and VERIFY-003 criteria verified. Provisionally finalizing only completion markers/current plan status for the authorized final story commit. Final local commit establishes delivery; no push/deployment or service shutdown authorized or performed. Active development/proxy processes remain running; all source writers/checks are quiescent. Required copy-only plan preservation follows successful commit, retaining active artifacts.
 
 - VERIFY-003 commit succeeded at 5bcecfd337142bb068910d4551d354d1b7a6034a. Its combined command did not stop after a final journal-only Prettier warning: an older literal filename wildcard needed Markdown escaping. All application/tests/plan formatting had passed, but the journal warning was not a passing check. Main corrects only that literal asterisk's Markdown escape, preserving every prior statement and verification outcome, and records this correction rather than amending history. Follow-up documentation commit is part of the authorized local story delivery; no source behavior or review outcome changed.
+
+## US-000 through US-004 · local delivery
+
+Base 789d2f9ee through 8d13f97. Integrated review passed after fixing exact variant exclusions and preserving requests on same-mode selection. Lint, tsc, 1315 tests and build passed. Brave 320/1280 at 120% with reduced motion and native Safari 480/1280 verified keyboard selection, clear focus, one POST, denied copy and retry without overflow using synthetic generation responses. Vitest covered reversed eligibility, stale generation and invalid payloads.

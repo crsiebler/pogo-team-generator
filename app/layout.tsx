@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ThemeToggle } from '@/components/atoms';
 import { Toast } from '@/components/atoms/Toast';
 import { Footer } from '@/components/organisms/Footer';
+import { THEME_KEY } from '@/lib/utils/themeManager';
 
 export const metadata: Metadata = {
   title: 'Pokémon GO PvP Team Generator',
@@ -12,17 +13,15 @@ export const metadata: Metadata = {
 
 const themeScript = `
   (function() {
-    const theme = localStorage.getItem('theme') || 
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
-    
-    // Listen for system changes (only if no manual theme set)
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('theme')) {
-        document.documentElement.classList.toggle('dark', e.matches);
-      }
-    });
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    function sync() {
+      let saved;
+      try { saved = localStorage.getItem('${THEME_KEY}'); } catch { /* Use system. */ }
+      const dark = saved === 'dark' || (saved !== 'light' && media.matches);
+      document.documentElement.classList.toggle('dark', dark);
+    }
+    sync();
+    media.addEventListener('change', sync);
   })()
 `;
 
@@ -36,7 +35,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen bg-white dark:from-gray-900 dark:to-gray-800">
+      <body className="bg-background text-foreground min-h-screen">
         <div className="flex min-h-screen flex-col">
           <ThemeToggle />
           <Toast />

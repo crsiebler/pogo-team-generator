@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { act, StrictMode } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TeamManager } from './TeamManager';
@@ -218,6 +218,11 @@ describe.each([
         mode === 'GBL' ? 3 : 6,
       ),
     );
+    const same = screen.getByRole('button', {
+      name: mode === 'GBL' ? /GO Battle League/ : /Play! Pokémon/,
+    });
+    fireEvent.click(same);
+    expect(screen.getAllByText(/^Dex #/)).toHaveLength(initial.team.length);
     const contributionToggle = screen.getByRole('button', {
       name: 'Per-Pokemon Contribution',
     });
@@ -249,6 +254,7 @@ describe.each([
         ),
       ).toHaveLength(2),
     );
+    fireEvent.click(same);
     expect(generateButton).toBeDisabled();
     expect(screen.queryAllByText(/^Dex #/)).toHaveLength(0);
     expect(
@@ -290,11 +296,21 @@ describe.each([
     ).toBeInTheDocument();
     expect(screen.getAllByText(teamName('fresh')).length).toBeGreaterThan(0);
 
+    clipboardWrite.mockRejectedValueOnce(new Error('denied'));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Copy team export to clipboard' }),
+    );
+    expect(
+      await screen.findByLabelText('Team export for manual copy'),
+    ).toHaveValue(expectedExport(fresh.team, true));
     clipboardWrite.mockClear();
     fireEvent.click(
       screen.getByRole('button', { name: 'Copy team export to clipboard' }),
     );
     await waitFor(() => expect(clipboardWrite).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(screen.queryByLabelText('Team export for manual copy')).toBeNull(),
+    );
     const freshExport = clipboardWrite.mock.calls[0]?.[0] ?? '';
     expect(freshExport).toContain('BUBBLE,ICE_BEAM,PLAY_ROUGH');
     expect(freshExport).toContain('PLAY_ROUGH (event-exclusive)');
@@ -335,3 +351,112 @@ describe.each([
 function teamName(suffix: string): string {
   return `${suffix === 'fresh' ? freshPickSix[0] : pickSix[0]}-${suffix}`;
 }
+
+it('ignores a late roster after switching mode and committing a new generation', async () => {
+  const late = deferred<ReturnType<typeof jsonResponse>>();
+  let count = 0;
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) =>
+      url.startsWith('/api/pokemon-list')
+        ? jsonResponse({ pokemon: pickSix })
+        : ++count === 1
+          ? late.promise
+          : jsonResponse(
+              makeGenerationResponse('great-league', 'GBL', 'fresh'),
+            ),
+    ),
+  );
+  try {
+    render(<TeamManager />);
+    const generate = () =>
+      screen.getByRole('button', { name: 'Generate Optimized Team' });
+    await waitFor(() => expect(generate()).toBeEnabled());
+    fireEvent.click(generate());
+    await waitFor(() => expect(count).toBe(1));
+    fireEvent.click(screen.getByRole('button', { name: /GO Battle League/ }));
+    fireEvent.click(generate());
+    await screen.findAllByText(/melmetal-fresh/);
+    await act(async () => {
+      late.resolve(
+        jsonResponse(
+          makeGenerationResponse('great-league', 'PlayPokemon', 'initial'),
+        ),
+      );
+      await late.promise;
+    });
+    await waitFor(() => expect(screen.getAllByText(/^Dex #/)).toHaveLength(3));
+    expect(screen.queryByText(/azumarill-initial/)).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it('keeps the latest eligibility list when the cancelled format responds last', async () => {
+  const late = deferred<ReturnType<typeof jsonResponse>>();
+  const fetchList = vi.fn(async (url: string) =>
+    url.includes('ultra-league')
+      ? jsonResponse({ pokemon: ['New choice'] })
+      : late.promise,
+  );
+  vi.stubGlobal('fetch', fetchList);
+  try {
+    render(<TeamManager />);
+    fireEvent.change(screen.getByLabelText('Battle Format'), {
+      target: { value: 'ultra-league' },
+    });
+    await waitFor(() => expect(fetchList).toHaveBeenCalledTimes(2));
+    await act(async () => {
+      late.resolve(jsonResponse({ pokemon: ['Old choice'] }));
+      await late.promise;
+    });
+    const input = screen.getByPlaceholderText('Pokémon 1');
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: 'choice' } });
+    expect(
+      await screen.findByRole('option', { name: 'New choice' }),
+    ).toBeVisible();
+    expect(screen.queryByRole('option', { name: 'Old choice' })).toBeNull();
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(input.getAttribute('aria-activedescendant')).toBe(
+      screen.getByRole('option', { name: 'New choice' }).id,
+    );
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it('sends both exact exclusions for distinct variants', async () => {
+  const variants = ['Marowak', 'Marowak (Shadow)'];
+  const posts: string[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string, init: RequestInit) => {
+      if (url.startsWith('/api/pokemon-list'))
+        return jsonResponse({ pokemon: variants });
+      posts.push(String(init.body));
+      return jsonResponse(
+        makeGenerationResponse('great-league', 'PlayPokemon', 'fresh'),
+      );
+    }),
+  );
+  try {
+    render(<TeamManager />);
+    const input = screen.getByPlaceholderText('Type to search Pokémon...');
+    for (const name of variants) {
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: 'Mar' } });
+      fireEvent.click(await screen.findByRole('option', { name }));
+    }
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Generate Optimized Team' }),
+    );
+    await screen.findAllByText(/melmetal-fresh/);
+    expect(posts).toHaveLength(1);
+    expect(JSON.parse(posts[0]!).excludedPokemon).toEqual(variants);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

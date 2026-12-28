@@ -1,11 +1,16 @@
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'pogo-theme';
+/** Shared key used by the pre-paint script and the toggle. */
+export const THEME_KEY = 'pogo-theme';
 
 function getSavedTheme(): Theme | null {
   if (typeof window === 'undefined') return null;
-  const saved = localStorage.getItem(STORAGE_KEY) as Theme;
-  return saved === 'light' || saved === 'dark' ? saved : null;
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch {
+    return null;
+  }
 }
 
 function getSystemTheme(): Theme {
@@ -26,11 +31,18 @@ function applyTheme(theme: Theme): void {
 
 function saveTheme(theme: Theme): void {
   if (typeof window === 'undefined') return;
-  localStorage.setItem(STORAGE_KEY, theme);
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // The current document still reflects the user's choice.
+  }
 }
 
 export function toggleTheme(): void {
-  const newTheme = getCurrentTheme() === 'light' ? 'dark' : 'light';
+  if (typeof document === 'undefined') return;
+  const newTheme = document.documentElement.classList.contains('dark')
+    ? 'light'
+    : 'dark';
   applyTheme(newTheme);
   saveTheme(newTheme);
 }
